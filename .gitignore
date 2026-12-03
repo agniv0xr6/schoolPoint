@@ -17,3 +17,6 @@ yarn-error.log
 /.fleet
 /.idea
 /.vscode
+
+# UI audit screenshots (regenerate with scripts/capture-audit.mjs)
+storage/screenshots/

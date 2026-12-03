@@ -86,7 +86,10 @@
         @if(!$class || $students->isEmpty())
             <div class="empty-state">
                 <div class="empty-state-icon"><i class="bi bi-calendar2-check"></i></div>
-                <p class="text-muted mb-0">{{ $classes->isEmpty() ? __('messages.no_classes') : __('messages.no_attendance_students') }}</p>
+                <p class="text-muted mb-3">{{ $classes->isEmpty() ? __('messages.no_classes') : __('messages.no_attendance_students') }}</p>
+                <a class="btn btn-primary" href="{{ $classes->isEmpty() ? route('classes.create') : route('students.create') }}">
+                    <i class="bi bi-plus-lg me-1"></i>{{ $classes->isEmpty() ? __('messages.add_class') : __('messages.add_student') }}
+                </a>
             </div>
         @else
             <div class="table-responsive attendance-grid-scroll">

@@ -686,3 +686,181 @@ a {
         flex: 1 1 0;
     }
 }
+
+// Dashboard figures, attendance strip and setup checklist.
+.stat-card {
+    display: block;
+    color: inherit;
+    transition: border-color 0.15s ease, box-shadow 0.15s ease, transform 0.15s ease;
+}
+
+.stat-card:hover {
+    color: inherit;
+    border-color: rgba(11, 94, 215, 0.35);
+    box-shadow: 0 10px 26px rgba(10, 61, 98, 0.1);
+    transform: translateY(-1px);
+}
+
+.stat-label {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    color: #6b7280;
+    font-size: 0.85rem;
+    font-weight: 600;
+}
+
+.stat-figure {
+    display: block;
+    margin-top: 0.35rem;
+    font-size: 2.1rem;
+    font-weight: 700;
+    line-height: 1.1;
+    color: #102a43;
+    font-variant-numeric: tabular-nums;
+}
+
+.dashboard-muted {
+    color: #6b7280;
+    font-size: 0.875rem;
+    font-weight: 600;
+}
+
+.attendance-strip {
+    display: flex;
+    height: 12px;
+    border-radius: 999px;
+    overflow: hidden;
+    background: #e8edf3;
+}
+
+.attendance-strip-seg {
+    height: 100%;
+}
+
+.attendance-strip-seg.present,
+.strip-dot.present {
+    background: $sp-green;
+}
+
+.attendance-strip-seg.absent,
+.strip-dot.absent {
+    background: $sp-red;
+}
+
+.attendance-strip-seg.late,
+.strip-dot.late {
+    background: $sp-amber;
+}
+
+.attendance-strip-seg.pending,
+.strip-dot.pending {
+    background: #cbd5e1;
+}
+
+.strip-legend {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+    gap: 0.75rem;
+}
+
+.strip-legend-item {
+    display: flex;
+    align-items: center;
+    gap: 0.45rem;
+    font-size: 0.85rem;
+    color: #475569;
+}
+
+.strip-dot {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    flex: 0 0 auto;
+}
+
+.strip-legend-label {
+    color: #6b7280;
+}
+
+.strip-legend-figure {
+    margin-left: auto;
+    font-weight: 700;
+    color: #102a43;
+    font-variant-numeric: tabular-nums;
+}
+
+.setup-checklist {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 0.6rem;
+}
+
+.setup-checklist li {
+    display: flex;
+    align-items: center;
+    gap: 0.55rem;
+    border: 1px solid #e9e2cf;
+    border-radius: 0.625rem;
+    background: #fff;
+    padding: 0.6rem 0.8rem;
+    font-size: 0.9rem;
+    color: #475569;
+}
+
+.setup-checklist li i {
+    color: #94a3b8;
+    font-size: 1rem;
+}
+
+.setup-checklist li.is-done i {
+    color: $sp-green;
+}
+
+.setup-checklist li.is-done span {
+    color: #102a43;
+    font-weight: 600;
+}
+
+.setup-checklist-action {
+    margin-left: auto;
+    font-size: 0.83rem;
+    font-weight: 600;
+}
+
+.fee-rows > div {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 0.35rem 0;
+    border-bottom: 1px dashed #eee7d6;
+}
+
+.fee-rows dt {
+    color: #6b7280;
+    font-weight: 500;
+    font-size: 0.875rem;
+}
+
+.fee-rows dd {
+    margin: 0;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    color: #102a43;
+}
+
+.fee-rate-bar {
+    height: 6px;
+    background: #e8edf3;
+    border-radius: 999px;
+    overflow: hidden;
+}
+
+.fee-rate-bar > span {
+    display: block;
+    height: 100%;
+    background: $sp-green;
+}

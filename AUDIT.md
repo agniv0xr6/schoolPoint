@@ -36,15 +36,39 @@ Recorded here because the brief says to note every simple-safe choice.
 
 ---
 
+## Decisions taken while building the dashboards (Phase 3)
+
+1. **`school_days` restored to Mon–Fri `[1,2,3,4,5]`.** The database held a
+   stale `[1,2,3,6,7]` (Thu/Fri off) from a manual settings change on
+   2026-11-18 — no seeder writes that value, so the demo day (Thursday
+   2026-12-03) would have shown "Today is not a school day" and blocked the
+   attendance demo. `SettingSeeder` already defaults to Mon–Fri, so
+   `reset-demo.sh` reproduces this state.
+2. **New `DashboardTest` (3 tests)** — admin dashboard content, teacher
+   dashboard with classes + take-attendance action, and the no-teacher-record
+   render case (a teacher user without a `Teacher` row must not 500;
+   `PasswordChangeTest` relies on this). Suite: **118 tests, 117 passed,
+   1 skipped** (the MySQL-only `FeeConcurrencyTest`).
+3. **Fee status badges on the dashboard build keys as `messages.` + name**
+   (`__($key)` rendered raw keys like `fee_unpaid` — caught in the first
+   screenshot pass).
+4. **Empty states**: students/teachers/classes/subjects/fees/structures already
+   had icon + action; added the missing action to the admin attendance empty
+   state (add class / add student). Teacher empty states say "ask an
+   administrator" — a teacher cannot act there, so no button is shown.
+
+---
+
 ## Blockers
 
-### B1. Dashboards are Stage-1 placeholders — the first screen the customer sees
-- `resources/views/dashboard.blade.php` still shows **"Stage 1 foundation is
+### B1. Dashboards are Stage-1 placeholders — the first screen the customer sees — **FIXED in Phase 3**
+- `resources/views/dashboard.blade.php` still showed **"Stage 1 foundation is
   ready."** / *"Later stages add the working modules."* for both roles.
-- No counts, no today's attendance, no fees summary, no first-run checklist.
-- `lang/en/messages.php:72-73` (`foundation_ready`, `foundation_help`) carry the
-  same stale promise.
-- **Fix in Phase 3** (admin + teacher dashboards per brief).
+- **Fixed**: replaced with a real admin dashboard (counts, today's attendance
+  with strip/not-taken action, fee snapshot, first-run setup checklist) and a
+  real teacher dashboard (my classes, per-class today status, take-attendance
+  actions). `foundation_ready`/`foundation_help`/`quick_links` lang keys removed;
+  12 new keys added. `DashboardTest` (3 tests) locks the behaviour in.
 
 ### B2. `scripts/reset-demo.sh` produces a hollow school
 - `DemoDataSeeder` creates classes, subjects, teachers, students, fee
@@ -62,15 +86,12 @@ Recorded here because the brief says to note every simple-safe choice.
   Today is **2026-12-03**: no attendance today, nothing "this month" on reports.
 - **Fix in Phase 4** together with B2 (regenerate dates from `now()`).
 
-### B4. Dead placeholder code still in the tree (removed in Phase 3 per brief)
-- `app/Http/Controllers/PlaceholderController.php` — **no route references it**
-  (verified: `grep PlaceholderController routes/` → none). Menu items all point
-  at real controllers now.
-- `resources/views/placeholders/page.blade.php` — only reachable via that dead
-  controller; shows "Stage N ready" copy.
-- `tests/Feature/PlaceholderTest.php` — misleading name; it actually tests the
-  **real** menu pages, role separation and sidebar. **Keep the tests, delete the
-  controller + view**, rename test file to `MenuTest` (safe: filename only).
+### B4. Dead placeholder code still in the tree — **FIXED in Phase 3**
+- `app/Http/Controllers/PlaceholderController.php` **deleted** (verified: no
+  route referenced it). Menu items all point at real controllers.
+- `resources/views/placeholders/page.blade.php` **deleted** with its directory.
+- `tests/Feature/PlaceholderTest.php` **renamed to `MenuTest`** — assertions
+  untouched (real menu pages, role separation, sidebar).
 
 ---
 
@@ -83,11 +104,10 @@ Recorded here because the brief says to note every simple-safe choice.
 - `README.md` is accurate (says stages 1–5 complete) but omits the demo logins
   and the `/root` path rule → covered by `DEMO_READY.md` in Phase 4.
 
-### S2. Unreachable `welcome.blade.php` with a broken link
-- No route serves `view('welcome')`; the file links to `route('register')`,
+### S2. Unreachable `welcome.blade.php` with a broken link — **FIXED in Phase 3**
+- No route serves `view('welcome')`; the file linked to `route('register')`,
   which does not exist (by design — no self-registration in v1).
-- Harmless (never rendered) but a trap for anyone adding a route later.
-- **Fix: delete the file.**
+- **Fixed**: file deleted.
 
 ### S3. `fee_` "missing" lang key is a false alarm — but dynamic keys are fragile
 - `fees/show.blade.php:30` builds keys as
@@ -129,7 +149,7 @@ Recorded here because the brief says to note every simple-safe choice.
 - **Authorization**: all 7 policies admin-gated; teacher scoping enforced in
   `MyClassController`/`AttendanceController` (`class_teacher_id` OR
   `class_subject.teacher_id`), `role:` middleware on route groups, photo viewing
-  policy-tested. `PlaceholderTest::roles_cannot_open_each_others_pages` proves
+  policy-tested. `MenuTest::roles_cannot_open_each_others_pages` proves
   cross-role 403s.
 - **Validation**: every FormRequest checked (`StudentRequest`,
   `TeacherRequest`, `FeePaymentRequest` — unique reference, `gt:0`, `decimal:0,2`;
