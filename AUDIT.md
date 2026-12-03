@@ -1,0 +1,149 @@
+# schoolPoint — Pre-demo audit
+
+Date: 2026-12-03 · Scope: read-only scan before the customer demo · Stages 1–5 shipped.
+
+Severity key: **Blocker** = will embarrass the demo or break a flow · **Should fix** = fix if time allows · **Later** = post-demo.
+
+---
+
+## Decisions taken while making it run (Phase 1)
+
+Recorded here because the brief says to note every simple-safe choice.
+
+1. **The app now runs from `/root/schoolPoint`, not `/mnt/sdcard/Download/schoolPoint`.**
+   The SD card is Android FUSE: it rejects `flock()` (file cache, file sessions,
+   Flysystem photo writes), Node native `mmap` (Vite build) and symlinks
+   (`storage:link`). `docs/SETUP.md` §1 and `scripts/reset-demo.sh` both already
+   forbid that path. The Download copy was **kept untouched as a backup** with a
+   `MOVED_TO_ROOT.txt` pointer; it is not updated.
+2. **`.env.example` created** — SQLite default, production notes commented
+   (`APP_ENV=production`, `APP_DEBUG=false`, `SESSION_SECURE_COOKIE=true`).
+   README and SETUP both referenced it; it did not exist.
+3. **`.gitignore` added** (vendor, node_modules, public/build, `.env`, caches).
+   The first commit accidentally staged 17k dependency files; the commit was
+   amended to 251 real project files. `.env` untracked (it holds `APP_KEY`).
+4. **Git repository initialised** — neither copy had one, but the brief requires
+   a commit after each phase. Repo was empty; no history was lost.
+5. **Npm installed with `--no-bin-links` on the SD card, then rebuilt natively
+   under `/root`** — symlinks are unsupported on FUSE.
+6. **Test suite: 115 tests, 114 passed, 1 skipped.** The skip is
+   `FeeConcurrencyTest` — it requires MySQL by design (two-connection lock test).
+   On the SD card `PhotoTest` also failed (`getimagesize()` cannot read FUSE);
+   it passes on `/root`.
+7. **Database left as the existing SQLite file** (has the Nov demo school);
+   re-seeded settings + demo data idempotently. Admin `admin / schoolPoint2026`
+   already existed; `teacher1` force-unlocked (`must_change_password = false`).
+
+---
+
+## Blockers
+
+### B1. Dashboards are Stage-1 placeholders — the first screen the customer sees
+- `resources/views/dashboard.blade.php` still shows **"Stage 1 foundation is
+  ready."** / *"Later stages add the working modules."* for both roles.
+- No counts, no today's attendance, no fees summary, no first-run checklist.
+- `lang/en/messages.php:72-73` (`foundation_ready`, `foundation_help`) carry the
+  same stale promise.
+- **Fix in Phase 3** (admin + teacher dashboards per brief).
+
+### B2. `scripts/reset-demo.sh` produces a hollow school
+- `DemoDataSeeder` creates classes, subjects, teachers, students, fee
+  structures and fees — but **zero attendance rows and zero fee payments**
+  (grep: `FeePayment`/`Attendance::` = 0 hits; test asserts neither).
+- The current database *has* 450 attendance rows and 41 payments only because
+  they were made by hand in November. Running the required Phase-4 reset wipes
+  them: every report, receipt, analytics card and "today's attendance" widget
+  would show **nothing**.
+- **Fix in Phase 4**: after `reset-demo.sh`, seed a demo attendance + payment
+  history (or extend the seeder — see B3).
+
+### B3. Demo data is stale relative to "today"
+- Attendance range `2026-11-01 .. 2026-11-19`; last payment `2026-11-18`.
+  Today is **2026-12-03**: no attendance today, nothing "this month" on reports.
+- **Fix in Phase 4** together with B2 (regenerate dates from `now()`).
+
+### B4. Dead placeholder code still in the tree (removed in Phase 3 per brief)
+- `app/Http/Controllers/PlaceholderController.php` — **no route references it**
+  (verified: `grep PlaceholderController routes/` → none). Menu items all point
+  at real controllers now.
+- `resources/views/placeholders/page.blade.php` — only reachable via that dead
+  controller; shows "Stage N ready" copy.
+- `tests/Feature/PlaceholderTest.php` — misleading name; it actually tests the
+  **real** menu pages, role separation and sidebar. **Keep the tests, delete the
+  controller + view**, rename test file to `MenuTest` (safe: filename only).
+
+---
+
+## Should fix
+
+### S1. Stale documentation header
+- `ARCHITECTURE.md:3` says *"Status: Stage 0 — plan approved. Stage 1 has not
+  started"* while Stages 1–5 are complete. The body (delivery stages) is still
+  the correct spec. **Fix: one-line status update.**
+- `README.md` is accurate (says stages 1–5 complete) but omits the demo logins
+  and the `/root` path rule → covered by `DEMO_READY.md` in Phase 4.
+
+### S2. Unreachable `welcome.blade.php` with a broken link
+- No route serves `view('welcome')`; the file links to `route('register')`,
+  which does not exist (by design — no self-registration in v1).
+- Harmless (never rendered) but a trap for anyone adding a route later.
+- **Fix: delete the file.**
+
+### S3. `fee_` "missing" lang key is a false alarm — but dynamic keys are fragile
+- `fees/show.blade.php:30` builds keys as
+  `'messages.'.($statusLabels[$fee->status] ?? 'fee_unpaid')`. All three
+  (`fee_paid`, `fee_partial`, `fee_unpaid`) exist. No action needed; noted so a
+  future status value doesn't silently render a raw key.
+
+### S4. Search boxes: two list pages have none
+- `admin/attendance/index` (date/class grid — search not meaningful) and
+  `admin/security/index` (single-account page) omit search. ARCHITECTURE §9 says
+  "every list has a search box"; these two are not really lists.
+- **Fix: none for the demo** — flagged for honesty.
+
+### S5. No audit-log viewer
+- `audit_logs` is written correctly (43 rows) but no page ever reads it.
+  ARCHITECTURE never promised a viewer in v1 (no menu item), so this is a
+  documented gap, not a bug. **Later.**
+
+---
+
+## Later (post-demo)
+
+- **Security hardening list is pre-existing and documented, not new**:
+  `docs/SETUP.md` §3.5 — CSP/`X-Frame-Options` headers, trusted proxies,
+  `hash_equals` for 2FA recovery codes, uniform login timing. All listed there
+  already; none are demo-visible.
+- **`lang/so` and `lang/ar` are 3-line stubs** — *intentional* per
+  ARCHITECTURE §10 (English complete, others present-but-untranslated, no
+  machine translation). Not a defect.
+- **MySQL suite not run here** — `phpunit.mysql.xml` needs a MySQL server;
+  SQLite suite is green. The two-connection fee-lock test is the MySQL-only
+  skip. Required again at Stage 7.
+- **Backup/restore rehearsal** — Stage 7 scope per ARCHITECTURE §8.
+
+---
+
+## Verified clean (no action needed)
+
+- **Authorization**: all 7 policies admin-gated; teacher scoping enforced in
+  `MyClassController`/`AttendanceController` (`class_teacher_id` OR
+  `class_subject.teacher_id`), `role:` middleware on route groups, photo viewing
+  policy-tested. `PlaceholderTest::roles_cannot_open_each_others_pages` proves
+  cross-role 403s.
+- **Validation**: every FormRequest checked (`StudentRequest`,
+  `TeacherRequest`, `FeePaymentRequest` — unique reference, `gt:0`, `decimal:0,2`;
+  attendance `statuses.*` whitelist). Login rate-limited 5/60s by username+IP.
+- **N+1**: none found on list pages — students/teachers/classes/fees all
+  eager-load relations (`with('schoolClass')`, `with('user')`,
+  `with(['student','schoolClass'])`, report queries use `with()`/`withCount`).
+- **Debug leftovers**: no `dd()`, `dump()`, `TODO`, `FIXME`, `HACK` in app code
+  (grep hits were all `bcadd`).
+- **Route integrity**: 100 routes; every `route()` name used in Blade resolves
+  (5 apparent misses were FormRequest route *parameters*). Only exception is the
+  dead `welcome.blade.php` (S2).
+- **Lang keys**: 413 used / 455 defined — no missing keys.
+- **Menu/sidebar**: no placeholder links; role-specific items match
+  ARCHITECTURE §4 exactly.
+- **No hard deletes**: resource routes exclude `destroy` for students/classes/
+  subjects; fees void with reason; payments immutable (reversal only).
