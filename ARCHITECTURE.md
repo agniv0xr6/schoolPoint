@@ -1,6 +1,6 @@
 # schoolPoint — Architecture and Rebuild Plan
 
-Status: **Stage 0 — plan approved with changes. Stage 1 has not started.**
+Status: **Stages 0–6 complete** (plan, foundation, people, attendance, fees, reports, dashboards and polish). Stage 7 release hardening has not started.
 
 This document is the approval gate for the rebuild.
 
@@ -1224,7 +1224,7 @@ Both SQLite and MySQL test runs are required. The MySQL suite must include the t
 
 ### Stage 0 — Plan and scaffold
 
-Status: **complete, awaiting go-ahead for Stage 1**
+Status: **complete**
 
 Deliverables:
 

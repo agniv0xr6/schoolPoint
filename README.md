@@ -2,9 +2,9 @@
 
 schoolPoint is a school management system built with Laravel 13.
 
-Current state: **Stages 1–5 complete** (foundation, people, attendance, fees and reports).
+Current state: **Stages 1–6 complete** (foundation, people, attendance, fees, reports, dashboards and polish). Stage 7 release hardening is not started.
 
-The full product plan is in [ARCHITECTURE.md](ARCHITECTURE.md).
+The full product plan is in [ARCHITECTURE.md](ARCHITECTURE.md). For the customer demo, start with [DEMO_READY.md](DEMO_READY.md).
 
 ## Stack
 
@@ -34,6 +34,18 @@ Create the first administrator:
 ```sh
 php artisan app:create-admin
 ```
+
+## Demo data
+
+To rebuild the full demo school (students, classes, teachers, attendance
+history through yesterday, fees with payment history) plus the demo logins:
+
+```sh
+bash scripts/reset-demo.sh
+```
+
+Logins: `admin / schoolPoint2026` and `teacher1 / teacher2026`.
+See [DEMO_READY.md](DEMO_READY.md) for the demo script.
 
 Other commands:
 

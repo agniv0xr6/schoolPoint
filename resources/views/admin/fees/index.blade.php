@@ -53,8 +53,13 @@
             <div class="empty-state">
                 <div class="empty-state-icon"><i class="bi bi-cash-stack"></i></div>
                 <h2 class="h5">{{ __('messages.nothing_here') }}</h2>
-                <p class="text-muted mb-3">{{ __('messages.no_fees') }}</p>
-                <a class="btn btn-primary" href="{{ route('fees.bill') }}"><i class="bi bi-receipt me-1"></i>{{ __('messages.bill_class') }}</a>
+                @if($search !== '' || (string) $classId !== 'all' || $status !== 'all')
+                    <p class="text-muted mb-3">{{ __('messages.no_results') }}</p>
+                    <a class="btn btn-outline-primary" href="{{ route('fees.index') }}">{{ __('messages.clear_filters') }}</a>
+                @else
+                    <p class="text-muted mb-3">{{ __('messages.no_fees') }}</p>
+                    <a class="btn btn-primary" href="{{ route('fees.bill') }}"><i class="bi bi-receipt me-1"></i>{{ __('messages.bill_class') }}</a>
+                @endif
             </div>
         @else
             <div class="table-responsive">

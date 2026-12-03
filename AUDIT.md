@@ -59,6 +59,32 @@ Recorded here because the brief says to note every simple-safe choice.
 
 ---
 
+## Decisions taken while verifying the demo (Phase 4)
+
+1. **One scripted click-through instead of manual clicking**: every admin and
+   teacher flow is exercised by `scripts/demo-walkthrough.mjs` (34 steps —
+   CRUD, search, import page, attendance take/save/print/CSV, bill → pay →
+   receipt → reverse → void, all reports + print/CSV, settings, security,
+   role-guard 403s, guest redirect). It screenshots each step into
+   `storage/screenshots/walkthrough/` and fails on console errors or any
+   unexpected HTTP ≥ 400. Result: **34/34, 0 console errors, 0 unexpected
+   responses**.
+2. **Filtered empty states said "no students" instead of "no results"**: the
+   six list pages (students, teachers, classes, subjects, fees, fee structures)
+   showed their *unfiltered* empty message when a search/filter matched
+   nothing. **Fixed**: with active filters they now show "No results found" +
+   a *Clear filters* button. (Found by the walkthrough's search step.)
+3. **Creating a teacher lands on the one-time credentials slip by design** —
+   not a success flash. The walkthrough asserts the slip page instead.
+4. **Demo mutations during verification are disposable**: the walkthrough
+   creates a student/teacher/class/subject, marks today's attendance, records,
+   reverses and voids a fee. `reset-demo.sh` is re-run afterwards, so the
+   database the customer sees is pristine.
+5. **Suite after all Phase 4 changes: 119 tests, 594 assertions, 118 passed,
+   1 skipped** (`FeeConcurrencyTest`, MySQL-only by design).
+
+---
+
 ## Blockers
 
 ### B1. Dashboards are Stage-1 placeholders — the first screen the customer sees — **FIXED in Phase 3**
@@ -70,21 +96,24 @@ Recorded here because the brief says to note every simple-safe choice.
   actions). `foundation_ready`/`foundation_help`/`quick_links` lang keys removed;
   12 new keys added. `DashboardTest` (3 tests) locks the behaviour in.
 
-### B2. `scripts/reset-demo.sh` produces a hollow school
+### B2. `scripts/reset-demo.sh` produces a hollow school — **FIXED in Phase 4**
 - `DemoDataSeeder` creates classes, subjects, teachers, students, fee
   structures and fees — but **zero attendance rows and zero fee payments**
   (grep: `FeePayment`/`Attendance::` = 0 hits; test asserts neither).
-- The current database *has* 450 attendance rows and 41 payments only because
-  they were made by hand in November. Running the required Phase-4 reset wipes
-  them: every report, receipt, analytics card and "today's attendance" widget
-  would show **nothing**.
-- **Fix in Phase 4**: after `reset-demo.sh`, seed a demo attendance + payment
-  history (or extend the seeder — see B3).
+- **Fixed**: `DemoDataSeeder::seedAttendance()` writes 630 attendance rows
+  (Mon–Fri, last month through yesterday, three statuses, class teachers mark
+  their own classes via `SaveAttendanceAction`) and `seedPayments()` records 40
+  payments via `RecordFeePaymentAction` (refs `DEMO-0001`…, cash, spread over
+  the last month). Asserted by
+  `DemoDataSeederTest::it_seeds_attendance_and_payment_history`.
 
-### B3. Demo data is stale relative to "today"
-- Attendance range `2026-11-01 .. 2026-11-19`; last payment `2026-11-18`.
-  Today is **2026-12-03**: no attendance today, nothing "this month" on reports.
-- **Fix in Phase 4** together with B2 (regenerate dates from `now()`).
+### B3. Demo data is stale relative to "today" — **FIXED in Phase 4**
+- Old: attendance `2026-11-01 .. 2026-11-19`, last payment `2026-11-18`.
+- **Fixed**: all dates now derive from `now()`. Attendance runs through
+  **yesterday** with **today deliberately left unmarked** so the demo can run
+  the take-attendance flow live; fees mix to 20 paid / 20 partial / 20 unpaid;
+  payments land within the last month so "this month" reports and receipts have
+  content.
 
 ### B4. Dead placeholder code still in the tree — **FIXED in Phase 3**
 - `app/Http/Controllers/PlaceholderController.php` **deleted** (verified: no
@@ -97,12 +126,12 @@ Recorded here because the brief says to note every simple-safe choice.
 
 ## Should fix
 
-### S1. Stale documentation header
-- `ARCHITECTURE.md:3` says *"Status: Stage 0 — plan approved. Stage 1 has not
-  started"* while Stages 1–5 are complete. The body (delivery stages) is still
-  the correct spec. **Fix: one-line status update.**
-- `README.md` is accurate (says stages 1–5 complete) but omits the demo logins
-  and the `/root` path rule → covered by `DEMO_READY.md` in Phase 4.
+### S1. Stale documentation header — **FIXED in Phase 4**
+- `ARCHITECTURE.md:3` said *"Status: Stage 0 — plan approved. Stage 1 has not
+  started"* (and Stage 0's own line said "awaiting go-ahead for Stage 1").
+  **Fixed**: both now say Stages 0–6 complete, Stage 7 not started.
+- `README.md` updated to Stages 1–6, with a Demo data section (reset script +
+  logins) pointing at `DEMO_READY.md`.
 
 ### S2. Unreachable `welcome.blade.php` with a broken link — **FIXED in Phase 3**
 - No route serves `view('welcome')`; the file linked to `route('register')`,

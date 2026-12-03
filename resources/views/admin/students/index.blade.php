@@ -50,8 +50,13 @@
             <div class="empty-state">
                 <div class="empty-state-icon"><i class="bi bi-people"></i></div>
                 <h2 class="h5">{{ __('messages.nothing_here') }}</h2>
-                <p class="text-muted mb-3">{{ __('messages.no_students') }}</p>
-                <a class="btn btn-primary" href="{{ route('students.create') }}"><i class="bi bi-plus-lg me-1"></i>{{ __('messages.add_student') }}</a>
+                @if($search !== '' || (string) $classId !== 'all' || $status !== 'all')
+                    <p class="text-muted mb-3">{{ __('messages.no_results') }}</p>
+                    <a class="btn btn-outline-primary" href="{{ route('students.index') }}">{{ __('messages.clear_filters') }}</a>
+                @else
+                    <p class="text-muted mb-3">{{ __('messages.no_students') }}</p>
+                    <a class="btn btn-primary" href="{{ route('students.create') }}"><i class="bi bi-plus-lg me-1"></i>{{ __('messages.add_student') }}</a>
+                @endif
             </div>
         @else
             <div class="table-responsive">

@@ -2,15 +2,21 @@
 
 namespace Database\Seeders;
 
+use App\Actions\Attendance\SaveAttendanceAction;
+use App\Actions\Fees\RecordFeePaymentAction;
 use App\Actions\Students\CreateStudentAction;
+use App\Models\Attendance;
 use App\Models\ClassSubject;
 use App\Models\Fee;
+use App\Models\FeePayment;
 use App\Models\FeeStructure;
 use App\Models\SchoolClass;
+use App\Models\Setting;
 use App\Models\Student;
 use App\Models\Subject;
 use App\Models\Teacher;
 use App\Models\User;
+use App\Support\SchoolDays;
 use Illuminate\Database\Seeder;
 
 class DemoDataSeeder extends Seeder
@@ -85,6 +91,97 @@ class DemoDataSeeder extends Seeder
         }
 
         $this->seedFees($classes);
+        $this->seedAttendance($classes, $teachers);
+        $this->seedPayments();
+    }
+
+    /**
+     * Attendance history for the last ~4 school weeks, through yesterday.
+     * Today is left unmarked so the demo can show the take-attendance flow live.
+     */
+    private function seedAttendance($classes, $teachers): void
+    {
+        $dates = SchoolDays::datesBetween(
+            now()->subDays(29)->startOfDay(),
+            now()->subDay()->startOfDay(),
+            Setting::schoolDays(),
+        );
+
+        if ($dates === []) {
+            return;
+        }
+
+        $action = app(SaveAttendanceAction::class);
+
+        foreach ($classes as $classIndex => $class) {
+            $students = Student::where('class_id', $class->id)
+                ->where('status', 'active')
+                ->orderBy('id')
+                ->pluck('id');
+
+            $marker = $teachers[$classIndex]->user;
+
+            if ($students->isEmpty() || ! $marker) {
+                continue;
+            }
+
+            foreach ($dates as $dayIndex => $date) {
+                $statuses = [];
+
+                foreach ($students as $studentIndex => $studentId) {
+                    $roll = ($classIndex * 7 + $dayIndex * 3 + $studentIndex) % 10;
+                    $statuses[$studentId] = $roll === 0
+                        ? 'absent'
+                        : ($roll <= 2 ? 'late' : 'present');
+                }
+
+                $action->handle($class, $date, $statuses, null, $marker);
+            }
+        }
+    }
+
+    /**
+     * A payment history so fee reports and analytics are not hollow after a reset:
+     * every third fee is collected in full, every third is half paid, the rest unpaid.
+     */
+    private function seedPayments(): void
+    {
+        $payer = User::where('role', 'admin')->orderBy('id')->first()
+            ?? User::where('username', 'teacher1')->first()
+            ?? User::where('role', 'teacher')->orderBy('id')->first();
+
+        if (! $payer) {
+            return;
+        }
+
+        $action = app(RecordFeePaymentAction::class);
+        $fees = Fee::where('status', '!=', 'void')->orderBy('id')->get();
+
+        foreach ($fees as $index => $fee) {
+            if (FeePayment::where('fee_id', $fee->id)->exists()) {
+                continue;
+            }
+
+            $mode = $index % 3;
+
+            if ($mode === 2) {
+                continue;
+            }
+
+            $balance = bcsub((string) $fee->amount, (string) $fee->amount_paid, 2);
+
+            if (bccomp($balance, '0.00', 2) <= 0) {
+                continue;
+            }
+
+            $action->handle($fee, [
+                'reference' => sprintf('DEMO-%04d', $fee->id),
+                'amount' => $mode === 0 ? $balance : bcdiv($balance, '2', 2),
+                'paid_at' => now()->subDays(($index % 26) + 2)->toDateString(),
+                'method' => 'cash',
+                'note' => null,
+            ], $payer);
+        }
     }
 
     private function seedFees($classes): void

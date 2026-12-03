@@ -296,6 +296,26 @@ already index `date`, `paid_at`, `due_date`, `class_id`).
 bash scripts/reset-demo.sh
 ```
 
+Wipes every table, migrates, seeds settings + demo data, and recreates the
+demo logins:
+
+| Role | Username | Password |
+|---|---|---|
+| Admin | `admin` | `schoolPoint2026` |
+| Teacher | `teacher1` | `teacher2026` |
+
+The demo data includes attendance history through yesterday (today left
+unmarked so the take-attendance flow can be shown live) and a fee ledger with
+paid / partial / unpaid balances plus recorded payments. Override the admin
+credentials with `ADMIN_USER` / `ADMIN_PASS` environment variables.
+
+To verify every admin and teacher flow in a real browser after a reset:
+
+```sh
+node scripts/demo-walkthrough.mjs        # needs a running `php artisan serve`
+node scripts/capture-audit.mjs            # screenshot set for AUDIT.md
+```
+
 ### Wipe everything by hand
 
 ```sh
