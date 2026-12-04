@@ -8,7 +8,7 @@
     body { margin: 0; background: #fff; }
     main.container { max-width: none; padding: 0 !important; }
     .screen-only { padding: 16px; }
-    .id-card-preview { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 20px; padding: 0 16px 16px; }
+    .id-card-preview { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: center; gap: 20px; padding: 0 16px 16px; }
     .card-expiry-field { width: 180px; }
     @media print {
         .screen-only { display: none !important; }

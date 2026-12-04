@@ -30,6 +30,9 @@ const shots = [
 
 // A phone-sized pass over the pages that change most on a narrow screen.
 const mobileShots = [
+    ['m-login', '/login', false, null],
+    ['m-admin-dashboard', '/dashboard', true, null],
+    ['m-admin-students', '/students', true, null],
     ['m-admin-take-attendance', '/attendance/take?class_id=1', true, null],
     ['m-admin-attendance', '/attendance', true, null],
     ['m-admin-report-school', '/reports/school?range=this_month', true, null],
@@ -67,6 +70,14 @@ try {
                 page.waitForNavigation({ waitUntil: 'networkidle0' }),
                 page.click('button[type="submit"]'),
             ]);
+        } else {
+            // Login shots must not inherit the cookie from an earlier page.
+            await page.goto(`${baseUrl}/login`, { waitUntil: 'networkidle0' });
+            const cookies = await page.cookies();
+            if (cookies.length) {
+                await page.deleteCookie(...cookies);
+                await page.goto(`${baseUrl}/login`, { waitUntil: 'networkidle0' });
+            }
         }
 
         await page.goto(`${baseUrl}${url}`, { waitUntil: 'networkidle0' });

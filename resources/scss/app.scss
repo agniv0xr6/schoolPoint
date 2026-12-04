@@ -812,6 +812,7 @@ code {
     line-height: 1.1;
     color: $ink-900;
     font-variant-numeric: tabular-nums;
+    white-space: nowrap;
 }
 
 .quick-actions {
@@ -2481,6 +2482,10 @@ code {
 
     .auth-form-card {
         padding: 1.5rem;
+    }
+
+    .id-card-preview {
+        justify-content: center;
     }
 }
 
