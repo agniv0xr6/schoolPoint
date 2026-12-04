@@ -54,9 +54,29 @@ class IdCardTest extends TestCase
             ->assertSee('RA-S-01')
             ->assertSee('STUDENT')
             ->assertSee('Joined')
+            ->assertSee(__('messages.card_identity_title'))
+            ->assertSee('If found, please call')
+            ->assertSee('31 Dec 2027')
             ->assertSee('data:image/svg+xml;base64', false);
 
         $this->assertDatabaseHas('audit_logs', ['action' => 'id_cards.printed']);
+    }
+
+    #[Test]
+    public function date_of_birth_and_guardian_name_are_not_required_for_a_card(): void
+    {
+        $student = $this->student([
+            'photo_path' => 'photos/students/test.jpg',
+            'date_of_birth' => null,
+            'guardian_name' => '',
+        ]);
+
+        $this->assertSame([], \App\Support\IdCardEligibility::studentMissing($student));
+
+        $this->actingAs($this->admin())->get(route('students.id-card', $student))
+            ->assertSuccessful()
+            ->assertDontSee(__('messages.date_of_birth'))
+            ->assertDontSee(__('messages.guardian_name'));
     }
 
     #[Test]
@@ -88,10 +108,13 @@ class IdCardTest extends TestCase
         $this->actingAs($admin)->get(route('teachers.id-card', $teacher))
             ->assertSuccessful()
             ->assertSee('RA-T-01')
-            ->assertSee('TEACHER');
+            ->assertSee('TEACHER')
+            ->assertSee('31 Dec 2027');
 
         $this->actingAs($teacherUser)->get(route('teachers.id-card', $teacher))->assertForbidden();
         $this->actingAs($teacherUser)->get(route('students.id-card', $this->student(['photo_path' => 'photos/students/test.jpg'])))->assertForbidden();
+        $this->actingAs($teacherUser)->get(route('teachers.id-cards'))->assertForbidden();
+        $this->actingAs($teacherUser)->get(route('classes.id-cards', $teacher->classTeacherClasses()->first() ?? SchoolClass::create(['name' => 'Class 9', 'status' => 'active'])))->assertForbidden();
     }
 
     #[Test]

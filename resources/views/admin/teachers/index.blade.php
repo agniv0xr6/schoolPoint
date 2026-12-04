@@ -9,7 +9,9 @@
             <p>{{ __('messages.teacher_list_help') }}</p>
         </div>
                 <div class="d-flex flex-wrap gap-2">
-            <a class="btn btn-outline-secondary" href="{{ route('teachers.id-cards') }}"><i class="bi bi-credit-card me-1"></i>{{ __('messages.print_id_cards') }}</a>
+            @can('viewAny', \App\Models\Teacher::class)
+                <a class="btn btn-outline-secondary" href="{{ route('teachers.id-cards', ['print' => 1]) }}"><i class="bi bi-download me-1"></i>{{ __('messages.download_id_cards') }}</a>
+            @endcan
             <a class="btn btn-primary" href="{{ route('teachers.create') }}"><i class="bi bi-plus-lg me-1"></i>{{ __('messages.add_teacher') }}</a>
         </div>
     </div>

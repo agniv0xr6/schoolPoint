@@ -9,7 +9,9 @@
             <p>{{ __('messages.class_roster') }} · {{ $class->students->count() }} {{ __('messages.student_count') }}</p>
         </div>
         <div class="d-flex flex-wrap gap-2">
-            <a class="btn btn-outline-secondary" href="{{ route('classes.id-cards', $class) }}"><i class="bi bi-credit-card me-1"></i>{{ __('messages.print_id_cards') }}</a>
+            @can('viewAny', \App\Models\Student::class)
+                <a class="btn btn-outline-secondary" href="{{ route('classes.id-cards', ['class' => $class, 'print' => 1]) }}"><i class="bi bi-download me-1"></i>{{ __('messages.download_id_cards') }}</a>
+            @endcan
             <a class="btn btn-primary" href="{{ route('classes.edit', $class) }}"><i class="bi bi-pencil me-1"></i>{{ __('messages.edit') }}</a>
             @if($class->status === 'active')
                 <form method="POST" action="{{ route('classes.archive', $class) }}" onsubmit="return confirm('{{ __('messages.archive_class_confirm') }}')">

@@ -31,6 +31,7 @@ class IdCardController extends Controller
 
         return view('id-cards.student', $this->cardData([
             'student' => $student,
+            'contact' => $student->guardian_phone,
             'qrCode' => $this->qr($student->student_id),
         ]));
     }
@@ -51,6 +52,7 @@ class IdCardController extends Controller
         return view('id-cards.teacher', $this->cardData([
             'teacher' => $teacher,
             'subjects' => IdCardEligibility::subjects($teacher),
+            'contact' => $teacher->phone,
             'qrCode' => $this->qr($teacher->teacher_id),
         ]));
     }
@@ -100,11 +102,17 @@ class IdCardController extends Controller
     /** @return array<string, mixed> */
     private function cardData(array $data): array
     {
+        $expiry = \Illuminate\Support\Carbon::parse(
+            Setting::get('id_card_valid_until') ?: now()->addYear()->toDateString()
+        );
+
         return array_merge([
             'schoolName' => Setting::get('school_name', config('app.name')),
             'schoolPhone' => Setting::get('school_phone'),
             'schoolAddress' => Setting::get('school_address'),
             'issued' => now()->toDateString(),
+            'expires' => $expiry->format('j M Y'),
+            'expiryIso' => $expiry->toDateString(),
         ], $data);
     }
 

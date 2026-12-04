@@ -4,10 +4,13 @@
 
 @push('styles')
 <style>
-    @page { size: A4 portrait; margin: 10mm; }
+    @page { size: A4 portrait; margin: 8mm; }
     body { margin: 0; background: #fff; }
     main.container { max-width: none; padding: 0 !important; }
-    .sheet-page { display: grid; grid-template-columns: repeat(2, 85.6mm); grid-auto-rows: 54mm; gap: 4mm; justify-content: center; margin-bottom: 8mm; }
+    .sheet-page { display: grid; grid-template-columns: repeat(3, 54mm); grid-auto-rows: 85.6mm; gap: 3mm 5mm; justify-content: center; margin-bottom: 8mm; }
+    .sheet-slot { position: relative; width: 54mm; height: 85.6mm; }
+    /* Thin cut guides, drawn in the gap between cards. */
+    .sheet-slot::after { content: ''; position: absolute; inset: -1.5mm; border: 0.15mm dashed #b8c2d2; pointer-events: none; }
     /* Screen preview: show the A4 sheet as a piece of paper. */
     @media screen and (min-width: 992px) {
         .sheet-page {
@@ -25,13 +28,16 @@
     @media screen and (max-width: 991.98px) {
         .sheet-page {
             grid-template-columns: 1fr;
+            grid-auto-rows: auto;
             justify-items: center;
+            gap: 14px;
             margin-bottom: 16px;
         }
+        .sheet-slot { width: 54mm; }
     }
     @media print {
         .screen-only { display: none !important; }
-        .sheet-page { break-after: page; page-break-after: always; }
+        .sheet-page { margin-bottom: 0; break-after: page; page-break-after: always; }
         .sheet-page:last-child { break-after: auto; page-break-after: auto; }
     }
 </style>
@@ -39,7 +45,7 @@
 
 @section('content')
     <div class="screen-only">
-        <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-3">
+        <div class="d-flex flex-wrap justify-content-between align-items-end gap-3 mb-3">
             <div>
                 <h1 class="h5 mb-1">{{ __('messages.print_id_cards') }} &middot; {{ $class->name }}</h1>
                 <p class="text-muted small mb-0">{{ __('messages.sheet_help') }}</p>
@@ -58,12 +64,30 @@
         @endif
     </div>
 
-    @foreach($ready->chunk(8) as $page)
+    @foreach($ready->chunk(9) as $page)
+        @php
+            $page = $page->values();
+        @endphp
         <div class="sheet-page">
             @foreach($page as $student)
                 @php($qrCode = $qrs[$student->id])
-                @include('id-cards.partials.student-front')
+                @php($contact = $student->guardian_phone)
+                <div class="sheet-slot">@include('id-cards.partials.student-front')</div>
+            @endforeach
+        </div>
+
+        <div class="sheet-page">
+            @foreach($page->chunk(3) as $row)
+                @foreach($row->reverse() as $student)
+                    @php($qrCode = $qrs[$student->id])
+                    @php($contact = $student->guardian_phone)
+                    <div class="sheet-slot">@include('id-cards.partials.student-back')</div>
+                @endforeach
             @endforeach
         </div>
     @endforeach
+
+    @if(request()->boolean('print'))
+        <script>window.addEventListener('load', function () { window.print(); });</script>
+    @endif
 @endsection

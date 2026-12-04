@@ -24,14 +24,8 @@ final class IdCardEligibility
         if (! $student->photo_path) {
             $missing[] = __('messages.card_need_photo');
         }
-        if (! $student->date_of_birth) {
-            $missing[] = __('messages.card_need_dob');
-        }
-        if (! $student->guardian_name) {
-            $missing[] = __('messages.card_need_guardian_name');
-        }
         if (! $student->guardian_phone) {
-            $missing[] = __('messages.card_need_guardian_phone');
+            $missing[] = __('messages.card_need_contact');
         }
 
         return $missing;

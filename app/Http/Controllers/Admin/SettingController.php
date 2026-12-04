@@ -30,6 +30,7 @@ class SettingController extends Controller
             'currency' => ['required', 'in:USD,KES,UGX,EUR,SOS,ETB,TZS'],
             'student_id_prefix' => ['required', 'alpha_num', 'max:5'],
             'receipt_prefix' => ['required', 'alpha_num', 'max:10'],
+            'id_card_valid_until' => ['nullable', 'date'],
             'timezone' => ['required', 'timezone'],
             'school_days' => ['required', 'array', 'min:1'],
             'school_days.*' => ['integer', 'between:1,7'],

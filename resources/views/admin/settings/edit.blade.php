@@ -76,6 +76,14 @@
                         <div class="form-text">{{ __('messages.receipt_prefix_help') }}</div>
                         @error('receipt_prefix')<span class="invalid-feedback">{{ $message }}</span>@enderror
                     </div>
+
+                    <div class="mb-3">
+                        <label class="form-label" for="id_card_valid_until">{{ __('messages.card_valid_until') }}</label>
+                        <input class="form-control @error('id_card_valid_until') is-invalid @enderror" id="id_card_valid_until"
+                               name="id_card_valid_until" type="date" value="{{ old('id_card_valid_until', $settings['id_card_valid_until'] ?? '') }}">
+                        <div class="form-text">{{ __('messages.card_valid_until_help') }}</div>
+                        @error('id_card_valid_until')<span class="invalid-feedback">{{ $message }}</span>@enderror
+                    </div>
                 </div>
             </div>
 

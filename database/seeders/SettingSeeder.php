@@ -18,6 +18,7 @@ class SettingSeeder extends Seeder
             'currency' => 'USD',
             'student_id_prefix' => 'RA',
             'receipt_prefix' => 'RCPT',
+            'id_card_valid_until' => '2027-12-31',
             'timezone' => 'Africa/Mogadishu',
             'school_days' => json_encode([1, 2, 3, 4, 5]),
         ];
