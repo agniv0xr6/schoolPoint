@@ -43,36 +43,16 @@
         @php($classRate = $totalMarks > 0 ? round((($summary['present'] + $summary['late']) / $totalMarks) * 100, 1) : 0.0)
         <div class="row g-3 mb-3">
             <div class="col-6 col-lg-3">
-                <div class="dashboard-card analytics-stat h-100">
-                    <div class="analytics-label">{{ __('messages.present') }}</div>
-                    <div class="analytics-value">{{ $summary['present'] }}</div>
-                    <div class="analytics-meta">{{ $share($summary['present']) }}% {{ __('messages.of_marks') }}</div>
-                </div>
+                <x-report-kpi :label="__('messages.present')" :value="$summary['present']" :meta="$share($summary['present']).'% '.__('messages.of_marks')" icon="bi-check2-circle" tone="green" />
             </div>
             <div class="col-6 col-lg-3">
-                <div class="dashboard-card analytics-stat h-100">
-                    <div class="analytics-label">{{ __('messages.late') }}</div>
-                    <div class="analytics-value">{{ $summary['late'] }}</div>
-                    <div class="analytics-meta">{{ $share($summary['late']) }}% {{ __('messages.of_marks') }}</div>
-                </div>
+                <x-report-kpi :label="__('messages.late')" :value="$summary['late']" :meta="$share($summary['late']).'% '.__('messages.of_marks')" icon="bi-clock-history" tone="amber" />
             </div>
             <div class="col-6 col-lg-3">
-                <div class="dashboard-card analytics-stat h-100">
-                    <div class="analytics-label">{{ __('messages.absent') }}</div>
-                    <div class="analytics-value">{{ $summary['absent'] }}</div>
-                    <div class="analytics-meta">{{ $share($summary['absent']) }}% {{ __('messages.of_marks') }}</div>
-                </div>
+                <x-report-kpi :label="__('messages.absent')" :value="$summary['absent']" :meta="$share($summary['absent']).'% '.__('messages.of_marks')" icon="bi-x-circle" tone="red" />
             </div>
             <div class="col-6 col-lg-3">
-                <div class="dashboard-card analytics-stat h-100">
-                    <div class="analytics-label">{{ __('messages.report_attendance') }}</div>
-                    <div class="analytics-value">{{ $classRate }}%</div>
-                    <div class="progress att-rate-progress" style="height: 8px; margin-top: .5rem;" role="progressbar"
-                         aria-valuenow="{{ $classRate }}" aria-valuemin="0" aria-valuemax="100">
-                        <div class="progress-bar" style="width: {{ min(100, $classRate) }}%"></div>
-                    </div>
-                    <div class="analytics-meta mt-2">{{ __('messages.this_month_so_far') }} · {{ __('messages.recorded_marks', ['count' => $totalMarks]) }}</div>
-                </div>
+                <x-report-kpi :label="__('messages.report_attendance')" :value="$classRate.'%'" :meta="__('messages.this_month_so_far').' · '.__('messages.recorded_marks', ['count' => $totalMarks])" icon="bi-graph-up" tone="blue" :progress="$classRate" />
             </div>
         </div>
     @endif
@@ -178,8 +158,21 @@
                 </a>
             </div>
         @else
+            <div class="attendance-grid-head">
+                <div>
+                    <h2>{{ __('messages.attendance_grid') }}</h2>
+                    <p>{{ __('messages.attendance_grid_help') }}</p>
+                </div>
+                <div class="attendance-grid-legend">
+                    <span><span class="att-day att-day--present"><i class="bi bi-check-lg"></i></span>{{ __('messages.present') }}</span>
+                    <span><span class="att-day att-day--late"><i class="bi bi-clock"></i></span>{{ __('messages.late') }}</span>
+                    <span><span class="att-day att-day--absent"><i class="bi bi-x-lg"></i></span>{{ __('messages.absent') }}</span>
+                    <span><span class="att-day att-day--off"></span>{{ __('messages.non_school_day') }}</span>
+                </div>
+            </div>
+
             <div class="table-responsive attendance-grid-scroll">
-                <table class="table table-bordered attendance-grid mb-0">
+                <table class="table attendance-grid mb-0">
                     <thead>
                     <tr>
                         <th class="sticky-name">{{ __('messages.student_name') }}</th>
@@ -205,13 +198,15 @@
                                 @php($isSchoolDay = \App\Support\SchoolDays::isSchoolDay($day, $schoolDays))
                                 <td class="text-center attendance-cell {{ $isSchoolDay ? '' : 'non-school' }}">
                                     @if($isSchoolDay)
-                                        <a href="{{ route('attendance.take', ['class_id' => $class->id, 'date' => $day->toDateString()]) }}" class="d-inline-grid" style="min-width: 28px; min-height: 28px; place-items: center;">
+                                        <a href="{{ route('attendance.take', ['class_id' => $class->id, 'date' => $day->toDateString()]) }}" class="att-day-link" title="{{ $day->format('j M Y') }}">
                                             @if($record?->status === 'present')
-                                                <i class="bi bi-check-lg text-success"></i>
+                                                <span class="att-day att-day--present"><i class="bi bi-check-lg"></i></span>
                                             @elseif($record?->status === 'absent')
-                                                <i class="bi bi-x-lg text-danger"></i>
+                                                <span class="att-day att-day--absent"><i class="bi bi-x-lg"></i></span>
                                             @elseif($record?->status === 'late')
-                                                <i class="bi bi-clock-fill text-warning"></i>
+                                                <span class="att-day att-day--late"><i class="bi bi-clock"></i></span>
+                                            @else
+                                                <span class="att-day att-day--empty"></span>
                                             @endif
                                         </a>
                                     @endif
@@ -219,7 +214,7 @@
                             @endforeach
                             <td class="text-center">
                                 @php($gridMarked = $studentSummary['present'] + $studentSummary['late'] + $studentSummary['absent'])
-                                {{ $gridMarked > 0 ? round((($studentSummary['present'] + $studentSummary['late']) / $gridMarked) * 100, 1) : 0.0 }}%
+                                <span class="att-grid-rate">{{ $gridMarked > 0 ? round((($studentSummary['present'] + $studentSummary['late']) / $gridMarked) * 100, 1) : 0.0 }}%</span>
                             </td>
                         </tr>
                     @endforeach

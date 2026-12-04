@@ -16,8 +16,17 @@
     <div class="id-card-details">
         <div class="id-card-name">{{ $student->name }}</div>
         <div class="id-card-id">{{ $student->student_id }}</div>
-        <div class="id-card-meta">{{ $student->schoolClass?->name ?? '-' }}</div>
-        <div class="id-card-meta">{{ __('messages.joined_year') }} {{ optional($student->admission_date)->year ?? $student->created_at->year }}</div>
+
+        <div class="id-card-facts">
+            <div class="id-card-fact">
+                <span>{{ __('messages.class') }}</span>
+                <strong>{{ $student->schoolClass?->name ?? '-' }}</strong>
+            </div>
+            <div class="id-card-fact">
+                <span>{{ __('messages.issued') }}</span>
+                <strong>{{ $issued }}</strong>
+            </div>
+        </div>
     </div>
 
     <div class="id-card-stripe"></div>

@@ -335,7 +335,7 @@ code {
     color: $ink-500;
     margin: 0.35rem 0 0;
     font-size: 0.875rem;
-    max-width: 70ch;
+    max-width: 90ch;
 }
 
 .dashboard-heading > div + div {
@@ -441,6 +441,10 @@ code {
     border-radius: 50%;
     background: currentColor;
     vertical-align: 1px;
+}
+
+.report-table > :not(caption) > * > * {
+    padding: 0.6rem;
 }
 
 .person-cell {
@@ -1400,6 +1404,49 @@ code {
 // ---------------------------------------------------------------------------
 // Attendance grid and trend
 // ---------------------------------------------------------------------------
+.attendance-grid-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-bottom: 1rem;
+}
+
+.attendance-grid-head h2 {
+    margin: 0;
+    color: $ink-900;
+    font-size: 0.95rem;
+    font-weight: 600;
+}
+
+.attendance-grid-head p {
+    margin: 0.25rem 0 0;
+    color: $ink-500;
+    font-size: 0.8rem;
+}
+
+.attendance-grid-legend {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.9rem;
+    color: $ink-500;
+    font-size: 0.78rem;
+
+    > span {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.4rem;
+    }
+
+    .att-day {
+        width: 18px;
+        height: 18px;
+        font-size: 0.6rem;
+    }
+}
+
 .attendance-grid-scroll {
     max-height: 72vh;
     overflow: auto;
@@ -1414,34 +1461,115 @@ code {
 .attendance-grid thead th {
     position: sticky;
     top: 0;
-    background: $surface;
     z-index: 3;
+    padding: 0.55rem 0.35rem;
+    background: #f8fafc;
+    border-bottom: 1px solid $line;
     color: $ink-500;
-    font-size: 0.75rem;
+    font-size: 0.7rem;
     font-weight: 600;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
     white-space: nowrap;
+}
+
+.attendance-grid tbody td {
+    padding: 0.35rem;
+    border-bottom: 1px solid $line-soft;
+    vertical-align: middle;
+}
+
+.attendance-grid tbody tr:hover td {
+    background: rgba($sp-blue, 0.035);
 }
 
 .attendance-grid .sticky-name {
     position: sticky;
     left: 0;
-    background: $surface;
     z-index: 2;
     min-width: 180px;
+    padding-left: 0.75rem;
+    background: $surface;
+    text-align: left;
+
+    a {
+        color: $ink-900;
+        font-weight: 600;
+    }
 }
 
 .attendance-grid thead .sticky-name {
     z-index: 4;
+    background: #f8fafc;
 }
 
 .attendance-grid .non-school {
-    background: #f6f8fb;
+    background: #f8fafc;
     color: $ink-400;
 }
 
 .attendance-grid .attendance-cell {
     min-width: 34px;
     height: 34px;
+}
+
+.att-day {
+    display: inline-grid;
+    place-items: center;
+    width: 24px;
+    height: 24px;
+    border-radius: 6px;
+    font-size: 0.72rem;
+    line-height: 1;
+}
+
+.att-day--present {
+    background: $sp-green-soft;
+    color: $sp-green;
+}
+
+.att-day--late {
+    background: $sp-amber-soft;
+    color: $sp-amber;
+}
+
+.att-day--absent {
+    background: $sp-red-soft;
+    color: $sp-red;
+}
+
+.att-day--empty {
+    width: 18px;
+    height: 18px;
+    border: 1px dashed rgba($ink-400, 0.7);
+    border-radius: 50%;
+    background: transparent;
+}
+
+.att-day--off {
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    background: #e8edf3;
+}
+
+.att-day-link {
+    display: inline-grid;
+    place-items: center;
+    color: inherit;
+
+    &:hover .att-day--empty,
+    &:focus .att-day--empty {
+        border-color: $sp-blue;
+        background: $sp-blue-soft;
+    }
+}
+
+.att-grid-rate {
+    color: $ink-900;
+    font-size: 0.82rem;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
 }
 
 // ---------------------------------------------------------------------------
@@ -1608,17 +1736,126 @@ code {
     gap: 0.15rem;
 
     .analytics-value {
-        font-size: 1.5rem;
+        margin-top: 0.35rem;
+        font-size: 1.65rem;
     }
 
     .progress {
         width: 100%;
-        margin-top: 0.5rem;
+        margin-top: 0.65rem;
     }
 
     .analytics-meta {
         margin-top: auto;
-        padding-top: 0.5rem;
+        padding-top: 0.6rem;
+    }
+}
+
+.report-kpi-head {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    min-width: 0;
+}
+
+.report-kpi-icon {
+    display: inline-grid;
+    place-items: center;
+    flex: 0 0 34px;
+    width: 34px;
+    height: 34px;
+    border-radius: 10px;
+    background: $sp-blue-soft;
+    color: $sp-blue;
+    font-size: 0.95rem;
+}
+
+.report-kpi--green .report-kpi-icon {
+    background: $sp-green-soft;
+    color: $sp-green;
+}
+
+.report-kpi--amber .report-kpi-icon {
+    background: $sp-amber-soft;
+    color: $sp-amber;
+}
+
+.report-kpi--red .report-kpi-icon {
+    background: $sp-red-soft;
+    color: $sp-red;
+}
+
+.report-kpi--green .att-rate-progress .progress-bar {
+    background: $sp-green;
+}
+
+.report-kpi--amber .att-rate-progress .progress-bar {
+    background: $sp-amber;
+}
+
+.report-profile {
+    dl.row {
+        --bs-gutter-x: 0;
+        margin: 0;
+    }
+
+    dt,
+    dd {
+        margin: 0;
+        padding: 0.55rem 0;
+        border-bottom: 1px solid $line-soft;
+        font-size: 0.84rem;
+    }
+
+    dt {
+        color: $ink-500;
+        font-weight: 500;
+        white-space: nowrap;
+    }
+
+    dd {
+        color: $ink-900;
+        font-weight: 600;
+        font-variant-numeric: tabular-nums;
+    }
+
+    dl > :nth-last-child(-n + 2) {
+        border-bottom: 0;
+    }
+}
+
+.report-person {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    margin-bottom: 0.85rem;
+}
+
+.person-avatar--lg {
+    flex: 0 0 48px;
+    width: 48px;
+    height: 48px;
+    font-size: 0.95rem;
+}
+
+.report-person-copy {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+
+    strong {
+        overflow: hidden;
+        color: $ink-900;
+        font-size: 0.95rem;
+        font-weight: 600;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+    }
+
+    span {
+        color: $ink-500;
+        font-size: 0.78rem;
+        font-variant-numeric: tabular-nums;
     }
 }
 
@@ -1871,15 +2108,15 @@ code {
     align-items: flex-end;
     gap: 0.35rem;
     min-width: max-content;
-    padding: 1rem 0 0.5rem;
+    padding: 1.25rem 0.25rem 0.5rem;
 }
 
 .attendance-trend-day {
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: 0.35rem;
-    width: 38px;
+    gap: 0.4rem;
+    width: 40px;
 }
 
 .attendance-trend-bars {
@@ -1888,14 +2125,17 @@ code {
     justify-content: center;
     gap: 3px;
     width: 100%;
-    height: 120px;
+    height: 140px;
+    padding: 0 2px;
     border-bottom: 1px solid $line;
+    background-image: repeating-linear-gradient(to top, transparent 0 27px, rgba(15, 27, 45, 0.055) 27px 28px);
 }
 
 .attendance-trend-bar {
     display: block;
-    width: 7px;
-    border-radius: 5px 5px 0 0;
+    width: 8px;
+    min-height: 2px;
+    border-radius: 4px 4px 0 0;
 }
 
 .attendance-trend-bar.present {
@@ -2118,17 +2358,17 @@ code {
 }
 
 // ---------------------------------------------------------------------------
-// ID cards: 54 x 85.6 mm portrait lanyard card, physical size on screen and
-// in print. Fronts carry a curved colour band; backs are light with a QR of
-// the ID only.
+// ID cards: 54 x 85.6 mm portrait lanyard card. The front is a real badge
+// with a curved colour band and an official issue date; the back carries the
+// QR, return instructions and the card's validity.
 // ---------------------------------------------------------------------------
 .id-card {
     --card-accent: #{$sp-blue};
-    --card-tint: #{rgba($sp-blue, 0.09)};
+    --card-tint: #{rgba($sp-blue, 0.08)};
     box-sizing: border-box;
     width: 54mm;
     height: 85.6mm;
-    border: 0.25mm solid rgba(15, 27, 45, 0.08);
+    border: 0.25mm solid rgba(15, 27, 45, 0.1);
     border-radius: 3mm;
     background: #fff;
     box-shadow: $box-shadow;
@@ -2145,23 +2385,23 @@ code {
 
 .id-card-teacher {
     --card-accent: #198754;
-    --card-tint: #{rgba(#198754, 0.09)};
+    --card-tint: #{rgba(#198754, 0.08)};
 }
 
 .id-card-band {
     position: relative;
     z-index: 1;
     width: 100%;
-    height: 31mm;
-    flex: 0 0 31mm;
-    padding: 4mm 4mm 0;
-    border-radius: 3mm 3mm 50% 50% / 3mm 3mm 9mm 9mm;
+    height: 30mm;
+    flex: 0 0 30mm;
+    padding: 4.5mm 4mm 0;
+    border-radius: 3mm 3mm 50% 50% / 3mm 3mm 8mm 8mm;
     background: var(--card-accent);
     color: #fff;
     display: flex;
     flex-direction: column;
     align-items: flex-start;
-    gap: 1.4mm;
+    gap: 1.6mm;
     text-align: left;
 }
 
@@ -2193,25 +2433,25 @@ code {
 }
 
 .id-card-role {
-    font-size: 2.1mm;
+    font-size: 2mm;
     font-weight: 600;
-    letter-spacing: 0.16em;
+    letter-spacing: 0.18em;
     text-transform: uppercase;
-    opacity: 0.85;
+    opacity: 0.9;
     white-space: nowrap;
 }
 
 .id-card-photo {
     position: relative;
     z-index: 2;
-    width: 28mm;
-    height: 34mm;
-    flex: 0 0 34mm;
-    margin-top: -17mm;
-    border-radius: 2.5mm;
-    border: 1mm solid #fff;
+    width: 27mm;
+    height: 33mm;
+    flex: 0 0 33mm;
+    margin-top: -16mm;
+    border-radius: 2.8mm;
+    border: 1.2mm solid #fff;
     background: #fff;
-    box-shadow: 0 0.6mm 2.4mm rgba(15, 27, 45, 0.22);
+    box-shadow: 0 0.6mm 2.8mm rgba(15, 27, 45, 0.24);
     overflow: hidden;
 
     img {
@@ -2235,8 +2475,8 @@ code {
 
 .id-card-name {
     width: 100%;
-    font-size: 4mm;
-    font-weight: 700;
+    font-size: 4.1mm;
+    font-weight: 600;
     line-height: 1.15;
     color: $ink-900;
     margin-bottom: 2mm;
@@ -2250,75 +2490,102 @@ code {
     display: inline-block;
     padding: 0.9mm 3mm;
     border-radius: 99mm;
+    border: 0.25mm solid rgba(15, 27, 45, 0.08);
     background: var(--card-tint);
     color: var(--card-accent);
-    font-size: 2.9mm;
-    font-weight: 700;
-    letter-spacing: 0.04em;
-    margin-bottom: 1.8mm;
+    font-size: 3mm;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    margin-bottom: 2.4mm;
     white-space: nowrap;
 }
 
-.id-card-meta {
-    max-width: 100%;
-    font-size: 2.6mm;
-    line-height: 1.45;
-    color: $ink-600;
+.id-card-facts {
+    width: 100%;
+    margin-top: auto;
+    padding-top: 1.8mm;
+    border-top: 0.2mm solid rgba(15, 27, 45, 0.1);
+    display: flex;
+    flex-direction: column;
+    gap: 1mm;
+}
+
+.id-card-fact {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 2mm;
+    text-align: left;
+
+    span {
+        flex: 0 0 auto;
+        color: $ink-500;
+        font-size: 1.8mm;
+        font-weight: 600;
+        letter-spacing: 0.09em;
+        text-transform: uppercase;
+    }
 
     strong {
+        overflow: hidden;
         color: $ink-900;
+        font-size: 2.5mm;
         font-weight: 600;
+        line-height: 1.25;
+        text-align: right;
+        text-overflow: ellipsis;
+        white-space: nowrap;
     }
 }
 
-// Teacher subjects run long: let them wrap instead of clipping.
-.id-card-teacher .id-card-meta {
+// Teacher subjects can be a long list; let them wrap to two lines.
+.id-card-teacher .id-card-fact strong {
+    max-width: 70%;
     white-space: normal;
 }
 
 .id-card-stripe {
     width: 100%;
-    height: 2.6mm;
-    flex: 0 0 2.6mm;
+    height: 2.2mm;
+    flex: 0 0 2.2mm;
     margin-top: auto;
     background: var(--card-accent);
 }
 
 .id-card-reverse {
     align-items: stretch;
-    padding: 4mm;
-    gap: 2mm;
-    background: #f4f7fc;
+    padding: 4mm 4.5mm;
+    background: #f6f8fc;
 }
 
 .id-card-back-title {
     text-align: center;
     color: var(--card-accent);
-    font-size: 3.2mm;
-    font-weight: 700;
-    letter-spacing: 0.18em;
+    font-size: 3mm;
+    font-weight: 600;
+    letter-spacing: 0.16em;
     text-transform: uppercase;
 
     &::after {
         content: '';
         display: block;
-        width: 11mm;
-        height: 0.6mm;
-        margin: 1.6mm auto 0;
+        width: 9mm;
+        height: 0.5mm;
+        margin: 1.4mm auto 0;
         border-radius: 1mm;
         background: var(--card-accent);
     }
 }
 
 .id-card-qr {
-    width: 29mm;
-    height: 29mm;
-    flex: 0 0 29mm;
-    margin: 2.5mm auto 0;
-    padding: 1.4mm;
-    border-radius: 2mm;
+    width: 25mm;
+    height: 25mm;
+    flex: 0 0 25mm;
+    margin: 3mm auto 0;
+    padding: 1.2mm;
+    border-radius: 1.5mm;
     background: #fff;
-    box-shadow: 0 0 0 0.25mm rgba(15, 27, 45, 0.08);
+    box-shadow: 0 0 0 0.25mm rgba(15, 27, 45, 0.1);
 
     img {
         display: block;
@@ -2328,15 +2595,63 @@ code {
 }
 
 .id-card-back-copy {
-    margin: 2.6mm 0 0;
+    margin-top: 3mm;
     text-align: center;
-    font-size: 2.5mm;
-    line-height: 1.45;
     color: $ink-600;
+
+    .id-card-back-eyebrow {
+        display: block;
+        margin-bottom: 0.8mm;
+        color: $ink-500;
+        font-size: 1.8mm;
+        font-weight: 600;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+    }
+
+    p {
+        margin: 0;
+        font-size: 2.35mm;
+        line-height: 1.4;
+    }
 
     strong {
         color: $ink-900;
         font-weight: 600;
+    }
+}
+
+.id-card-back-contacts {
+    margin-top: 2.8mm;
+    padding: 1.8mm 2.4mm;
+    border: 0.25mm solid rgba(15, 27, 45, 0.08);
+    border-radius: 1.5mm;
+    background: #fff;
+    display: flex;
+    flex-direction: column;
+    gap: 1.1mm;
+
+    > div {
+        display: flex;
+        align-items: baseline;
+        justify-content: space-between;
+        gap: 2mm;
+        text-align: left;
+    }
+
+    span {
+        color: $ink-500;
+        font-size: 1.8mm;
+        font-weight: 600;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+    }
+
+    strong {
+        color: $ink-900;
+        font-size: 2.4mm;
+        font-weight: 600;
+        white-space: nowrap;
     }
 }
 
@@ -2346,17 +2661,21 @@ code {
     border-top: 0.25mm solid rgba(15, 27, 45, 0.12);
     display: flex;
     flex-direction: column;
-    align-items: center;
-    gap: 1.2mm;
-    text-align: center;
-    font-size: 2.4mm;
+    align-items: flex-start;
+    gap: 0.9mm;
+    font-size: 2.1mm;
     color: $ink-500;
+
+    strong {
+        margin-left: 1mm;
+        color: $ink-900;
+        font-weight: 600;
+    }
 }
 
 .id-card-expiry {
-    font-size: 2.7mm;
-    font-weight: 600;
     color: $ink-900;
+    font-weight: 600;
 }
 
 @media print {
@@ -2509,6 +2828,14 @@ code {
 @media print {
     body {
         background: #fff;
+    }
+
+    .report-kpi-icon {
+        display: none;
+    }
+
+    .report-person .person-avatar img {
+        filter: grayscale(1);
     }
 
     .print-letterhead-logo {

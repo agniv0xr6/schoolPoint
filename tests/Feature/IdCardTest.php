@@ -53,9 +53,11 @@ class IdCardTest extends TestCase
         $response->assertSuccessful()
             ->assertSee('RA-S-01')
             ->assertSee('STUDENT')
-            ->assertSee('Joined')
+            ->assertSee(__('messages.issued'))
+            ->assertSee(now()->format('j M Y'))
             ->assertSee(__('messages.card_identity_title'))
-            ->assertSee('If found, please call')
+            ->assertSee(__('messages.card_if_found'))
+            ->assertSee(__('messages.card_return_to'))
             ->assertSee('31 Dec 2027')
             ->assertSee('data:image/svg+xml;base64', false);
 
@@ -162,7 +164,7 @@ class IdCardTest extends TestCase
         $response->assertSuccessful()
             ->assertSee($ready->student_id)
             ->assertSee(__('messages.cards_skipped'))
-            ->assertSee(__('messages.joined_year'))
+            ->assertSee(__('messages.issued'))
             ->assertSee('data:image/svg+xml;base64', false);
 
         // The complete record gets a card; the incomplete one is only listed as skipped.

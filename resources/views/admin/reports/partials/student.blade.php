@@ -13,47 +13,38 @@
 
 <div class="row g-3 mb-3">
     <div class="col-6 col-lg-3">
-        <div class="dashboard-card report-kpi h-100">
-            <span class="analytics-label">{{ __('messages.report_attendance') }}</span>
-            <span class="analytics-value">{{ $rate }}%</span>
-            <div class="progress att-rate-progress" style="height: 8px;" role="progressbar" aria-valuenow="{{ $rate }}" aria-valuemin="0" aria-valuemax="100">
-                <div class="progress-bar" style="width: {{ min(100, $rate) }}%"></div>
-            </div>
-            <span class="analytics-meta">{{ __('messages.recorded_marks', ['count' => $marked]) }}</span>
-        </div>
+        <x-report-kpi :label="__('messages.report_attendance')" :value="$rate.'%'" :meta="__('messages.recorded_marks', ['count' => $marked])" icon="bi-graph-up" tone="green" :progress="$rate" />
     </div>
     <div class="col-6 col-lg-3">
-        <div class="dashboard-card report-kpi h-100">
-            <span class="analytics-label">{{ __('messages.report_fees_billed') }}</span>
-            <span class="analytics-value">{{ $primary ? \App\Support\Money::format($report['fees_billed'][$primary] ?? '0.00', $primary) : '—' }}</span>
-            <span class="analytics-meta">{{ $period->display() }}</span>
-        </div>
+        <x-report-kpi :label="__('messages.report_fees_billed')" :value="$primary ? \App\Support\Money::format($report['fees_billed'][$primary] ?? '0.00', $primary) : '—'" :meta="$period->display()" icon="bi-receipt" tone="blue" />
     </div>
     <div class="col-6 col-lg-3">
-        <div class="dashboard-card report-kpi h-100">
-            <span class="analytics-label">{{ __('messages.report_payments_in_range') }}</span>
-            <span class="analytics-value">{{ $primary ? \App\Support\Money::format($report['fees_paid'][$primary] ?? '0.00', $primary) : '—' }}</span>
-            <span class="analytics-meta">{{ $period->display() }}</span>
-        </div>
+        <x-report-kpi :label="__('messages.report_payments_in_range')" :value="$primary ? \App\Support\Money::format($report['fees_paid'][$primary] ?? '0.00', $primary) : '—'" :meta="$period->display()" icon="bi-cash-coin" tone="green" />
     </div>
     <div class="col-6 col-lg-3">
-        <div class="dashboard-card report-kpi h-100">
-            <span class="analytics-label">{{ __('messages.report_balance_now') }}</span>
-            <span class="analytics-value">{{ $primary ? \App\Support\Money::format($report['balance'][$primary] ?? '0.00', $primary) : '—' }}</span>
-            <span class="analytics-meta">{{ __('messages.balance_across_open') }}</span>
-        </div>
+        <x-report-kpi :label="__('messages.report_balance_now')" :value="$primary ? \App\Support\Money::format($report['balance'][$primary] ?? '0.00', $primary) : '—'" :meta="__('messages.balance_across_open')" icon="bi-wallet2" tone="amber" />
     </div>
 </div>
 
 <div class="row g-3 mb-3">
     <div class="col-lg-4">
-        <div class="dashboard-card h-100">
+        <div class="dashboard-card report-profile h-100">
             <div class="dashboard-card-head"><h2>{{ __('messages.report_profile') }}</h2></div>
+            @php($initials = collect(preg_split('/\s+/', trim($student->name)))->filter()->map(fn ($part) => mb_strtoupper(mb_substr($part, 0, 1)))->take(2)->implode(''))
+            <div class="report-person">
+                <span class="person-avatar person-avatar--lg">
+                    @if($student->photo_path)
+                        <img src="{{ route('photos.students.show', $student) }}" alt="">
+                    @else
+                        {{ $initials }}
+                    @endif
+                </span>
+                <span class="report-person-copy">
+                    <strong>{{ $student->name }}</strong>
+                    <span>{{ $student->student_id }}</span>
+                </span>
+            </div>
             <dl class="row mb-0">
-                <dt class="col-5">{{ __('messages.student_name') }}</dt>
-                <dd class="col-7 text-end">{{ $student->name }}</dd>
-                <dt class="col-5">{{ __('messages.student_id') }}</dt>
-                <dd class="col-7 text-end"><code>{{ $student->student_id }}</code></dd>
                 <dt class="col-5">{{ __('messages.class') }}</dt>
                 <dd class="col-7 text-end">{{ $student->schoolClass?->name ?? '-' }}</dd>
                 <dt class="col-5">{{ __('messages.status') }}</dt>
@@ -97,6 +88,7 @@
                             @endforeach
                             </tbody>
                         </table>
+                        <p class="analytics-meta mt-3 mb-0">{{ __('messages.report_fees_note') }}</p>
                     </div>
                 @endif
             </div>

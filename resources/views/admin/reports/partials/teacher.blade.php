@@ -18,45 +18,39 @@
 
 <div class="row g-3 mb-3">
     <div class="col-6 col-lg-3">
-        <div class="dashboard-card report-kpi h-100">
-            <span class="analytics-label">{{ __('messages.report_records_marked') }}</span>
-            <span class="analytics-value">{{ $total }}</span>
-            <span class="analytics-meta">{{ trans_choice('messages.days_marked_choice', (int) $attendance['days'], ['count' => (int) $attendance['days']]) }}</span>
-        </div>
+        <x-report-kpi :label="__('messages.report_records_marked')" :value="$total" :meta="trans_choice('messages.days_marked_choice', (int) $attendance['days'], ['count' => (int) $attendance['days']])" icon="bi-list-check" tone="blue" />
     </div>
     <div class="col-6 col-lg-3">
-        <div class="dashboard-card report-kpi h-100">
-            <span class="analytics-label">{{ __('messages.report_classes_marked') }}</span>
-            <span class="analytics-value">{{ $attendance['classes'] }}</span>
-            <span class="analytics-meta">{{ trans_choice('messages.assignments_choice', $assignmentRows->count(), ['count' => $assignmentRows->count()]) }}</span>
-        </div>
+        <x-report-kpi :label="__('messages.report_classes_marked')" :value="$attendance['classes']" :meta="trans_choice('messages.assignments_choice', $assignmentRows->count(), ['count' => $assignmentRows->count()])" icon="bi-easel" tone="blue" />
     </div>
     <div class="col-6 col-lg-3">
-        <div class="dashboard-card report-kpi h-100">
-            <span class="analytics-label">{{ __('messages.present') }}</span>
-            <span class="analytics-value">{{ $attendance['present'] }}</span>
-            <span class="analytics-meta">{{ $share((int) $attendance['present']) }}% {{ __('messages.of_marks') }}</span>
-        </div>
+        <x-report-kpi :label="__('messages.present')" :value="$attendance['present']" :meta="$share((int) $attendance['present']).'% '.__('messages.of_marks')" icon="bi-check2-circle" tone="green" />
     </div>
     <div class="col-6 col-lg-3">
-        <div class="dashboard-card report-kpi h-100">
-            <span class="analytics-label">{{ __('messages.absent') }}</span>
-            <span class="analytics-value">{{ $attendance['absent'] }}</span>
-            <span class="analytics-meta">{{ $share((int) $attendance['absent']) }}% {{ __('messages.of_marks') }}</span>
-        </div>
+        <x-report-kpi :label="__('messages.absent')" :value="$attendance['absent']" :meta="$share((int) $attendance['absent']).'% '.__('messages.of_marks')" icon="bi-x-circle" tone="red" />
     </div>
 </div>
 
 <div class="row g-3 mb-3">
     <div class="col-lg-4">
-        <div class="dashboard-card h-100 d-flex flex-column">
+        <div class="dashboard-card report-profile d-flex flex-column">
             <div class="dashboard-card-head"><h2>{{ __('messages.report_profile') }}</h2></div>
-            <div class="flex-grow-1 d-flex align-items-center">
+            @php($initials = collect(preg_split('/\s+/', trim($teacher->user?->name ?? '')))->filter()->map(fn ($part) => mb_strtoupper(mb_substr($part, 0, 1)))->take(2)->implode(''))
+            <div class="report-person">
+                <span class="person-avatar person-avatar--lg">
+                    @if($teacher->photo_path)
+                        <img src="{{ route('photos.teachers.show', $teacher) }}" alt="">
+                    @else
+                        {{ $initials }}
+                    @endif
+                </span>
+                <span class="report-person-copy">
+                    <strong>{{ $teacher->user?->name }}</strong>
+                    <span>{{ '@'.$teacher->user?->username }}</span>
+                </span>
+            </div>
+            <div class="flex-grow-1">
                 <dl class="row mb-0 w-100">
-                    <dt class="col-5">{{ __('messages.teacher_name') }}</dt>
-                    <dd class="col-7 text-end">{{ $teacher->user?->name }}</dd>
-                    <dt class="col-5">{{ __('messages.teacher_username') }}</dt>
-                    <dd class="col-7 text-end">{{ $teacher->user?->username }}</dd>
                     <dt class="col-5">{{ __('messages.status') }}</dt>
                     <dd class="col-7 text-end">
                         <span class="badge {{ $teacher->status === 'active' ? 'bg-success' : 'bg-secondary' }}">

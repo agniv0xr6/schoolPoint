@@ -13,43 +13,24 @@
 
 <div class="row g-3 mb-3">
     <div class="col-6 col-lg-3">
-        <div class="dashboard-card report-kpi h-100">
-            <span class="analytics-label">{{ __('messages.report_attendance') }}</span>
-            <span class="analytics-value">{{ $rate }}%</span>
-            <div class="progress att-rate-progress" style="height: 8px;" role="progressbar" aria-valuenow="{{ $rate }}" aria-valuemin="0" aria-valuemax="100">
-                <div class="progress-bar" style="width: {{ min(100, $rate) }}%"></div>
-            </div>
-            <span class="analytics-meta">{{ $attendance['school_days'] }} {{ __('messages.school_days_lc') }}</span>
-        </div>
+        <x-report-kpi :label="__('messages.report_attendance')" :value="$rate.'%'" :meta="$attendance['school_days'].' '.__('messages.school_days_lc')" icon="bi-graph-up" tone="green" :progress="$rate" />
     </div>
     <div class="col-6 col-lg-3">
-        <div class="dashboard-card report-kpi h-100">
-            <span class="analytics-label">{{ __('messages.student_count') }}</span>
-            <span class="analytics-value">{{ $class->students_count }}</span>
-            <span class="analytics-meta">{{ __('messages.active_students') }}</span>
-        </div>
+        <x-report-kpi :label="__('messages.student_count')" :value="$class->students_count" :meta="__('messages.active_students')" icon="bi-people" tone="blue" />
     </div>
     <div class="col-6 col-lg-3">
-        <div class="dashboard-card report-kpi h-100">
-            <span class="analytics-label">{{ __('messages.report_collected') }}</span>
-            <span class="analytics-value">{{ $primary ? \App\Support\Money::format($report['collected'][$primary] ?? '0.00', $primary) : '—' }}</span>
-            <span class="analytics-meta">{{ $period->display() }}</span>
-        </div>
+        <x-report-kpi :label="__('messages.report_collected')" :value="$primary ? \App\Support\Money::format($report['collected'][$primary] ?? '0.00', $primary) : '—'" :meta="$period->display()" icon="bi-cash-coin" tone="green" />
     </div>
     <div class="col-6 col-lg-3">
-        <div class="dashboard-card report-kpi h-100">
-            <span class="analytics-label">{{ __('messages.report_outstanding') }}</span>
-            <span class="analytics-value">{{ $primary ? \App\Support\Money::format($report['outstanding'][$primary] ?? '0.00', $primary) : '—' }}</span>
-            <span class="analytics-meta">{{ $owingCount }} {{ __('messages.students_who_owe_lc') }}</span>
-        </div>
+        <x-report-kpi :label="__('messages.report_outstanding')" :value="$primary ? \App\Support\Money::format($report['outstanding'][$primary] ?? '0.00', $primary) : '—'" :meta="$owingCount.' '.__('messages.students_who_owe_lc')" icon="bi-exclamation-circle" tone="amber" />
     </div>
 </div>
 
 <div class="row g-3 mb-3">
     <div class="col-lg-4">
-        <div class="dashboard-card h-100 d-flex flex-column">
+        <div class="dashboard-card report-profile h-100 d-flex flex-column">
             <div class="dashboard-card-head"><h2>{{ __('messages.report_profile') }}</h2></div>
-            <div class="flex-grow-1 d-flex align-items-center">
+            <div class="flex-grow-1">
                 <dl class="row mb-0 w-100">
                     <dt class="col-5">{{ __('messages.class') }}</dt>
                     <dd class="col-7 text-end">{{ $class->name }}</dd>
@@ -68,7 +49,7 @@
         </div>
     </div>
 
-    <div class="col-lg-8">
+    <div class="col-lg-8 d-none d-md-block d-print-block">
         <div class="dashboard-card h-100">
             <div class="dashboard-card-head"><h2>{{ __('messages.report_fees') }}</h2></div>
 
@@ -88,6 +69,7 @@
                         @endforeach
                         </tbody>
                     </table>
+                    <p class="analytics-meta mt-3 mb-0">{{ __('messages.report_fees_note') }}</p>
                 </div>
             @endif
         </div>

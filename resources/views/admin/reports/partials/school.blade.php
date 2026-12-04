@@ -9,32 +9,16 @@
 
 <div class="row g-3 mb-3">
     <div class="col-6 col-lg-3">
-        <div class="dashboard-card analytics-stat report-kpi h-100">
-            <div class="analytics-label">{{ __('messages.students') }}</div>
-            <div class="analytics-value">{{ $report['students_active'] }}</div>
-            <div class="analytics-meta">{{ __('messages.active_students') }}</div>
-        </div>
+        <x-report-kpi :label="__('messages.students')" :value="$report['students_active']" :meta="__('messages.active_students')" icon="bi-people" tone="blue" />
     </div>
     <div class="col-6 col-lg-3">
-        <div class="dashboard-card analytics-stat report-kpi h-100">
-            <div class="analytics-label">{{ __('messages.classes') }}</div>
-            <div class="analytics-value">{{ $report['classes_active'] }}</div>
-            <div class="analytics-meta">{{ __('messages.active_classes') }}</div>
-        </div>
+        <x-report-kpi :label="__('messages.classes')" :value="$report['classes_active']" :meta="__('messages.active_classes')" icon="bi-buildings" tone="blue" />
     </div>
     <div class="col-6 col-lg-3">
-        <div class="dashboard-card analytics-stat report-kpi h-100">
-            <div class="analytics-label">{{ __('messages.teachers') }}</div>
-            <div class="analytics-value">{{ $report['teachers_active'] }}</div>
-            <div class="analytics-meta">{{ __('messages.teachers_on_staff') }}</div>
-        </div>
+        <x-report-kpi :label="__('messages.teachers')" :value="$report['teachers_active']" :meta="__('messages.teachers_on_staff')" icon="bi-person-video2" tone="green" />
     </div>
     <div class="col-6 col-lg-3">
-        <div class="dashboard-card analytics-stat report-kpi h-100">
-            <div class="analytics-label">{{ __('messages.subjects') }}</div>
-            <div class="analytics-value">{{ $report['subjects_total'] }}</div>
-            <div class="analytics-meta">{{ __('messages.subjects_offered') }}</div>
-        </div>
+        <x-report-kpi :label="__('messages.subjects')" :value="$report['subjects_total']" :meta="__('messages.subjects_offered')" icon="bi-journal-bookmark" tone="blue" />
     </div>
 </div>
 

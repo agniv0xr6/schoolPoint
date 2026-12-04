@@ -110,7 +110,7 @@ class IdCardController extends Controller
             'schoolName' => Setting::get('school_name', config('app.name')),
             'schoolPhone' => Setting::get('school_phone'),
             'schoolAddress' => Setting::get('school_address'),
-            'issued' => now()->toDateString(),
+            'issued' => now()->format('j M Y'),
             'expires' => $expiry->format('j M Y'),
             'expiryIso' => $expiry->toDateString(),
         ], $data);

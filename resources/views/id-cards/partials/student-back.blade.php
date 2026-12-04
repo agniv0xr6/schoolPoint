@@ -3,17 +3,25 @@
 
     <div class="id-card-qr"><img src="{{ $qrCode }}" alt="{{ $student->student_id }}"></div>
 
-    <p class="id-card-back-copy">
-        {{ __('messages.card_found_call') }}
-        <strong>{{ $contact }}</strong>
-        {{ __('messages.card_or_return') }}
-        <strong>{{ $schoolName }}</strong>@if($schoolAddress), {{ $schoolAddress }}@endif.
-    </p>
+    <div class="id-card-back-copy">
+        <span class="id-card-back-eyebrow">{{ __('messages.card_if_found') }}</span>
+        <p>
+            {{ __('messages.card_return_to') }}
+            <strong>{{ $schoolName }}</strong>@if($schoolAddress), {{ $schoolAddress }}@endif.
+        </p>
+    </div>
+
+    <div class="id-card-back-contacts">
+        @if($contact)
+            <div><span>{{ __('messages.card_emergency_contact') }}</span><strong>{{ $contact }}</strong></div>
+        @endif
+        @if($schoolPhone)
+            <div><span>{{ __('messages.card_school_office') }}</span><strong>{{ $schoolPhone }}</strong></div>
+        @endif
+    </div>
 
     <div class="id-card-back-footer">
-        @if($schoolPhone)
-            <span>{{ __('messages.card_school_phone') }}: <strong>{{ $schoolPhone }}</strong></span>
-        @endif
+        <span>{{ __('messages.issued') }} <strong>{{ $issued }}</strong></span>
         <span class="id-card-expiry" data-expires="{{ $expires }}">{{ __('messages.card_expires', ['date' => $expires]) }}</span>
     </div>
 </div>

@@ -43,15 +43,16 @@ today marked. (Attendance history exists through yesterday — reports are full.
 **4. ID cards** — open a complete student (e.g. Amina Yusuf) → *Generate ID
 card*: a 54 × 85.6 mm portrait lanyard card, blue for students and green for
 teachers. The front has the curved colour band, photo, name, ID pill, class
-(or subjects) and joined year; the back has a QR of the ID only, the contact
-number, the school address/phone and the expiry date. The print page's date
-input starts at *Settings → ID cards valid until* and can be changed for one
-card. Then *Classes → Download ID cards* for Class 1: an A4 sheet of nine
-cards (3 × 3) with thin cut guides, fronts first and mirrored backs for
-duplex, and the *Records skipped because details are missing* list on screen
-only (never printed); the button opens the print dialog with the *Save as
-PDF* hint. Teachers get the same under *Teachers → Download ID cards*. Every
-print writes an audit entry. On a phone the sheet stacks one card per row.
+(or subjects) and the issue date; the back has a QR of the ID only, clear
+return instructions, the emergency and school-office numbers, and the issue
+and expiry dates. The print page's date input starts at *Settings → ID cards
+valid until* and can be changed for one card. Then *Classes → Download ID
+cards* for Class 1: an A4 sheet of nine cards (3 × 3) with thin cut guides,
+fronts first and mirrored backs for duplex, and the *Records skipped because
+details are missing* list on screen only (never printed); the button opens
+the print dialog with the *Save as PDF* hint. Teachers get the same under
+*Teachers → Download ID cards*. Every print writes an audit entry. On a phone
+the sheet stacks one card per row.
 
 **5. Fees** — list with paid/partial/unpaid pills → open an unpaid fee →
 *Record payment* → receipt page. Mention reverse (with reason) and void are

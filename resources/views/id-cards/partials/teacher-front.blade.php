@@ -16,8 +16,17 @@
     <div class="id-card-details">
         <div class="id-card-name">{{ $teacher->user->name }}</div>
         <div class="id-card-id">{{ $teacher->teacher_id }}</div>
-        <div class="id-card-meta">{{ $subjects ?: '-' }}</div>
-        <div class="id-card-meta">{{ __('messages.joined_year') }} {{ $teacher->created_at->year }}</div>
+
+        <div class="id-card-facts">
+            <div class="id-card-fact">
+                <span>{{ __('messages.subjects') }}</span>
+                <strong>{{ $subjects ?: '-' }}</strong>
+            </div>
+            <div class="id-card-fact">
+                <span>{{ __('messages.issued') }}</span>
+                <strong>{{ $issued }}</strong>
+            </div>
+        </div>
     </div>
 
     <div class="id-card-stripe"></div>

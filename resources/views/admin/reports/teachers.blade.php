@@ -6,7 +6,7 @@
     <div class="dashboard-heading">
         <div>
             <h1>{{ __('messages.teacher_report') }}</h1>
-            <p>{{ __('messages.teacher_report_help') }}</p>
+            <p>{{ __('messages.teacher_report_help') }} &middot; {{ $period->display() }}</p>
         </div>
         @if($teacher)
             @php($reportQuery = array_merge(['teacher_id' => $teacher->id], $period->query()))

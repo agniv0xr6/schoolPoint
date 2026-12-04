@@ -6,7 +6,7 @@
     <div class="dashboard-heading">
         <div>
             <h1>{{ __('messages.school_report') }}</h1>
-            <p>{{ __('messages.reports_help') }}</p>
+            <p>{{ __('messages.reports_help') }} &middot; {{ $period->display() }}</p>
         </div>
         <div class="d-flex flex-wrap gap-2">
             <a class="btn btn-outline-primary" href="{{ route('reports.school.print', $period->query()) }}"><i class="bi bi-printer me-1"></i>{{ __('messages.print') }}</a>
