@@ -57,7 +57,6 @@
                     <thead>
                     <tr>
                         <th>{{ __('messages.teacher_name') }}</th>
-                        <th>{{ __('messages.teacher_username') }}</th>
                         <th>{{ __('messages.phone') }}</th>
                         <th>{{ __('messages.status') }}</th>
                         <th class="text-end">{{ __('messages.actions') }}</th>
@@ -67,16 +66,20 @@
                     @foreach($teachers as $teacher)
                         <tr>
                             <td data-label="{{ __('messages.teacher_name') }}">
-                                <div class="d-flex align-items-center gap-2">
-                                    @if($teacher->photo_path)
-                                        <img src="{{ route('photos.teachers.show', $teacher) }}" alt="" width="32" height="32" style="object-fit: cover; border-radius: 50%;">
-                                    @else
-                                        <span class="user-avatar"><i class="bi bi-person"></i></span>
-                                    @endif
-                                    <a href="{{ route('teachers.show', $teacher) }}">{{ $teacher->user->name }}</a>
+                                <div class="person-cell">
+                                    <span class="person-avatar">
+                                        @if($teacher->photo_path)
+                                            <img src="{{ route('photos.teachers.show', $teacher) }}" alt="">
+                                        @else
+                                            {{ strtoupper(mb_substr($teacher->user->name, 0, 1)) }}
+                                        @endif
+                                    </span>
+                                    <span class="person-copy">
+                                        <a class="person-name" href="{{ route('teachers.show', $teacher) }}">{{ $teacher->user->name }}</a>
+                                        <span class="person-meta">{{ $teacher->teacher_id }} &middot; {{ $teacher->user->username }}</span>
+                                    </span>
                                 </div>
                             </td>
-                            <td data-label="{{ __('messages.teacher_username') }}">{{ $teacher->user->username }}</td>
                             <td data-label="{{ __('messages.phone') }}">{{ $teacher->phone ?: '-' }}</td>
                             <td data-label="{{ __('messages.status') }}">
                                 <span class="badge {{ $teacher->status === 'active' ? 'bg-success' : 'bg-secondary' }}">
@@ -87,21 +90,21 @@
                                 @endif
                             </td>
                             <td data-label="{{ __('messages.actions') }}" class="text-end">
-                                <a class="btn btn-sm btn-outline-primary" href="{{ route('teachers.show', $teacher) }}"><i class="bi bi-eye"></i> {{ __('messages.view') }}</a>
-                                <a class="btn btn-sm btn-outline-primary" href="{{ route('teachers.edit', $teacher) }}"><i class="bi bi-pencil"></i> {{ __('messages.edit') }}</a>
+                                <a class="icon-btn" href="{{ route('teachers.show', $teacher) }}" title="{{ __('messages.view') }}" aria-label="{{ __('messages.view') }}"><i class="bi bi-eye"></i></a>
+                                <a class="icon-btn" href="{{ route('teachers.edit', $teacher) }}" title="{{ __('messages.edit') }}" aria-label="{{ __('messages.edit') }}"><i class="bi bi-pencil"></i></a>
                                 <form class="d-inline" method="POST" action="{{ route('teachers.reset-password', $teacher) }}" onsubmit="return confirm('{{ __('messages.reset_password_confirm') }}')">
                                     @csrf
-                                    <button class="btn btn-sm btn-outline-secondary" type="submit"><i class="bi bi-key"></i> {{ __('messages.reset_password') }}</button>
+                                    <button class="icon-btn" type="submit" title="{{ __('messages.reset_password') }}" aria-label="{{ __('messages.reset_password') }}"><i class="bi bi-key"></i></button>
                                 </form>
                                 @if($teacher->status === 'active')
                                     <form class="d-inline" method="POST" action="{{ route('teachers.deactivate', $teacher) }}" onsubmit="return confirm('{{ __('messages.deactivate_confirm') }}')">
                                         @csrf
-                                        <button class="btn btn-sm btn-outline-danger" type="submit"><i class="bi bi-person-x"></i> {{ __('messages.deactivate') }}</button>
+                                        <button class="icon-btn icon-btn--danger" type="submit" title="{{ __('messages.deactivate') }}" aria-label="{{ __('messages.deactivate') }}"><i class="bi bi-person-x"></i></button>
                                     </form>
                                 @else
                                     <form class="d-inline" method="POST" action="{{ route('teachers.reactivate', $teacher) }}">
                                         @csrf
-                                        <button class="btn btn-sm btn-outline-success" type="submit"><i class="bi bi-person-check"></i> {{ __('messages.reactivate') }}</button>
+                                        <button class="icon-btn icon-btn--success" type="submit" title="{{ __('messages.reactivate') }}" aria-label="{{ __('messages.reactivate') }}"><i class="bi bi-person-check"></i></button>
                                     </form>
                                 @endif
                             </td>

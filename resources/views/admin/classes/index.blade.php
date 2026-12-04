@@ -70,12 +70,12 @@
                                 </span>
                             </td>
                             <td data-label="{{ __('messages.actions') }}" class="text-end">
-                                <a class="btn btn-sm btn-outline-primary" href="{{ route('classes.show', $class) }}"><i class="bi bi-eye"></i> {{ __('messages.view') }}</a>
-                                <a class="btn btn-sm btn-outline-primary" href="{{ route('classes.edit', $class) }}"><i class="bi bi-pencil"></i> {{ __('messages.edit') }}</a>
+                                <a class="icon-btn" href="{{ route('classes.show', $class) }}" title="{{ __('messages.view') }}" aria-label="{{ __('messages.view') }}"><i class="bi bi-eye"></i></a>
+                                <a class="icon-btn" href="{{ route('classes.edit', $class) }}" title="{{ __('messages.edit') }}" aria-label="{{ __('messages.edit') }}"><i class="bi bi-pencil"></i></a>
                                 @if($class->status === 'active')
                                     <form class="d-inline" method="POST" action="{{ route('classes.archive', $class) }}" onsubmit="return confirm('{{ __('messages.archive_class_confirm') }}')">
                                         @csrf
-                                        <button class="btn btn-sm btn-outline-danger" type="submit"><i class="bi bi-archive"></i> {{ __('messages.archive') }}</button>
+                                        <button class="icon-btn icon-btn--danger" type="submit" title="{{ __('messages.archive') }}" aria-label="{{ __('messages.archive') }}"><i class="bi bi-archive"></i></button>
                                     </form>
                                 @endif
                             </td>

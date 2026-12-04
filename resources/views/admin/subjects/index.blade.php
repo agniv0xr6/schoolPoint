@@ -64,11 +64,11 @@
                             <td data-label="{{ __('messages.subject_code') }}">{{ $subject->code ?: '—' }}</td>
                             <td data-label="{{ __('messages.assigned_to_classes') }}">{{ $subject->class_subjects_count }}</td>
                             <td data-label="{{ __('messages.actions') }}" class="text-end">
-                                <a class="btn btn-sm btn-outline-primary" href="{{ route('subjects.edit', $subject) }}"><i class="bi bi-pencil"></i> {{ __('messages.edit') }}</a>
+                                <a class="icon-btn" href="{{ route('subjects.edit', $subject) }}" title="{{ __('messages.edit') }}" aria-label="{{ __('messages.edit') }}"><i class="bi bi-pencil"></i></a>
                                 <form class="d-inline" method="POST" action="{{ route('subjects.destroy', $subject) }}" onsubmit="return confirm('{{ __('messages.confirm_delete') }}')">
                                     @csrf
                                     @method('DELETE')
-                                    <button class="btn btn-sm btn-outline-danger" type="submit"><i class="bi bi-trash"></i> {{ __('messages.delete') }}</button>
+                                    <button class="icon-btn icon-btn--danger" type="submit" title="{{ __('messages.delete') }}" aria-label="{{ __('messages.delete') }}"><i class="bi bi-trash"></i></button>
                                 </form>
                             </td>
                         </tr>

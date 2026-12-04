@@ -16,7 +16,7 @@
 
     <div class="dashboard-card mb-3">
         <form method="GET" action="{{ route('fees.index') }}" class="row g-2 align-items-end">
-            <div class="col-md-5">
+            <div class="col-md-4">
                 <label class="form-label" for="search">{{ __('messages.search') }}</label>
                 <input class="form-control" id="search" name="search" value="{{ $search }}" placeholder="{{ __('messages.search_fees') }}">
             </div>
@@ -39,9 +39,9 @@
                     <option value="void" @selected($status === 'void')>{{ __('messages.fee_void') }}</option>
                 </select>
             </div>
-            <div class="col-md-2 d-flex gap-2">
+            <div class="col-md-3 d-flex gap-2">
                 <button class="btn btn-primary" type="submit"><i class="bi bi-search"></i></button>
-                <a class="btn btn-outline-secondary" href="{{ route('fees.index') }}">{{ __('messages.clear_filters') }}</a>
+                <a class="btn btn-outline-secondary text-nowrap" href="{{ route('fees.index') }}">{{ __('messages.clear_filters') }}</a>
             </div>
         </form>
     </div>
@@ -69,7 +69,6 @@
                     <tr>
                         <th>{{ __('messages.fee_student') }}</th>
                         <th>{{ __('messages.fee_title') }}</th>
-                        <th>{{ __('messages.class') }}</th>
                         <th class="text-end">{{ __('messages.fee_amount') }}</th>
                         <th class="text-end">{{ __('messages.fee_paid') }}</th>
                         <th class="text-end">{{ __('messages.fee_balance') }}</th>
@@ -85,20 +84,33 @@
                         @php($balance = \App\Support\FeeBalance::balance($fee))
                         <tr>
                             <td data-label="{{ __('messages.fee_student') }}">
-                                <a href="{{ route('students.show', $fee->student) }}">{{ $fee->student?->name ?? '-' }}</a>
-                                <div class="small text-muted">{{ $fee->student?->student_id }}</div>
+                                <div class="person-cell">
+                                    <span class="person-avatar">
+                                        @if($fee->student?->photo_path)
+                                            <img src="{{ route('photos.students.show', $fee->student) }}" alt="">
+                                        @else
+                                            {{ strtoupper(mb_substr($fee->student?->first_name ?? '?', 0, 1).mb_substr($fee->student?->last_name ?? '', 0, 1)) }}
+                                        @endif
+                                    </span>
+                                    <span class="person-copy">
+                                        <a class="person-name" href="{{ $fee->student ? route('students.show', $fee->student) : '#' }}">{{ $fee->student?->name ?? '-' }}</a>
+                                        <span class="person-meta">{{ $fee->student?->student_id }}</span>
+                                    </span>
+                                </div>
                             </td>
-                            <td data-label="{{ __('messages.fee_title') }}">{{ $fee->title }}</td>
-                            <td data-label="{{ __('messages.class') }}">{{ $fee->schoolClass?->name ?? '-' }}</td>
+                            <td data-label="{{ __('messages.fee_title') }}">
+                                {{ $fee->title }}
+                                <span class="person-meta">{{ $fee->schoolClass?->name ?? '-' }}</span>
+                            </td>
                             <td data-label="{{ __('messages.fee_amount') }}" class="text-end">{{ \App\Support\Money::format($fee->amount, $fee->currency) }}</td>
                             <td data-label="{{ __('messages.fee_paid') }}" class="text-end">{{ \App\Support\Money::format($fee->amount_paid, $fee->currency) }}</td>
                             <td data-label="{{ __('messages.fee_balance') }}" class="text-end">{{ \App\Support\Money::format($balance, $fee->currency) }}</td>
                             <td data-label="{{ __('messages.fee_status') }}">
                                 <span class="badge {{ $statusClasses[$fee->status] ?? 'bg-secondary' }}">{{ __('messages.'.($statusLabels[$fee->status] ?? 'fee_unpaid')) }}</span>
                             </td>
-                            <td data-label="{{ __('messages.fee_due_date') }}">{{ $fee->due_date?->format('j M Y') ?? '-' }}</td>
+                            <td data-label="{{ __('messages.fee_due_date') }}" class="text-nowrap">{{ $fee->due_date?->format('j M Y') ?? '-' }}</td>
                             <td data-label="{{ __('messages.actions') }}" class="text-end">
-                                <a class="btn btn-sm btn-outline-primary" href="{{ route('fees.show', $fee) }}"><i class="bi bi-eye"></i> {{ __('messages.view') }}</a>
+                                <a class="icon-btn" href="{{ route('fees.show', $fee) }}" title="{{ __('messages.view') }}" aria-label="{{ __('messages.view') }}"><i class="bi bi-eye"></i></a>
                             </td>
                         </tr>
                     @endforeach

@@ -33,8 +33,18 @@
 @endphp
 
 <div id="appSidebar" class="app-sidebar collapse d-md-flex">
-    <div class="d-flex align-items-center justify-content-between d-md-none px-3 pt-3">
-        <span class="text-white fw-semibold">{{ __('messages.menu') }}</span>
+    <div class="sidebar-brand-wrap">
+        <a class="sidebar-brand" href="{{ route('dashboard') }}">
+            @if($schoolLogo)
+                <img src="{{ asset('storage/'.$schoolLogo) }}" alt="{{ $schoolName }}" style="width: 36px; height: 36px; object-fit: contain; border-radius: 8px; background: #fff; padding: 3px;">
+            @else
+                <span class="brand-mark"><i class="bi bi-mortarboard-fill" aria-hidden="true"></i></span>
+            @endif
+            <span class="brand-copy">
+                <strong>{{ $schoolName }}</strong>
+                <small>{{ __('messages.tagline') }}</small>
+            </span>
+        </a>
         <button class="sidebar-close" type="button" data-bs-toggle="collapse"
                 data-bs-target="#appSidebar" aria-controls="appSidebar"
                 aria-expanded="true" aria-label="{{ __('messages.close_menu') }}">&times;</button>

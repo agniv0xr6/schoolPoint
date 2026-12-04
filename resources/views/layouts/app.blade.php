@@ -20,17 +20,7 @@
                 <i class="bi bi-list" aria-hidden="true"></i>
             </button>
 
-            <a class="app-brand" href="{{ route('dashboard') }}">
-                @if($schoolLogo)
-                    <img src="{{ asset('storage/'.$schoolLogo) }}" alt="{{ $schoolName }}" style="width: 36px; height: 36px; object-fit: contain; border-radius: 8px; background: #fff; padding: 3px;">
-                @else
-                    <span class="brand-mark"><i class="bi bi-mortarboard-fill" aria-hidden="true"></i></span>
-                @endif
-                <span class="brand-copy">
-                    <strong>{{ $schoolName }}</strong>
-                    <small>{{ __('messages.tagline') }}</small>
-                </span>
-            </a>
+            <span class="topbar-page-title me-auto">@yield('title')</span>
 
             <ul class="navbar-nav topbar-user ms-auto align-items-md-center">
                 <li class="nav-item dropdown">

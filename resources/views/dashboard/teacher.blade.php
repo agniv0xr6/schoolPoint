@@ -10,8 +10,11 @@
     @foreach($statCards as $stat)
         <div class="col-6 col-xl-4">
             <a class="dashboard-card stat-card h-100" href="{{ route($stat['route']) }}">
-                <span class="stat-label">{{ __($stat['label']) }}</span>
-                <span class="stat-figure">{{ $stat['value'] }}</span>
+                <span class="stat-icon"><i class="bi {{ $stat['icon'] }}" aria-hidden="true"></i></span>
+                <span class="stat-copy">
+                    <span class="stat-label">{{ __($stat['label']) }}</span>
+                    <span class="stat-figure">{{ $stat['value'] }}</span>
+                </span>
             </a>
         </div>
     @endforeach

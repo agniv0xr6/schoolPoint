@@ -16,7 +16,7 @@
 
     <div class="dashboard-card mb-3">
         <form method="GET" action="{{ route('students.index') }}" class="row g-2 align-items-end">
-            <div class="col-md-5">
+            <div class="col-md-4">
                 <label class="form-label" for="search">{{ __('messages.search') }}</label>
                 <input class="form-control" id="search" name="search" value="{{ $search }}" placeholder="{{ __('messages.search_students') }}">
             </div>
@@ -38,9 +38,9 @@
                     <option value="left" @selected($status === 'left')>{{ __('messages.left') }}</option>
                 </select>
             </div>
-            <div class="col-md-2 d-flex gap-2">
+            <div class="col-md-3 d-flex gap-2">
                 <button class="btn btn-primary" type="submit"><i class="bi bi-search"></i></button>
-                <a class="btn btn-outline-secondary" href="{{ route('students.index') }}">{{ __('messages.clear_filters') }}</a>
+                <a class="btn btn-outline-secondary text-nowrap" href="{{ route('students.index') }}">{{ __('messages.clear_filters') }}</a>
             </div>
         </form>
     </div>
@@ -64,7 +64,6 @@
                 <table class="table table-hover align-middle mb-0 data-table">
                     <thead>
                     <tr>
-                        <th>{{ __('messages.student_id') }}</th>
                         <th>{{ __('messages.student_name') }}</th>
                         <th>{{ __('messages.class') }}</th>
                         <th>{{ __('messages.guardian_phone') }}</th>
@@ -75,8 +74,21 @@
                     <tbody>
                     @foreach($students as $student)
                         <tr>
-                            <td data-label="{{ __('messages.student_id') }}"><code>{{ $student->student_id }}</code></td>
-                            <td data-label="{{ __('messages.student_name') }}"><a href="{{ route('students.show', $student) }}">{{ $student->name }}</a></td>
+                            <td data-label="{{ __('messages.student_name') }}">
+                                <div class="person-cell">
+                                    <span class="person-avatar">
+                                        @if($student->photo_path)
+                                            <img src="{{ route('photos.students.show', $student) }}" alt="">
+                                        @else
+                                            {{ strtoupper(mb_substr($student->first_name, 0, 1).mb_substr($student->last_name, 0, 1)) }}
+                                        @endif
+                                    </span>
+                                    <span class="person-copy">
+                                        <a class="person-name" href="{{ route('students.show', $student) }}">{{ $student->name }}</a>
+                                        <span class="person-meta">{{ $student->student_id }}</span>
+                                    </span>
+                                </div>
+                            </td>
                             <td data-label="{{ __('messages.class') }}">{{ $student->schoolClass?->name ?? '—' }}</td>
                             <td data-label="{{ __('messages.guardian_phone') }}">{{ $student->guardian_phone }}</td>
                             <td data-label="{{ __('messages.status') }}">
@@ -88,8 +100,8 @@
                                 @endif
                             </td>
                             <td data-label="{{ __('messages.actions') }}" class="text-end">
-                                <a class="btn btn-sm btn-outline-primary" href="{{ route('students.show', $student) }}"><i class="bi bi-eye"></i> {{ __('messages.view') }}</a>
-                                <a class="btn btn-sm btn-outline-primary" href="{{ route('students.edit', $student) }}"><i class="bi bi-pencil"></i> {{ __('messages.edit') }}</a>
+                                <a class="icon-btn" href="{{ route('students.show', $student) }}" title="{{ __('messages.view') }}" aria-label="{{ __('messages.view') }}"><i class="bi bi-eye"></i></a>
+                                <a class="icon-btn" href="{{ route('students.edit', $student) }}" title="{{ __('messages.edit') }}" aria-label="{{ __('messages.edit') }}"><i class="bi bi-pencil"></i></a>
                             </td>
                         </tr>
                     @endforeach
