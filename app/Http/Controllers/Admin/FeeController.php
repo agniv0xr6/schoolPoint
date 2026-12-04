@@ -39,7 +39,8 @@ class FeeController extends Controller
                         ->orWhereHas('student', function ($query) use ($search) {
                             $query->where('first_name', 'like', "%{$search}%")
                                 ->orWhere('last_name', 'like', "%{$search}%")
-                                ->orWhere('student_id', 'like', "%{$search}%");
+                                ->orWhere('student_id', 'like', "%{$search}%")
+                                ->orWhere('old_number', 'like', "%{$search}%");
                         })
                         ->orWhereHas('payments', function ($query) use ($search) {
                             $query->where('reference', 'like', "%{$search}%")

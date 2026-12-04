@@ -16,6 +16,8 @@ use App\Models\Student;
 use App\Models\Subject;
 use App\Models\Teacher;
 use App\Models\User;
+use App\Support\IdNumber;
+use App\Support\IdType;
 use App\Support\SchoolDays;
 use Illuminate\Database\Seeder;
 
@@ -52,10 +54,21 @@ class DemoDataSeeder extends Seeder
                 ]
             );
 
-            return Teacher::firstOrCreate(
+            $teacher = Teacher::firstOrCreate(
                 ['user_id' => $user->id],
                 ['phone' => $data['phone'], 'status' => 'active']
             );
+
+            if (! $teacher->teacher_id) {
+                $number = IdNumber::allocate(IdType::Teacher);
+                $teacher->update([
+                    'teacher_id' => $number['id'],
+                    'id_type' => IdType::Teacher->value,
+                    'id_sequence' => $number['sequence'],
+                ]);
+            }
+
+            return $teacher;
         });
 
         foreach ($classes as $index => $class) {
@@ -85,6 +98,8 @@ class DemoDataSeeder extends Seeder
                     'gender' => $i % 2 === 0 ? 'Female' : 'Male',
                     'guardian_name' => 'Guardian '.$i,
                     'guardian_phone' => '06120000'.str_pad((string) $i, 2, '0', STR_PAD_LEFT),
+                    'admission_date' => now()->subDays(20 + ($i * 11))->toDateString(),
+                    'old_number' => $i % 7 === 0 ? 'OLD-'.str_pad((string) $i, 4, '0', STR_PAD_LEFT) : null,
                     'class_id' => $class->id,
                 ]);
             }

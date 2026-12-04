@@ -24,6 +24,8 @@ class StudentRequest extends FormRequest
             'guardian_name' => ['required', 'string', 'max:255'],
             'guardian_phone' => ['required', 'string', 'max:40'],
             'admission_number' => ['nullable', 'string', 'max:50', Rule::unique('students', 'admission_number')->ignore($student?->id)],
+            'admission_date' => ['nullable', 'date'],
+            'old_number' => ['nullable', 'string', 'max:50', Rule::unique('students', 'old_number')->ignore($student?->id)],
             'class_id' => ['required', 'exists:school_classes,id'],
             'status' => ['nullable', Rule::in(['active', 'graduated', 'left'])],
             'photo' => ['nullable', 'image', 'mimes:jpg,jpeg,png,webp', 'max:2048'],

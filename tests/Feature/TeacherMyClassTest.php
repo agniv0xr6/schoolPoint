@@ -65,7 +65,7 @@ class TeacherMyClassTest extends TestCase
             ->assertSee('Class 1')
             ->assertSee('Class 2')
             ->assertDontSee('Class 3')
-            ->assertDontSee('Fees');
+            ->assertDontSee(route('fees.index'), false);
     }
 
     #[Test]
@@ -79,7 +79,7 @@ class TeacherMyClassTest extends TestCase
         $this->actingAs($teacher->user)->get("/my-classes/{$assigned->id}")
             ->assertSuccessful()
             ->assertSee('Amina')
-            ->assertDontSee('Fees');
+            ->assertDontSee(route('fees.index'), false);
 
         $this->actingAs($teacher->user)->get("/my-classes/{$other->id}")->assertForbidden();
     }

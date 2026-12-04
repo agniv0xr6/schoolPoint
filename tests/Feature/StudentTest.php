@@ -59,9 +59,11 @@ class StudentTest extends TestCase
             ->assertRedirect();
 
         $student = Student::firstOrFail();
-        $year = now()->year;
 
-        $this->assertSame("SP-{$year}-000001", $student->student_id);
+        $this->assertSame('RA-S-0001', $student->student_id);
+        $this->assertSame('S', $student->id_type);
+        $this->assertSame(1, $student->id_sequence);
+        $this->assertSame(now()->toDateString(), $student->admission_date->toDateString());
         $this->assertSame('active', $student->status);
         $this->assertDatabaseHas('audit_logs', ['action' => 'students.created']);
     }
@@ -75,10 +77,9 @@ class StudentTest extends TestCase
         $this->actingAs($admin)->post('/students', $this->payload($class, ['first_name' => 'Amina']));
         $this->actingAs($admin)->post('/students', $this->payload($class, ['first_name' => 'Hodan']));
 
-        $year = now()->year;
         $ids = Student::orderBy('id')->pluck('student_id');
 
-        $this->assertSame(["SP-{$year}-000001", "SP-{$year}-000002"], $ids->all());
+        $this->assertSame(['RA-S-0001', 'RA-S-0002'], $ids->all());
     }
 
     #[Test]
@@ -97,6 +98,12 @@ class StudentTest extends TestCase
             ->assertDontSee('Hodan');
 
         $this->actingAs($admin)->get('/students?search=0699999999')
+            ->assertSuccessful()
+            ->assertSee('Hodan');
+
+        $second->update(['old_number' => 'OLD-1988']);
+
+        $this->actingAs($admin)->get('/students?search=OLD-1988')
             ->assertSuccessful()
             ->assertSee('Hodan');
 

@@ -61,6 +61,18 @@
                     @error('admission_number')<span class="invalid-feedback">{{ $message }}</span>@enderror
                 </div>
                 <div class="col-md-6">
+                    <label class="form-label" for="admission_date">{{ __('messages.admission_date') }}</label>
+                    <input class="form-control @error('admission_date') is-invalid @enderror" id="admission_date" name="admission_date" type="date" value="{{ old('admission_date', $student->admission_date?->format('Y-m-d')) }}">
+                    <div class="form-text">{{ __('messages.admission_date_help') }}</div>
+                    @error('admission_date')<span class="invalid-feedback">{{ $message }}</span>@enderror
+                </div>
+                <div class="col-md-6">
+                    <label class="form-label" for="old_number">{{ __('messages.old_admission_number') }}</label>
+                    <input class="form-control @error('old_number') is-invalid @enderror" id="old_number" name="old_number" value="{{ old('old_number', $student->old_number) }}">
+                    <div class="form-text">{{ __('messages.old_number_help') }}</div>
+                    @error('old_number')<span class="invalid-feedback">{{ $message }}</span>@enderror
+                </div>
+                <div class="col-md-6">
                     <label class="form-label" for="photo">{{ __('messages.photo') }}</label>
                     @if($student->photo_path)
                         <div class="mb-2"><img src="{{ route('photos.students.show', $student) }}" alt="" width="56" height="56" style="object-fit: cover; border-radius: 50%;"></div>

@@ -14,7 +14,7 @@ class SettingSeeder extends Seeder
             'school_name' => config('app.name', 'schoolPoint'),
             'school_logo_path' => null,
             'currency' => 'USD',
-            'student_id_prefix' => 'SP',
+            'student_id_prefix' => 'RA',
             'receipt_prefix' => 'RCPT',
             'timezone' => 'Africa/Mogadishu',
             'school_days' => json_encode([1, 2, 3, 4, 5]),

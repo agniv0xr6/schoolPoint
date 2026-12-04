@@ -19,7 +19,7 @@
 
         <div class="table-responsive">
             <table class="table align-middle data-table">
-                <thead><tr><th>{{ __('messages.row') }}</th><th>{{ __('messages.student_name') }}</th><th>{{ __('messages.class') }}</th><th>{{ __('messages.guardian_phone') }}</th><th>{{ __('messages.status') }}</th><th>{{ __('messages.errors') }}</th></tr></thead>
+                <thead><tr><th>{{ __('messages.row') }}</th><th>{{ __('messages.student_name') }}</th><th>{{ __('messages.class') }}</th><th>{{ __('messages.guardian_phone') }}</th><th>{{ __('messages.admission_date') }}</th><th>{{ __('messages.old_admission_number') }}</th><th>{{ __('messages.status') }}</th><th>{{ __('messages.errors') }}</th></tr></thead>
                 <tbody>
                 @foreach($rows as $row)
                     <tr>
@@ -27,6 +27,8 @@
                         <td data-label="{{ __('messages.student_name') }}">{{ $row['data']['first_name'] }} {{ $row['data']['last_name'] }}</td>
                         <td data-label="{{ __('messages.class') }}">{{ $row['class_name'] }}</td>
                         <td data-label="{{ __('messages.guardian_phone') }}">{{ $row['data']['guardian_phone'] }}</td>
+                        <td data-label="{{ __('messages.admission_date') }}">{{ $row['data']['admission_date'] ?: '-' }}</td>
+                        <td data-label="{{ __('messages.old_admission_number') }}">{{ $row['data']['old_number'] ?: '-' }}</td>
                         <td data-label="{{ __('messages.status') }}">{{ __('messages.'.$row['data']['status']) }}</td>
                         <td data-label="{{ __('messages.errors') }}">
                             @if(count($row['errors']) > 0)

@@ -8,7 +8,11 @@ class Student extends Model
 {
     protected $fillable = [
         'student_id',
+        'id_type',
+        'id_sequence',
         'admission_number',
+        'admission_date',
+        'old_number',
         'first_name',
         'last_name',
         'gender',
@@ -24,6 +28,7 @@ class Student extends Model
 
     protected $casts = [
         'date_of_birth' => 'date',
+        'admission_date' => 'date',
     ];
 
     public function schoolClass()

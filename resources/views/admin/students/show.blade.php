@@ -37,6 +37,10 @@
                     <dd class="col-7 text-end">{{ $student->schoolClass?->name ?? '-' }}</dd>
                     <dt class="col-5">{{ __('messages.admission_number') }}</dt>
                     <dd class="col-7 text-end">{{ $student->admission_number ?: '-' }}</dd>
+                    <dt class="col-5">{{ __('messages.admission_date') }}</dt>
+                    <dd class="col-7 text-end">{{ $student->admission_date?->format('j M Y') ?? '-' }}</dd>
+                    <dt class="col-5">{{ __('messages.old_admission_number') }}</dt>
+                    <dd class="col-7 text-end">{{ $student->old_number ?: '-' }}</dd>
                 </dl>
             </div>
         </div>

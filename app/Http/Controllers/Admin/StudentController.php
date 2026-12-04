@@ -30,7 +30,8 @@ class StudentController extends Controller
                     $query->where('first_name', 'like', "%{$search}%")
                         ->orWhere('last_name', 'like', "%{$search}%")
                         ->orWhere('student_id', 'like', "%{$search}%")
-                        ->orWhere('guardian_phone', 'like', "%{$search}%");
+                        ->orWhere('guardian_phone', 'like', "%{$search}%")
+                        ->orWhere('old_number', 'like', "%{$search}%");
                 });
             })
             ->when($classId !== 'all', fn ($query) => $query->where('class_id', $classId))

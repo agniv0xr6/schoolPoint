@@ -25,6 +25,20 @@ class StudentImportController extends Controller
         'admission_number',
         'class_name',
         'status',
+        'admission_date',
+        'old_number',
+    ];
+
+    private const REQUIRED_HEADERS = [
+        'first_name',
+        'last_name',
+        'gender',
+        'date_of_birth',
+        'guardian_name',
+        'guardian_phone',
+        'admission_number',
+        'class_name',
+        'status',
     ];
 
     public function index()
@@ -43,7 +57,7 @@ class StudentImportController extends Controller
             fputcsv($handle, self::HEADERS);
             fputcsv($handle, [
                 'Amina', 'Yusuf', 'Female', '2015-04-12', 'Hodan Yusuf', '0612345678',
-                'ADM-001', 'Class 1', 'active',
+                'ADM-001', 'Class 1', 'active', '2026-01-15', 'OLD-001',
             ]);
             fclose($handle);
         }, 'student-import-template.csv', ['Content-Type' => 'text/csv']);
@@ -64,7 +78,12 @@ class StudentImportController extends Controller
             $header[0] = preg_replace('/^\xEF\xBB\xBF/', '', (string) $header[0]);
         }
 
-        if (! $header || array_map('trim', $header) !== self::HEADERS) {
+        $header = $header ? array_map('trim', $header) : [];
+
+        if (! $header
+            || array_diff(self::REQUIRED_HEADERS, $header) !== []
+            || array_diff($header, self::HEADERS) !== []
+            || count($header) !== count(array_unique($header))) {
             fclose($handle);
 
             return back()->with('error', __('messages.import_bad_headers'));
@@ -72,7 +91,9 @@ class StudentImportController extends Controller
 
         $classes = SchoolClass::all()->keyBy(fn ($class) => strtolower($class->name));
         $existingAdmissions = Student::whereNotNull('admission_number')->pluck('admission_number')->map(fn ($value) => strtolower($value))->all();
+        $existingOldNumbers = Student::whereNotNull('old_number')->pluck('old_number')->map(fn ($value) => strtolower($value))->all();
         $seenAdmissions = [];
+        $seenOldNumbers = [];
         $rows = [];
         $line = 1;
 
@@ -83,8 +104,8 @@ class StudentImportController extends Controller
                 continue;
             }
 
-            $values = array_pad(array_map(fn ($value) => trim((string) $value), $values), count(self::HEADERS), '');
-            $data = array_combine(self::HEADERS, $values);
+            $values = array_pad(array_map(fn ($value) => trim((string) $value), $values), count($header), '');
+            $data = array_combine($header, $values);
             $errors = [];
 
             foreach (['first_name', 'last_name', 'guardian_name', 'guardian_phone', 'class_name'] as $required) {
@@ -99,8 +120,10 @@ class StudentImportController extends Controller
                 $errors[] = __('messages.import_unknown_class', ['class' => $data['class_name']]);
             }
 
-            if ($data['date_of_birth'] !== '' && ! strtotime($data['date_of_birth'])) {
-                $errors[] = __('messages.import_bad_date');
+            foreach (['date_of_birth', 'admission_date'] as $dateField) {
+                if (isset($data[$dateField]) && $data[$dateField] !== '' && ! strtotime($data[$dateField])) {
+                    $errors[] = __('messages.import_bad_date');
+                }
             }
 
             $status = $data['status'] !== '' ? $data['status'] : 'active';
@@ -121,6 +144,18 @@ class StudentImportController extends Controller
                 $seenAdmissions[] = $key;
             }
 
+            $oldNumber = isset($data['old_number']) ? $data['old_number'] : '';
+
+            if ($oldNumber !== '') {
+                $key = strtolower($oldNumber);
+
+                if (in_array($key, $existingOldNumbers, true) || in_array($key, $seenOldNumbers, true)) {
+                    $errors[] = __('messages.import_duplicate_old_number', ['number' => $oldNumber]);
+                }
+
+                $seenOldNumbers[] = $key;
+            }
+
             $rows[] = [
                 'row' => $line,
                 'data' => [
@@ -131,6 +166,8 @@ class StudentImportController extends Controller
                     'guardian_name' => $data['guardian_name'],
                     'guardian_phone' => $data['guardian_phone'],
                     'admission_number' => $admission ?: null,
+                    'admission_date' => isset($data['admission_date']) && $data['admission_date'] !== '' ? $data['admission_date'] : null,
+                    'old_number' => $oldNumber ?: null,
                     'class_id' => $class?->id,
                     'status' => $status,
                 ],

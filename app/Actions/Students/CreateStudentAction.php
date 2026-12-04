@@ -2,10 +2,10 @@
 
 namespace App\Actions\Students;
 
-use App\Models\Setting;
 use App\Models\Student;
-use App\Models\StudentIdCounter;
 use App\Support\Audit;
+use App\Support\IdNumber;
+use App\Support\IdType;
 use Illuminate\Support\Facades\DB;
 
 class CreateStudentAction
@@ -13,24 +13,15 @@ class CreateStudentAction
     public function handle(array $data): Student
     {
         return DB::transaction(function () use ($data) {
-            $year = (int) now()->year;
-
-            $counter = StudentIdCounter::firstOrCreate(
-                ['year' => $year],
-                ['last_sequence' => 0]
-            );
-
-            $counter = StudentIdCounter::whereKey($counter->id)->lockForUpdate()->firstOrFail();
-            $counter->increment('last_sequence');
-            $counter->refresh();
-
-            $prefix = Setting::get('student_id_prefix', 'SP');
-            $studentId = sprintf('%s-%d-%06d', $prefix, $year, $counter->last_sequence);
+            $number = IdNumber::allocate(IdType::Student);
 
             $student = Student::create(array_merge($data, [
-                'student_id' => $studentId,
-                'student_year' => $year,
-                'student_sequence' => $counter->last_sequence,
+                'student_id' => $number['id'],
+                'id_type' => IdType::Student->value,
+                'id_sequence' => $number['sequence'],
+                'student_year' => (int) now()->year,
+                'student_sequence' => $number['sequence'],
+                'admission_date' => $data['admission_date'] ?? now()->toDateString(),
                 'status' => $data['status'] ?? 'active',
             ]));
 

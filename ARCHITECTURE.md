@@ -228,8 +228,8 @@ Students and guardians do not have logins.
 
 A student is a record with:
 
-- student ID
-- optional admission number
+- generated ID (`PREFIX-T-NNNN`, where T is the type letter)
+- optional admission number, admission date and old admission number
 - guardian name
 - guardian phone
 - class
@@ -435,6 +435,9 @@ No hard deletes.
 |---|---|---|
 | `id` | bigint unsigned | primary key |
 | `user_id` | bigint unsigned | unique, FK → `users.id` |
+| `teacher_id` | string nullable | unique, generated `PREFIX-T-NNNN` |
+| `id_type` | char(1) nullable | `T` for teachers |
+| `id_sequence` | integer unsigned nullable | per-type sequence |
 | `employee_number` | string nullable | unique when present |
 | `phone` | string nullable | |
 | `photo_path` | string nullable | |
@@ -447,6 +450,8 @@ Indexes:
 ```text
 unique(user_id)
 unique(employee_number)
+unique(teacher_id)
+unique(id_type, id_sequence)
 index(status)
 ```
 
@@ -463,8 +468,12 @@ No hard deletes. Set `status = inactive`.
 | Column | Type | Rules |
 |---|---|---|
 | `id` | bigint unsigned | primary key |
-| `student_id` | string | unique, generated |
+| `student_id` | string | unique, generated `PREFIX-S-NNNN` |
+| `id_type` | char(1) nullable | `S` for students |
+| `id_sequence` | integer unsigned nullable | per-type sequence |
 | `admission_number` | string nullable | unique when present |
+| `admission_date` | date nullable | defaults to today |
+| `old_number` | string nullable | unique when present, searchable |
 | `first_name` | string | required |
 | `last_name` | string | required |
 | `gender` | string nullable | |
@@ -484,7 +493,8 @@ Indexes:
 ```text
 unique(student_id)
 unique(admission_number)
-unique(student_year, student_sequence)
+unique(old_number)
+unique(id_type, id_sequence)
 index(class_id, status)
 index(status)
 ```
@@ -497,38 +507,35 @@ class_id → school_classes.id ON DELETE RESTRICT ON UPDATE RESTRICT
 
 No hard deletes. Change `status` instead.
 
-### 6.4 `student_id_counters`
+### 6.4 `id_counters`
 
 | Column | Type | Rules |
 |---|---|---|
-| `id` | bigint unsigned | primary key |
-| `year` | integer | unique |
+| `type` | char(1) | primary key; `S`, `T`, `E` or `A` |
 | `last_sequence` | integer unsigned | default `0` |
 | `created_at` | timestamp | |
 | `updated_at` | timestamp | |
 
-Indexes:
+Foreign keys: none. The type letters are reserved in `App\Support\IdType`;
+only students (`S`) and teachers (`T`) have records and screens today.
 
-```text
-unique(year)
-```
-
-Foreign keys: none.
-
-Student ID generation:
+ID generation (`App\Support\IdNumber`):
 
 1. Start a database transaction.
-2. `SELECT ... FOR UPDATE` the counter row for the current year.
-3. Increment `last_sequence`.
-4. Format `{PREFIX}-{YEAR}-{SEQUENCE}`.
-5. Insert the student.
-6. Commit.
-7. The unique index on `students.student_id` is the final guard.
+2. `INSERT OR IGNORE` the per-type counter row.
+3. `SELECT ... FOR UPDATE` that row.
+4. Increment `last_sequence`.
+5. Format `{PREFIX}-{TYPE}-{SEQUENCE}` with four digits (longer if needed).
+6. Insert the record; `student_id` / `teacher_id` and `(id_type, id_sequence)`
+   are the final uniqueness guards.
+7. Commit.
 
 Example:
 
 ```text
-SP-2026-000001
+RA-S-0031
+RA-T-0004
+RA-E-10000
 ```
 
 ### 6.5 `school_classes`
@@ -888,10 +895,10 @@ Action: `CreateStudentAction`
 
 1. Admin submits student details and class.
 2. Start a transaction.
-3. Lock the `student_id_counters` row for the year.
+3. Lock the `id_counters` row for type `S`.
 4. Increment the sequence.
-5. Generate `{PREFIX}-{YEAR}-{SEQUENCE}`.
-6. Insert the student with status `active`.
+5. Generate `{PREFIX}-S-{SEQUENCE}`.
+6. Insert the student with status `active` and today's admission date.
 7. Write an audit log entry.
 8. Commit.
 

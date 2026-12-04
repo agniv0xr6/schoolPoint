@@ -9,6 +9,9 @@ class Teacher extends Model
     protected $fillable = [
         'user_id',
         'employee_number',
+        'teacher_id',
+        'id_type',
+        'id_sequence',
         'phone',
         'photo_path',
         'status',

@@ -60,6 +60,18 @@
                     @error('admission_number')<span class="invalid-feedback">{{ $message }}</span>@enderror
                 </div>
                 <div class="col-md-6">
+                    <label class="form-label" for="admission_date">{{ __('messages.admission_date') }}</label>
+                    <input class="form-control @error('admission_date') is-invalid @enderror" id="admission_date" name="admission_date" type="date" value="{{ old('admission_date', now()->toDateString()) }}">
+                    <div class="form-text">{{ __('messages.admission_date_help') }}</div>
+                    @error('admission_date')<span class="invalid-feedback">{{ $message }}</span>@enderror
+                </div>
+                <div class="col-md-6">
+                    <label class="form-label" for="old_number">{{ __('messages.old_admission_number') }}</label>
+                    <input class="form-control @error('old_number') is-invalid @enderror" id="old_number" name="old_number" value="{{ old('old_number') }}">
+                    <div class="form-text">{{ __('messages.old_number_help') }}</div>
+                    @error('old_number')<span class="invalid-feedback">{{ $message }}</span>@enderror
+                </div>
+                <div class="col-md-6">
                     <label class="form-label" for="photo">{{ __('messages.photo') }}</label>
                     <input class="form-control @error('photo') is-invalid @enderror" id="photo" name="photo" type="file" accept="image/*">
                     @error('photo')<span class="invalid-feedback">{{ $message }}</span>@enderror

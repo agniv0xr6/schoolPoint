@@ -150,4 +150,33 @@ class StudentImportTest extends TestCase
         $this->actingAs($teacher)->get('/students/import')->assertForbidden();
         $this->actingAs($teacher)->post('/students/import/preview', [])->assertForbidden();
     }
+
+    #[Test]
+    public function optional_admission_date_and_old_number_are_imported_in_file_order(): void
+    {
+        $admin = $this->admin();
+        $header = "first_name,last_name,gender,date_of_birth,guardian_name,guardian_phone,admission_number,class_name,status,admission_date,old_number\n";
+        $file = UploadedFile::fake()->createWithContent('students.csv', $header
+            ."Amina,Yusuf,Female,2015-04-12,Hodan,0612345678,ADM-101,Class 1,active,2024-09-01,OLD-101\n"
+            ."Hodan,Ali,Male,2016-02-03,Hodan,0612345679,ADM-102,Class 1,active,2025-01-10,\n");
+
+        $this->actingAs($admin)->post('/students/import/preview', ['file' => $file])
+            ->assertSuccessful()
+            ->assertSee('2024-09-01')
+            ->assertSee('OLD-101');
+
+        $this->actingAs($admin)->post('/students/import/store')->assertRedirect(route('students.index'));
+
+        $this->assertSame(
+            ['RA-S-0001', 'RA-S-0002'],
+            Student::orderBy('id')->pluck('student_id')->all()
+        );
+        $first = Student::where('student_id', 'RA-S-0001')->firstOrFail();
+        $second = Student::where('student_id', 'RA-S-0002')->firstOrFail();
+
+        $this->assertSame('2024-09-01', $first->admission_date->toDateString());
+        $this->assertSame('OLD-101', $first->old_number);
+        $this->assertSame('2025-01-10', $second->admission_date->toDateString());
+        $this->assertNull($second->old_number);
+    }
 }
