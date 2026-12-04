@@ -103,6 +103,7 @@ Route::middleware(['auth', 'password.changed'])->group(function () {
             ->name('fees.void');
 
         Route::get('/reports', [ReportController::class, 'index'])->name('reports.index');
+        Route::get('/reports/school', [ReportController::class, 'school'])->name('reports.school');
         Route::get('/reports/school/print', [ReportController::class, 'schoolPrint'])->name('reports.school.print');
         Route::get('/reports/school/csv', [ReportController::class, 'schoolCsv'])->name('reports.school.csv');
         Route::get('/reports/subjects', [ReportController::class, 'subjects'])->name('reports.subjects');

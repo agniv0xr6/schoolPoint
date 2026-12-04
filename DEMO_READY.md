@@ -1,8 +1,9 @@
 # DEMO_READY — schoolPoint customer demo
 
-Prepared 2026-12-03. Refreshed 2026-12-04 after the UI pass (attendance,
-reports and ID cards). All 35 browser walkthrough steps pass with zero console
-errors; test suite: **127 tests, 126 passed, 1 skipped** (MySQL-only skip).
+Prepared 2026-12-03. Refreshed 2026-12-04 after the revision round (ID
+numbers, portrait ID cards, the design-token pass and the reports landing).
+All 35 browser walkthrough steps pass with zero console errors; test suite:
+**128 tests, 127 passed, 1 skipped** (MySQL-only skip).
 
 ## Start
 
@@ -40,13 +41,17 @@ present, save, print/CSV options. Return to the dashboard: the strip now shows
 today marked. (Attendance history exists through yesterday — reports are full.)
 
 **4. ID cards** — open a complete student (e.g. Amina Yusuf) → *Generate ID
-card*: a real 85.6 × 54 mm card, blue for students, QR of the ID only, Print
-button for exact-size PDF. Back shows guardian details and the school's return
-text. Then *Classes → Print ID cards* for Class 1: an A4 sheet of eight cards
-with the *Records skipped because details are missing* list beside it (only
-complete records print). Teachers get the same under *Teachers → Print ID
-cards*, in green. Every print writes an audit entry. On a phone the sheet
-stacks one card per row.
+card*: a 54 × 85.6 mm portrait lanyard card, blue for students and green for
+teachers. The front has the curved colour band, photo, name, ID pill, class
+(or subjects) and joined year; the back has a QR of the ID only, the contact
+number, the school address/phone and the expiry date. The print page's date
+input starts at *Settings → ID cards valid until* and can be changed for one
+card. Then *Classes → Download ID cards* for Class 1: an A4 sheet of nine
+cards (3 × 3) with thin cut guides, fronts first and mirrored backs for
+duplex, and the *Records skipped because details are missing* list on screen
+only (never printed); the button opens the print dialog with the *Save as
+PDF* hint. Teachers get the same under *Teachers → Download ID cards*. Every
+print writes an audit entry. On a phone the sheet stacks one card per row.
 
 **5. Fees** — list with paid/partial/unpaid pills → open an unpaid fee →
 *Record payment* → receipt page. Mention reverse (with reason) and void are
@@ -54,11 +59,15 @@ one click away on the same page; confirm messages explain what will happen.
 Charges to a class start from *Charge fees to a class*; the amounts are kept
 under *Fee types* in the sidebar's Fees page.
 
-**6. Reports** — `/reports`: KPI cards first (students, classes, teachers,
-subjects), attendance rate with a stacked bar, fees Billed/Collected/
-Outstanding with one progress bar, then the class table. Per-class, student,
-teacher and subject reports open from the links; print and CSV buttons on
-every report.
+**6. Reports** — `/reports` is now a landing grid: School, Class, Student,
+Teacher and Subject reports, each with an icon and a one-line description.
+Open *School report* (`/reports/school`): the segmented filter (Today / This
+week / This month / This year / Custom), four profile KPIs, attendance with a
+stacked bar, fees Billed/Collected/Outstanding with one progress bar, then the
+class table with percentage bars. Per-class, student, teacher and subject
+reports follow the same KPI → chart → table order, with Print and CSV on
+every report. Print views are B&W-friendly and repeat the school name and
+logo (when one is uploaded).
 
 **7. Teacher view** — log out, log in as `teacher1`: dashboard shows *my
 classes* with today's per-class status (2 of 3 marked), take attendance for
@@ -87,4 +96,4 @@ The demo walkthrough script's expected text was updated to match.
 - `node scripts/demo-walkthrough.mjs` — re-runs the whole click-through
   (server must be running; run `reset-demo.sh` afterwards to discard its
   test mutations).
-- `php artisan test` — 127 tests green.
+- `php artisan test` — 128 tests green (127 passed, 1 MySQL-only skip).

@@ -78,7 +78,7 @@
                 <p class="text-muted mb-0">{{ __('messages.report_no_assignments') }}</p>
             @else
                 <div class="table-responsive">
-                    <table class="table align-middle data-table mb-0">
+                    <table class="table align-middle data-table report-table mb-0">
                         <thead><tr><th>{{ __('messages.class') }}</th><th>{{ __('messages.report_role') }}</th><th>{{ __('messages.subject') }}</th></tr></thead>
                         <tbody>
                         @foreach($assignmentRows as $row)

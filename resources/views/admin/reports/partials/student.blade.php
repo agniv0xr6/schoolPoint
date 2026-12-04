@@ -68,7 +68,7 @@
         </div>
     </div>
 
-    <div class="col-lg-8">
+    <div class="col-lg-8 d-none d-md-block d-print-block">
         <div class="dashboard-card h-100 d-flex flex-column">
             <div class="dashboard-card-head"><h2>{{ __('messages.report_fees') }}</h2></div>
 
@@ -76,8 +76,8 @@
                 @if($currencies === [])
                     <p class="text-muted mb-0">{{ __('messages.report_no_fees_in_range') }}</p>
                 @else
-                    <div class="table-responsive w-100">
-                        <table class="table align-middle data-table mb-0">
+                    <div class="table-responsive w-100 d-none d-md-block d-print-block">
+                        <table class="table align-middle data-table report-table mb-0">
                             <thead>
                             <tr>
                                 <th>{{ __('messages.currency') }}</th>

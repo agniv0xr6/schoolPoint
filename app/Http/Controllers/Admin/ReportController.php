@@ -22,7 +22,14 @@ class ReportController extends Controller
 {
     public function index(ReportRangeRequest $request)
     {
-        return view('admin.reports.index', $this->schoolContext($request));
+        $this->ensureAdmin($request);
+
+        return view('admin.reports.index', ['period' => $this->period($request)]);
+    }
+
+    public function school(ReportRangeRequest $request)
+    {
+        return view('admin.reports.school', $this->schoolContext($request));
     }
 
     public function schoolPrint(ReportRangeRequest $request)

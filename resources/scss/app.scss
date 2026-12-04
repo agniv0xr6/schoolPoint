@@ -1621,6 +1621,157 @@ code {
     }
 }
 
+// Reports landing: one card per report, icon, title, one-line description.
+.report-card {
+    display: flex;
+    align-items: flex-start;
+    gap: 1rem;
+    color: inherit;
+    transition: border-color 0.15s ease, box-shadow 0.15s ease;
+
+    &:hover,
+    &:focus {
+        color: inherit;
+        border-color: rgba($sp-blue, 0.35);
+        box-shadow: $box-shadow;
+    }
+}
+
+.report-card-icon {
+    display: inline-grid;
+    place-items: center;
+    flex: 0 0 44px;
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    background: $sp-blue-soft;
+    color: $sp-blue;
+    font-size: 1.15rem;
+}
+
+.report-card-copy {
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+    min-width: 0;
+}
+
+.report-card-title {
+    color: $ink-900;
+    font-size: 1rem;
+    font-weight: 600;
+}
+
+.report-card-help {
+    color: $ink-500;
+    font-size: 0.84rem;
+    line-height: 1.45;
+}
+
+.report-card-arrow {
+    margin-left: auto;
+    color: $ink-400;
+    font-size: 0.9rem;
+}
+
+// Segmented report range: Today / Week / Month / Year / Custom.
+.report-filter {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    gap: 1rem;
+}
+
+.report-filter-group {
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+    min-width: 0;
+}
+
+.report-segmented {
+    display: inline-flex;
+    flex-wrap: wrap;
+    overflow: hidden;
+    border: 1px solid $line;
+    border-radius: 0.625rem;
+    background: $surface;
+
+    .btn-check {
+        position: absolute;
+        opacity: 0;
+        pointer-events: none;
+    }
+
+    .btn {
+        border: 0;
+        border-right: 1px solid $line;
+        border-radius: 0;
+        background: $surface;
+        color: $ink-600;
+        font-size: 0.8rem;
+        font-weight: 600;
+        padding: 0.55rem 0.9rem;
+        white-space: nowrap;
+    }
+
+    .btn:last-of-type {
+        border-right: 0;
+    }
+
+    .btn:hover {
+        background: #f8fafc;
+        color: $ink-900;
+    }
+
+    .btn-check:checked + .btn {
+        background: $sp-blue-soft;
+        color: $sp-blue-dark;
+    }
+
+    .btn-check:focus-visible + .btn {
+        outline: 2px solid rgba($sp-blue, 0.65);
+        outline-offset: -2px;
+    }
+}
+
+.report-custom-dates {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    gap: 0.6rem;
+
+    &[hidden] {
+        display: none;
+    }
+
+    > div {
+        min-width: 150px;
+    }
+}
+
+@media (max-width: 575.98px) {
+    .report-segmented {
+        gap: 6px;
+        border: 0;
+        background: transparent;
+    }
+
+    .report-segmented .btn {
+        border: 1px solid $line;
+        border-radius: 8px;
+    }
+
+    .report-segmented .btn-check:checked + .btn {
+        border-color: transparent;
+    }
+
+    .report-kpi .analytics-value {
+        font-size: 1.3rem;
+        white-space: nowrap;
+    }
+}
+
 .bar-chart {
     display: flex;
     flex-direction: column;
@@ -2323,6 +2474,11 @@ code {
         min-width: 640px;
     }
 
+    // Report tables adapt by hiding optional columns rather than scrolling.
+    .table-responsive > .data-table.report-table {
+        min-width: 0;
+    }
+
     .auth-form-card {
         padding: 1.5rem;
     }
@@ -2339,9 +2495,21 @@ code {
     }
 }
 
+.print-letterhead-logo {
+    width: 48px;
+    height: 48px;
+    object-fit: contain;
+}
+
 @media print {
     body {
         background: #fff;
+    }
+
+    .print-letterhead-logo {
+        width: 14mm;
+        height: 14mm;
+        object-fit: contain;
     }
 
     .btn,

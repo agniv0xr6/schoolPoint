@@ -75,8 +75,8 @@
             @if($currencies === [])
                 <p class="text-muted mb-0">{{ __('messages.report_no_fees_in_range') }}</p>
             @else
-                <div class="table-responsive">
-                    <table class="table align-middle data-table mb-0">
+                <div class="table-responsive d-none d-md-block d-print-block">
+                    <table class="table align-middle data-table report-table mb-0">
                         <thead><tr><th>{{ __('messages.currency') }}</th><th>{{ __('messages.report_collected') }}</th><th>{{ __('messages.report_outstanding') }}</th></tr></thead>
                         <tbody>
                         @foreach($currencies as $currency)
@@ -124,13 +124,13 @@
         <p class="text-muted mb-0">{{ __('messages.report_no_owing_students') }}</p>
     @else
         <div class="table-responsive">
-            <table class="table align-middle data-table mb-0">
-                <thead><tr><th>{{ __('messages.student_name') }}</th><th>{{ __('messages.student_id') }}</th><th>{{ __('messages.report_outstanding') }}</th></tr></thead>
+            <table class="table align-middle data-table report-table mb-0">
+                <thead><tr><th>{{ __('messages.student_name') }}</th><th class="d-none d-md-table-cell d-print-table-cell">{{ __('messages.student_id') }}</th><th>{{ __('messages.report_outstanding') }}</th></tr></thead>
                 <tbody>
                 @foreach($report['owing'] as $row)
                     <tr>
                         <td data-label="{{ __('messages.student_name') }}"><a href="{{ route('students.show', $row['student']) }}">{{ $row['student']->name }}</a></td>
-                        <td data-label="{{ __('messages.student_id') }}"><code>{{ $row['student']->student_id }}</code></td>
+                        <td class="d-none d-md-table-cell d-print-table-cell" data-label="{{ __('messages.student_id') }}"><code>{{ $row['student']->student_id }}</code></td>
                         <td data-label="{{ __('messages.report_outstanding') }}" class="text-end">
                             @foreach($row['balances'] as $currency => $amount)
                                 <div>{{ \App\Support\Money::format($amount, $currency) }}</div>

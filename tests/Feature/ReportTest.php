@@ -117,7 +117,7 @@ class ReportTest extends TestCase
     {
         $this->teacher();
 
-        foreach (['/reports', '/reports/students', '/reports/teachers', '/reports/classes', '/reports/subjects'] as $uri) {
+        foreach (['/reports', '/reports/school', '/reports/students', '/reports/teachers', '/reports/classes', '/reports/subjects'] as $uri) {
             $this->actingAs($this->admin)->get($uri)->assertSuccessful();
         }
     }
@@ -129,6 +129,7 @@ class ReportTest extends TestCase
 
         foreach ([
             '/reports',
+            '/reports/school',
             '/reports/students',
             '/reports/teachers',
             '/reports/classes',
@@ -234,7 +235,7 @@ class ReportTest extends TestCase
         $this->payment($usdFee, '40.00', '2026-11-06');
 
         $response = $this->actingAs($this->admin)
-            ->get('/reports?range=custom&start_date=2026-11-01&end_date=2026-11-30');
+            ->get('/reports/school?range=custom&start_date=2026-11-01&end_date=2026-11-30');
 
         $response->assertSuccessful();
         $response->assertViewHas('report', function (array $report) {

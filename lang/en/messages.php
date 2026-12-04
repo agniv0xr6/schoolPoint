@@ -423,6 +423,8 @@ return [
     'original_receipt' => 'Original receipt',
 
     'reports_help' => 'See the whole school, then open a class, student or subject for detail.',
+    'reports_landing_help' => 'Pick a report. Every report starts with the figures that matter, then the detail behind them.',
+    'school_report_help' => 'Whole-school attendance, fee collection and a class-by-class comparison.',
     'school_report' => 'School report',
     'of_total' => 'of :total',
     'active_students' => 'Active students',
@@ -488,7 +490,7 @@ return [
     'range_this_week' => 'This week',
     'range_this_month' => 'This month',
     'range_this_year' => 'This year',
-    'range_custom' => 'Custom range',
+    'range_custom' => 'Custom',
     'from' => 'From',
     'to' => 'To',
     'apply' => 'Apply',

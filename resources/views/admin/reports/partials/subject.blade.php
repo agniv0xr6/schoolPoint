@@ -85,21 +85,21 @@
                 <p class="text-muted mb-0">{{ __('messages.report_no_classes_for_subject') }}</p>
             @else
                 <div class="table-responsive">
-                    <table class="table align-middle data-table mb-0">
-                        <thead><tr><th>{{ __('messages.class') }}</th><th>{{ __('messages.class_teacher') }}</th><th>{{ __('messages.subject_teacher') }}</th><th>{{ __('messages.student_count') }}</th><th>{{ __('messages.percentage_present') }}</th><th class="text-end">{{ __('messages.actions') }}</th></tr></thead>
+                    <table class="table align-middle data-table report-table mb-0">
+                        <thead><tr><th>{{ __('messages.class') }}</th><th class="d-none d-md-table-cell d-print-table-cell">{{ __('messages.class_teacher') }}</th><th class="d-none d-md-table-cell d-print-table-cell">{{ __('messages.subject_teacher') }}</th><th class="d-none d-md-table-cell d-print-table-cell">{{ __('messages.student_count') }}</th><th>{{ __('messages.percentage_present') }}</th><th class="text-end d-none d-md-table-cell d-print-table-cell">{{ __('messages.actions') }}</th></tr></thead>
                         <tbody>
                         @foreach($classRows as $row)
                             <tr>
                                 <td data-label="{{ __('messages.class') }}"><a href="{{ route('reports.classes', array_merge(['class_id' => $row['class']->id], $period->query())) }}">{{ $row['class']->name }}</a></td>
-                                <td data-label="{{ __('messages.class_teacher') }}">{{ $row['class']->classTeacher?->user?->name ?? '-' }}</td>
-                                <td data-label="{{ __('messages.subject_teacher') }}">
+                                <td class="d-none d-md-table-cell d-print-table-cell" data-label="{{ __('messages.class_teacher') }}">{{ $row['class']->classTeacher?->user?->name ?? '-' }}</td>
+                                <td class="d-none d-md-table-cell d-print-table-cell" data-label="{{ __('messages.subject_teacher') }}">
                                     @if($row['subject_teacher'])
                                         <a href="{{ route('reports.teachers', array_merge(['teacher_id' => $row['subject_teacher']->id], $period->query())) }}">{{ $row['subject_teacher']->user?->name }}</a>
                                     @else
                                         <span class="badge bg-warning text-dark">{{ __('messages.report_unassigned') }}</span>
                                     @endif
                                 </td>
-                                <td data-label="{{ __('messages.student_count') }}">{{ $row['class']->students_count }}</td>
+                                <td class="d-none d-md-table-cell d-print-table-cell" data-label="{{ __('messages.student_count') }}">{{ $row['class']->students_count }}</td>
                                 <td data-label="{{ __('messages.percentage_present') }}">
                                     @php($cellRate = $rowRate($row))
                                     <div class="d-flex align-items-center gap-2">
@@ -109,7 +109,7 @@
                                         <span>{{ $cellRate }}%</span>
                                     </div>
                                 </td>
-                                <td data-label="{{ __('messages.actions') }}" class="text-end">
+                                <td class="d-none d-md-table-cell d-print-table-cell text-end" data-label="{{ __('messages.actions') }}">
                                     <a class="btn btn-sm btn-outline-primary" href="{{ route('reports.classes', array_merge(['class_id' => $row['class']->id], $period->query())) }}">{{ __('messages.open_report') }}</a>
                                 </td>
                             </tr>

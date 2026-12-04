@@ -18,7 +18,7 @@ const shots = [
     ['admin-attendance', '/attendance', true, null],
     ['admin-take-attendance', '/attendance/take?class_id=1', true, null],
     ['admin-reports', '/reports', true, null],
-    ['admin-report-school', '/reports?range=this_month', true, null],
+    ['admin-report-school', '/reports/school?range=this_month', true, null],
     ['admin-report-class', '/reports/classes?class_id=1&range=this_month', true, null],
     ['admin-id-card-student', '/students/1/id-card', true, null],
     ['admin-id-card-class-sheet', '/classes/1/id-cards', true, null],
@@ -32,7 +32,7 @@ const shots = [
 const mobileShots = [
     ['m-admin-take-attendance', '/attendance/take?class_id=1', true, null],
     ['m-admin-attendance', '/attendance', true, null],
-    ['m-admin-report-school', '/reports?range=this_month', true, null],
+    ['m-admin-report-school', '/reports/school?range=this_month', true, null],
     ['m-admin-id-card-student', '/students/1/id-card', true, null],
     ['m-admin-id-card-class-sheet', '/classes/1/id-cards', true, null],
 ];
@@ -45,7 +45,7 @@ const browser = await puppeteer.launch({
 
 try {
     for (const [name, url, needsLogin, asUser, width, height] of [
-        ...shots.map((s) => [...s, 1440, 900]),
+        ...shots.map((s) => [...s, 1280, 900]),
         ...mobileShots.map((s) => [...s, 390, 844]),
     ]) {
         const page = await browser.newPage();

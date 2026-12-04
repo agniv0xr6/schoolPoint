@@ -112,14 +112,14 @@
         <p class="text-muted mb-0">{{ __('messages.report_no_classes') }}</p>
     @else
         <div class="table-responsive">
-            <table class="table align-middle data-table mb-0">
-                <thead><tr><th>{{ __('messages.class') }}</th><th>{{ __('messages.class_teacher') }}</th><th>{{ __('messages.student_count') }}</th><th>{{ __('messages.percentage_present') }}</th></tr></thead>
+            <table class="table align-middle data-table report-table mb-0">
+                <thead><tr><th>{{ __('messages.class') }}</th><th class="d-none d-md-table-cell d-print-table-cell">{{ __('messages.class_teacher') }}</th><th class="d-none d-md-table-cell d-print-table-cell">{{ __('messages.student_count') }}</th><th>{{ __('messages.percentage_present') }}</th></tr></thead>
                 <tbody>
                 @foreach($report['class_rows'] as $row)
                     <tr>
                         <td data-label="{{ __('messages.class') }}"><a href="{{ route('reports.classes', array_merge(['class_id' => $row['class']->id], $period->query())) }}">{{ $row['class']->name }}</a></td>
-                        <td data-label="{{ __('messages.class_teacher') }}">{{ $row['class']->classTeacher?->user?->name ?? '-' }}</td>
-                        <td data-label="{{ __('messages.student_count') }}">{{ $row['students'] }}</td>
+                        <td class="d-none d-md-table-cell d-print-table-cell" data-label="{{ __('messages.class_teacher') }}">{{ $row['class']->classTeacher?->user?->name ?? '-' }}</td>
+                        <td class="d-none d-md-table-cell d-print-table-cell" data-label="{{ __('messages.student_count') }}">{{ $row['students'] }}</td>
                         <td data-label="{{ __('messages.percentage_present') }}">
                             <div class="d-flex align-items-center gap-2">
                                 <div class="progress flex-grow-1" style="height: 8px; min-width: 80px;" role="progressbar" aria-valuenow="{{ $row['percentage'] }}" aria-valuemin="0" aria-valuemax="100">
