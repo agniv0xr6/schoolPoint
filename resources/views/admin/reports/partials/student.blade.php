@@ -1,13 +1,53 @@
-@php($currencies = array_values(array_unique(array_merge(
-    array_keys($report['fees_billed']),
-    array_keys($report['fees_paid']),
-    array_keys($report['balance'])
-))))
-@php(sort($currencies))
+@php
+    $currencies = array_values(array_unique(array_merge(
+        array_keys($report['fees_billed']),
+        array_keys($report['fees_paid']),
+        array_keys($report['balance'])
+    )));
+    sort($currencies);
+    $primary = $currencies[0] ?? null;
+    $attendance = $report['attendance'];
+    $marked = (int) $attendance['present'] + (int) $attendance['late'] + (int) $attendance['absent'];
+    $rate = $marked > 0 ? round((((int) $attendance['present'] + (int) $attendance['late']) / $marked) * 100, 1) : 0.0;
+@endphp
 
-<div class="row g-3">
+<div class="row g-3 mb-3">
+    <div class="col-6 col-lg-3">
+        <div class="dashboard-card report-kpi h-100">
+            <span class="analytics-label">{{ __('messages.report_attendance') }}</span>
+            <span class="analytics-value">{{ $rate }}%</span>
+            <div class="progress att-rate-progress" style="height: 8px;" role="progressbar" aria-valuenow="{{ $rate }}" aria-valuemin="0" aria-valuemax="100">
+                <div class="progress-bar" style="width: {{ min(100, $rate) }}%"></div>
+            </div>
+            <span class="analytics-meta">{{ __('messages.recorded_marks', ['count' => $marked]) }}</span>
+        </div>
+    </div>
+    <div class="col-6 col-lg-3">
+        <div class="dashboard-card report-kpi h-100">
+            <span class="analytics-label">{{ __('messages.report_fees_billed') }}</span>
+            <span class="analytics-value">{{ $primary ? \App\Support\Money::format($report['fees_billed'][$primary] ?? '0.00', $primary) : '—' }}</span>
+            <span class="analytics-meta">{{ $primary ?? __('messages.report_no_fees_in_range') }}</span>
+        </div>
+    </div>
+    <div class="col-6 col-lg-3">
+        <div class="dashboard-card report-kpi h-100">
+            <span class="analytics-label">{{ __('messages.report_payments_in_range') }}</span>
+            <span class="analytics-value">{{ $primary ? \App\Support\Money::format($report['fees_paid'][$primary] ?? '0.00', $primary) : '—' }}</span>
+            <span class="analytics-meta">{{ $primary ?? __('messages.report_no_fees_in_range') }}</span>
+        </div>
+    </div>
+    <div class="col-6 col-lg-3">
+        <div class="dashboard-card report-kpi h-100">
+            <span class="analytics-label">{{ __('messages.report_balance_now') }}</span>
+            <span class="analytics-value">{{ $primary ? \App\Support\Money::format($report['balance'][$primary] ?? '0.00', $primary) : '—' }}</span>
+            <span class="analytics-meta">{{ $primary ?? __('messages.report_no_fees_in_range') }}</span>
+        </div>
+    </div>
+</div>
+
+<div class="row g-3 mb-3">
     <div class="col-lg-4">
-        <div class="dashboard-card">
+        <div class="dashboard-card h-100">
             <div class="dashboard-card-head"><h2>{{ __('messages.report_profile') }}</h2></div>
             <dl class="row mb-0">
                 <dt class="col-5">{{ __('messages.student_name') }}</dt>
@@ -29,47 +69,59 @@
     </div>
 
     <div class="col-lg-8">
-        <div class="dashboard-card">
+        <div class="dashboard-card h-100 d-flex flex-column">
             <div class="dashboard-card-head"><h2>{{ __('messages.report_fees') }}</h2></div>
 
-            @if($currencies === [])
-                <p class="text-muted mb-0">{{ __('messages.report_no_fees_in_range') }}</p>
-            @else
-                <div class="table-responsive">
-                    <table class="table align-middle data-table mb-0">
-                        <thead>
-                        <tr>
-                            <th>{{ __('messages.currency') }}</th>
-                            <th>{{ __('messages.report_fees_billed') }}</th>
-                            <th>{{ __('messages.report_payments_in_range') }}</th>
-                            <th>{{ __('messages.report_balance_now') }}</th>
-                        </tr>
-                        </thead>
-                        <tbody>
-                        @foreach($currencies as $currency)
+            <div class="flex-grow-1 d-flex align-items-center">
+                @if($currencies === [])
+                    <p class="text-muted mb-0">{{ __('messages.report_no_fees_in_range') }}</p>
+                @else
+                    <div class="table-responsive w-100">
+                        <table class="table align-middle data-table mb-0">
+                            <thead>
                             <tr>
-                                <td data-label="{{ __('messages.currency') }}">{{ $currency }}</td>
-                                <td data-label="{{ __('messages.report_fees_billed') }}">{{ \App\Support\Money::format($report['fees_billed'][$currency] ?? '0.00') }}</td>
-                                <td data-label="{{ __('messages.report_payments_in_range') }}">{{ \App\Support\Money::format($report['fees_paid'][$currency] ?? '0.00') }}</td>
-                                <td data-label="{{ __('messages.report_balance_now') }}" class="fw-semibold">{{ \App\Support\Money::format($report['balance'][$currency] ?? '0.00') }}</td>
+                                <th>{{ __('messages.currency') }}</th>
+                                <th>{{ __('messages.report_fees_billed') }}</th>
+                                <th>{{ __('messages.report_payments_in_range') }}</th>
+                                <th>{{ __('messages.report_balance_now') }}</th>
                             </tr>
-                        @endforeach
-                        </tbody>
-                    </table>
-                </div>
-            @endif
-        </div>
-
-        <div class="dashboard-card mt-3">
-            <div class="dashboard-card-head"><h2>{{ __('messages.report_attendance') }}</h2></div>
-
-            <div class="row g-2">
-                <div class="col-6 col-md"><div class="border rounded p-2 text-center"><div class="dashboard-muted">{{ __('messages.present') }}</div><div class="h5 mb-0">{{ $report['attendance']['present'] }}</div></div></div>
-                <div class="col-6 col-md"><div class="border rounded p-2 text-center"><div class="dashboard-muted">{{ __('messages.absent') }}</div><div class="h5 mb-0">{{ $report['attendance']['absent'] }}</div></div></div>
-                <div class="col-6 col-md"><div class="border rounded p-2 text-center"><div class="dashboard-muted">{{ __('messages.late') }}</div><div class="h5 mb-0">{{ $report['attendance']['late'] }}</div></div></div>
-                <div class="col-6 col-md"><div class="border rounded p-2 text-center"><div class="dashboard-muted">{{ __('messages.school_days') }}</div><div class="h5 mb-0">{{ $report['attendance']['school_days'] }}</div></div></div>
-                <div class="col-6 col-md"><div class="border rounded p-2 text-center"><div class="dashboard-muted">{{ __('messages.percentage_present') }}</div><div class="h5 mb-0">{{ $report['attendance']['percentage'] }}%</div></div></div>
+                            </thead>
+                            <tbody>
+                            @foreach($currencies as $currency)
+                                <tr>
+                                    <td data-label="{{ __('messages.currency') }}">{{ $currency }}</td>
+                                    <td data-label="{{ __('messages.report_fees_billed') }}">{{ \App\Support\Money::format($report['fees_billed'][$currency] ?? '0.00') }}</td>
+                                    <td data-label="{{ __('messages.report_payments_in_range') }}">{{ \App\Support\Money::format($report['fees_paid'][$currency] ?? '0.00') }}</td>
+                                    <td data-label="{{ __('messages.report_balance_now') }}" class="fw-semibold">{{ \App\Support\Money::format($report['balance'][$currency] ?? '0.00') }}</td>
+                                </tr>
+                            @endforeach
+                            </tbody>
+                        </table>
+                    </div>
+                @endif
             </div>
         </div>
     </div>
+</div>
+
+<div class="dashboard-card">
+    <div class="dashboard-card-head">
+        <h2>{{ __('messages.report_attendance') }}</h2>
+        <span class="small text-muted">{{ $period->display() }}</span>
+    </div>
+
+    <div class="row g-3 align-items-center">
+        <div class="col-md-4">
+            <div class="analytics-value mb-0">{{ $rate }}%</div>
+            <div class="analytics-meta">{{ __('messages.rate_of_marks') }}</div>
+        </div>
+        <div class="col-md-8">
+            @include('admin.reports.partials.attendance-bar', ['attendance' => $attendance])
+        </div>
+    </div>
+
+    <p class="analytics-meta mt-3 mb-0">
+        {{ __('messages.days_marked_of', ['marked' => $marked, 'total' => $attendance['school_days']]) }}
+        &middot; {{ $period->display() }}
+    </p>
 </div>

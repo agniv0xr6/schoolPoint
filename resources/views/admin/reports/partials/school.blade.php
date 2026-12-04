@@ -9,28 +9,28 @@
 
 <div class="row g-3 mb-3">
     <div class="col-6 col-lg-3">
-        <div class="dashboard-card analytics-stat h-100">
+        <div class="dashboard-card analytics-stat report-kpi h-100">
             <div class="analytics-label">{{ __('messages.students') }}</div>
             <div class="analytics-value">{{ $report['students_active'] }}</div>
             <div class="analytics-meta">{{ __('messages.active_students') }}</div>
         </div>
     </div>
     <div class="col-6 col-lg-3">
-        <div class="dashboard-card analytics-stat h-100">
+        <div class="dashboard-card analytics-stat report-kpi h-100">
             <div class="analytics-label">{{ __('messages.classes') }}</div>
             <div class="analytics-value">{{ $report['classes_active'] }}</div>
             <div class="analytics-meta">{{ __('messages.active_classes') }}</div>
         </div>
     </div>
     <div class="col-6 col-lg-3">
-        <div class="dashboard-card analytics-stat h-100">
+        <div class="dashboard-card analytics-stat report-kpi h-100">
             <div class="analytics-label">{{ __('messages.teachers') }}</div>
             <div class="analytics-value">{{ $report['teachers_active'] }}</div>
             <div class="analytics-meta">{{ __('messages.teachers_on_staff') }}</div>
         </div>
     </div>
     <div class="col-6 col-lg-3">
-        <div class="dashboard-card analytics-stat h-100">
+        <div class="dashboard-card analytics-stat report-kpi h-100">
             <div class="analytics-label">{{ __('messages.subjects') }}</div>
             <div class="analytics-value">{{ $report['subjects_total'] }}</div>
             <div class="analytics-meta">{{ __('messages.subjects_offered') }}</div>
@@ -47,17 +47,9 @@
             </div>
 
             <div class="analytics-value mb-0">{{ $report['attendance']['percentage'] }}%</div>
-            <div class="analytics-meta mb-2">{{ __('messages.this_month_so_far') }}</div>
-            <div class="progress mb-3" style="height: 10px;" role="progressbar" aria-valuenow="{{ $report['attendance']['percentage'] }}" aria-valuemin="0" aria-valuemax="100">
-                <div class="progress-bar bg-success" style="width: {{ min(100, $report['attendance']['percentage']) }}%"></div>
-            </div>
+            <div class="analytics-meta mb-3">{{ __('messages.this_month_so_far') }} &middot; {{ $report['school_days'] }} {{ __('messages.school_days_lc') }}</div>
 
-            <div class="row g-2">
-                <div class="col-4"><div class="border rounded p-2 text-center"><div class="dashboard-muted">{{ __('messages.present') }}</div><div class="h5 mb-0">{{ $report['attendance']['present'] }}</div></div></div>
-                <div class="col-4"><div class="border rounded p-2 text-center"><div class="dashboard-muted">{{ __('messages.absent') }}</div><div class="h5 mb-0">{{ $report['attendance']['absent'] }}</div></div></div>
-                <div class="col-4"><div class="border rounded p-2 text-center"><div class="dashboard-muted">{{ __('messages.late') }}</div><div class="h5 mb-0">{{ $report['attendance']['late'] }}</div></div></div>
-            </div>
-            <p class="analytics-meta mt-2 mb-0">{{ __('messages.recorded_marks', ['count' => $report['attendance']['recorded'] ?? 0]) }}</p>
+            @include('admin.reports.partials.attendance-bar', ['attendance' => $report['attendance']])
         </div>
     </div>
 

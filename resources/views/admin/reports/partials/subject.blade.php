@@ -1,10 +1,62 @@
-@php($classRows = $report['classes'])
+@php
+    $classRows = $report['classes'];
+    $rowRate = static function (array $row): float {
+        $attendance = $row['attendance'] ?? [];
+        $present = (int) ($attendance['present'] ?? 0);
+        $late = (int) ($attendance['late'] ?? 0);
+        $absent = (int) ($attendance['absent'] ?? 0);
+        $marked = $present + $late + $absent;
+
+        return $marked > 0 ? round((($present + $late) / $marked) * 100, 1) : 0.0;
+    };
+    $totals = [
+        'present' => (int) $classRows->sum(fn ($row) => (int) ($row['attendance']['present'] ?? 0)),
+        'late' => (int) $classRows->sum(fn ($row) => (int) ($row['attendance']['late'] ?? 0)),
+        'absent' => (int) $classRows->sum(fn ($row) => (int) ($row['attendance']['absent'] ?? 0)),
+    ];
+    $markedTotal = $totals['present'] + $totals['late'] + $totals['absent'];
+    $avgRate = $markedTotal > 0 ? round((($totals['present'] + $totals['late']) / $markedTotal) * 100, 1) : 0.0;
+@endphp
+
+<div class="row g-3 mb-3">
+    <div class="col-6 col-lg-3">
+        <div class="dashboard-card report-kpi h-100">
+            <span class="analytics-label">{{ __('messages.student_count') }}</span>
+            <span class="analytics-value">{{ $report['students'] }}</span>
+            <span class="analytics-meta">{{ __('messages.active_students') }}</span>
+        </div>
+    </div>
+    <div class="col-6 col-lg-3">
+        <div class="dashboard-card report-kpi h-100">
+            <span class="analytics-label">{{ __('messages.classes') }}</span>
+            <span class="analytics-value">{{ $classRows->count() }}</span>
+            <span class="analytics-meta">{{ __('messages.report_classes_taking_subject') }}</span>
+        </div>
+    </div>
+    <div class="col-6 col-lg-3">
+        <div class="dashboard-card report-kpi h-100">
+            <span class="analytics-label">{{ __('messages.teachers') }}</span>
+            <span class="analytics-value">{{ $report['teachers']->count() }}</span>
+            <span class="analytics-meta">{{ __('messages.teachers_on_staff') }}</span>
+        </div>
+    </div>
+    <div class="col-6 col-lg-3">
+        <div class="dashboard-card report-kpi h-100">
+            <span class="analytics-label">{{ __('messages.report_class_attendance') }}</span>
+            <span class="analytics-value">{{ $avgRate }}%</span>
+            <div class="progress att-rate-progress" style="height: 8px;" role="progressbar" aria-valuenow="{{ $avgRate }}" aria-valuemin="0" aria-valuemax="100">
+                <div class="progress-bar" style="width: {{ min(100, $avgRate) }}%"></div>
+            </div>
+            <span class="analytics-meta">{{ __('messages.rate_of_marks') }}</span>
+        </div>
+    </div>
+</div>
 
 <div class="alert alert-light border small mb-3">{{ __('messages.report_subject_attendance_note') }}</div>
 
 <div class="row g-3">
     <div class="col-lg-4">
-        <div class="dashboard-card">
+        <div class="dashboard-card h-100">
             <div class="dashboard-card-head"><h2>{{ __('messages.report_profile') }}</h2></div>
             <dl class="row mb-0">
                 <dt class="col-5">{{ __('messages.subject_name') }}</dt>
@@ -26,7 +78,7 @@
     </div>
 
     <div class="col-lg-8">
-        <div class="dashboard-card">
+        <div class="dashboard-card h-100">
             <div class="dashboard-card-head"><h2>{{ __('messages.report_classes_taking_subject') }}</h2></div>
 
             @if($classRows->isEmpty())
@@ -48,7 +100,15 @@
                                     @endif
                                 </td>
                                 <td data-label="{{ __('messages.student_count') }}">{{ $row['class']->students_count }}</td>
-                                <td data-label="{{ __('messages.percentage_present') }}">{{ $row['attendance']['percentage'] }}%</td>
+                                <td data-label="{{ __('messages.percentage_present') }}">
+                                    @php($cellRate = $rowRate($row))
+                                    <div class="d-flex align-items-center gap-2">
+                                        <div class="progress flex-grow-1 att-rate-progress" style="height: 8px; min-width: 70px;" role="progressbar" aria-valuenow="{{ $cellRate }}" aria-valuemin="0" aria-valuemax="100">
+                                            <div class="progress-bar" style="width: {{ min(100, $cellRate) }}%"></div>
+                                        </div>
+                                        <span>{{ $cellRate }}%</span>
+                                    </div>
+                                </td>
                                 <td data-label="{{ __('messages.actions') }}" class="text-end">
                                     <a class="btn btn-sm btn-outline-primary" href="{{ route('reports.classes', array_merge(['class_id' => $row['class']->id], $period->query())) }}">{{ __('messages.open_report') }}</a>
                                 </td>

@@ -38,11 +38,97 @@
     </div>
 
     @if($class && $summary)
-        <div class="row g-2 mb-3">
-            <div class="col-6 col-md-3"><div class="dashboard-card text-center"><div class="dashboard-muted">{{ __('messages.present') }}</div><div class="h4 mb-0">{{ $summary['present'] }}</div></div></div>
-            <div class="col-6 col-md-3"><div class="dashboard-card text-center"><div class="dashboard-muted">{{ __('messages.absent') }}</div><div class="h4 mb-0">{{ $summary['absent'] }}</div></div></div>
-            <div class="col-6 col-md-3"><div class="dashboard-card text-center"><div class="dashboard-muted">{{ __('messages.late') }}</div><div class="h4 mb-0">{{ $summary['late'] }}</div></div></div>
-            <div class="col-6 col-md-3"><div class="dashboard-card text-center"><div class="dashboard-muted">{{ __('messages.percentage_present') }}</div><div class="h4 mb-0">{{ $summary['percentage'] }}%</div></div></div>
+        @php($totalMarks = $summary['present'] + $summary['late'] + $summary['absent'])
+        @php($share = fn (int $count) => $totalMarks > 0 ? round(($count / $totalMarks) * 100, 1) : 0)
+        @php($classRate = $totalMarks > 0 ? round((($summary['present'] + $summary['late']) / $totalMarks) * 100, 1) : 0.0)
+        <div class="row g-3 mb-3">
+            <div class="col-6 col-lg-3">
+                <div class="dashboard-card analytics-stat h-100">
+                    <div class="analytics-label">{{ __('messages.present') }}</div>
+                    <div class="analytics-value">{{ $summary['present'] }}</div>
+                    <div class="analytics-meta">{{ $share($summary['present']) }}% {{ __('messages.of_marks') }}</div>
+                </div>
+            </div>
+            <div class="col-6 col-lg-3">
+                <div class="dashboard-card analytics-stat h-100">
+                    <div class="analytics-label">{{ __('messages.late') }}</div>
+                    <div class="analytics-value">{{ $summary['late'] }}</div>
+                    <div class="analytics-meta">{{ $share($summary['late']) }}% {{ __('messages.of_marks') }}</div>
+                </div>
+            </div>
+            <div class="col-6 col-lg-3">
+                <div class="dashboard-card analytics-stat h-100">
+                    <div class="analytics-label">{{ __('messages.absent') }}</div>
+                    <div class="analytics-value">{{ $summary['absent'] }}</div>
+                    <div class="analytics-meta">{{ $share($summary['absent']) }}% {{ __('messages.of_marks') }}</div>
+                </div>
+            </div>
+            <div class="col-6 col-lg-3">
+                <div class="dashboard-card analytics-stat h-100">
+                    <div class="analytics-label">{{ __('messages.report_attendance') }}</div>
+                    <div class="analytics-value">{{ $classRate }}%</div>
+                    <div class="progress att-rate-progress" style="height: 8px; margin-top: .5rem;" role="progressbar"
+                         aria-valuenow="{{ $classRate }}" aria-valuemin="0" aria-valuemax="100">
+                        <div class="progress-bar" style="width: {{ min(100, $classRate) }}%"></div>
+                    </div>
+                    <div class="analytics-meta mt-2">{{ __('messages.this_month_so_far') }} · {{ __('messages.recorded_marks', ['count' => $totalMarks]) }}</div>
+                </div>
+            </div>
+        </div>
+    @endif
+
+    @if($class && $students->isNotEmpty())
+        <div class="dashboard-card mb-3">
+            <div class="dashboard-card-head">
+                <h2>{{ __('messages.attendance_by_student') }}</h2>
+                <span class="small text-muted">{{ __('messages.attendance_by_student_help') }}</span>
+            </div>
+
+            <div class="row g-3">
+                @foreach($students as $student)
+                    @php($studentSummary = $studentSummaries[$student->id])
+                    @php($marked = $studentSummary['present'] + $studentSummary['late'] + $studentSummary['absent'])
+                    @php($rate = $marked > 0 ? round((($studentSummary['present'] + $studentSummary['late']) / $marked) * 100, 1) : 0.0)
+                    @php($tone = $marked === 0 ? 'none' : ($rate >= 90 ? 'good' : ($rate >= 75 ? 'watch' : 'risk')))
+                    @php($initials = collect(preg_split('/\s+/', trim($student->name)))->filter()->map(fn ($part) => mb_strtoupper(mb_substr($part, 0, 1)))->take(2)->implode(''))
+                    <div class="col-sm-6 col-xl-4">
+                        <div class="dashboard-card att-card h-100">
+                            <div class="att-card-top">
+                                <span class="take-avatar">
+                                    <span class="take-avatar-fallback">{{ $initials }}</span>
+                                    @if($student->photo_path)
+                                        <img src="{{ route('photos.students.show', $student) }}" alt="" loading="lazy" onerror="this.remove()">
+                                    @endif
+                                </span>
+                                <span class="att-card-id">
+                                    <a href="{{ route('students.show', $student) }}">{{ $student->name }}</a>
+                                    <span>{{ $student->student_id }}</span>
+                                </span>
+                                <span class="badge att-status att-status--{{ $tone }}">
+                                    {{ $tone === 'none' ? __('messages.not_marked') : ($tone === 'good' ? __('messages.status_good') : ($tone === 'watch' ? __('messages.status_watch') : __('messages.status_risk'))) }}
+                                </span>
+                            </div>
+
+                            <div class="att-card-rate">
+                                <span class="att-card-rate-value">{{ $rate }}%</span>
+                                <span class="att-card-rate-label">{{ __('messages.rate_of_marks') }}</span>
+                            </div>
+
+                            <div class="progress att-rate-progress att-rate-progress--{{ $tone }}" style="height: 8px;" role="progressbar"
+                                 aria-valuenow="{{ $rate }}" aria-valuemin="0" aria-valuemax="100">
+                                <div class="progress-bar" style="width: {{ min(100, $rate) }}%"></div>
+                            </div>
+
+                            <div class="att-pills">
+                                <span class="att-pill att-pill--present" title="{{ __('messages.present') }}"><i class="bi bi-check-lg"></i>{{ $studentSummary['present'] }}</span>
+                                <span class="att-pill att-pill--late" title="{{ __('messages.late') }}"><i class="bi bi-clock"></i>{{ $studentSummary['late'] }}</span>
+                                <span class="att-pill att-pill--absent" title="{{ __('messages.absent') }}"><i class="bi bi-x-lg"></i>{{ $studentSummary['absent'] }}</span>
+                                <span class="att-pill att-pill--days" title="{{ __('messages.school_days') }}"><i class="bi bi-calendar3"></i>{{ $marked }}/{{ $studentSummary['school_days'] }}</span>
+                            </div>
+                        </div>
+                    </div>
+                @endforeach
+            </div>
         </div>
     @endif
 
@@ -103,12 +189,12 @@
                                 <div class="small">{{ $day->format('d') }}</div>
                             </th>
                         @endforeach
-                        <th class="text-center">{{ __('messages.percentage_present') }}</th>
+                        <th class="text-center">{{ __('messages.report_attendance') }}</th>
                     </tr>
                     </thead>
                     <tbody>
                     @foreach($students as $student)
-                        @php($studentSummary = (new \App\Queries\Attendance\StudentAttendanceSummary())->forStudent($student, $monthStart, $monthStart->copy()->endOfMonth(), $schoolDays))
+                        @php($studentSummary = $studentSummaries[$student->id])
                         <tr>
                             <td class="sticky-name">
                                 <a href="{{ route('students.show', $student) }}">{{ $student->name }}</a>
@@ -131,7 +217,10 @@
                                     @endif
                                 </td>
                             @endforeach
-                            <td class="text-center">{{ $studentSummary['percentage'] }}%</td>
+                            <td class="text-center">
+                                @php($gridMarked = $studentSummary['present'] + $studentSummary['late'] + $studentSummary['absent'])
+                                {{ $gridMarked > 0 ? round((($studentSummary['present'] + $studentSummary['late']) / $gridMarked) * 100, 1) : 0.0 }}%
+                            </td>
                         </tr>
                     @endforeach
                     </tbody>

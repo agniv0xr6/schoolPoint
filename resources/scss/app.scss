@@ -894,6 +894,337 @@ code {
 }
 
 // ---------------------------------------------------------------------------
+// Take attendance
+// ---------------------------------------------------------------------------
+.take-toolbar-top {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+}
+
+.take-toolbar-title {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.take-count {
+    background: $sp-blue-soft;
+    color: $sp-blue-dark;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+}
+
+.take-toolbar-actions {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    flex: 1 1 340px;
+    gap: 0.5rem;
+}
+
+.take-search {
+    position: relative;
+    flex: 1 1 auto;
+    max-width: 320px;
+
+    > i {
+        position: absolute;
+        left: 0.7rem;
+        top: 50%;
+        transform: translateY(-50%);
+        color: $ink-400;
+        pointer-events: none;
+    }
+
+    .form-control {
+        padding-left: 2.1rem;
+    }
+}
+
+.take-note {
+    margin-top: 0.85rem;
+    padding-top: 0.85rem;
+    border-top: 1px solid $line-soft;
+}
+
+.take-list {
+    background: $surface;
+    border: 1px solid $line;
+    border-radius: 0.75rem;
+    overflow: hidden;
+}
+
+.take-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    padding: 0.7rem 1rem;
+    border-bottom: 1px solid $line-soft;
+
+    &:last-child {
+        border-bottom: 0;
+    }
+
+    &[hidden] {
+        display: none;
+    }
+
+    &.is-moved {
+        background: $sp-amber-soft;
+    }
+}
+
+.take-row-who {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    flex: 1 1 220px;
+    min-width: 0;
+}
+
+.take-avatar {
+    position: relative;
+    display: inline-grid;
+    place-items: center;
+    flex: 0 0 40px;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: $sp-blue-soft;
+    color: $sp-blue-dark;
+    font-size: 0.85rem;
+    font-weight: 600;
+    overflow: hidden;
+
+    img {
+        position: absolute;
+        inset: 0;
+        z-index: 1;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+    }
+}
+
+.take-avatar-fallback {
+    position: relative;
+    z-index: 0;
+}
+
+.take-row-id {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+}
+
+.take-row-name {
+    font-weight: 600;
+    color: $ink-900;
+    text-decoration: none;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+
+    &:hover,
+    &:focus {
+        color: $sp-blue-dark;
+    }
+}
+
+.take-row-number {
+    color: $ink-500;
+    font-size: 0.78rem;
+    font-variant-numeric: tabular-nums;
+}
+
+.take-moved-badge {
+    font-weight: 500;
+}
+
+.take-status {
+    display: flex;
+    gap: 0.4rem;
+    flex: 0 0 auto;
+}
+
+.take-status-btn {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.35rem;
+    min-width: 106px;
+    min-height: 44px;
+    padding: 0.4rem 0.85rem;
+    border: 1px solid $line;
+    border-radius: 0.6rem;
+    background: $surface;
+    color: $ink-600;
+    font-size: 0.875rem;
+    font-weight: 600;
+    cursor: pointer;
+    user-select: none;
+    transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+
+    input {
+        position: absolute;
+        opacity: 0;
+        pointer-events: none;
+    }
+
+    &:hover {
+        border-color: $ink-400;
+        color: $ink-800;
+    }
+
+    &:focus-within {
+        outline: 2px solid $sp-blue;
+        outline-offset: 2px;
+    }
+
+    &.is-active:hover {
+        color: inherit;
+    }
+}
+
+.take-status-btn--present.is-active {
+    background: $sp-green-soft;
+    border-color: $sp-green;
+    color: $sp-green;
+}
+
+.take-status-btn--late.is-active {
+    background: $sp-amber-soft;
+    border-color: $sp-amber;
+    color: $sp-amber;
+}
+
+.take-status-btn--absent.is-active {
+    background: $sp-red-soft;
+    border-color: $sp-red;
+    color: $sp-red;
+}
+
+.take-no-results {
+    margin-top: 1rem;
+    padding: 1.75rem 1rem;
+    text-align: center;
+    background: $surface;
+    border: 1px dashed $line;
+    border-radius: 0.75rem;
+}
+
+.take-bar {
+    position: sticky;
+    bottom: 0;
+    z-index: 5;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-top: 1rem;
+    padding: 0.75rem 1rem;
+    background: $surface;
+    border: 1px solid $line;
+    border-radius: 0.75rem;
+    box-shadow: 0 -8px 24px rgba($ink-900, 0.08);
+}
+
+.take-bar-counts {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+}
+
+.take-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+    padding: 0.32rem 0.65rem;
+    border: 1px solid $line;
+    border-radius: 999px;
+    background: $surface;
+    color: $ink-600;
+    font-size: 0.8rem;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+}
+
+.take-chip--present {
+    background: $sp-green-soft;
+    border-color: rgba($sp-green, 0.3);
+    color: $sp-green;
+}
+
+.take-chip--late {
+    background: $sp-amber-soft;
+    border-color: rgba($sp-amber, 0.3);
+    color: $sp-amber;
+}
+
+.take-chip--absent {
+    background: $sp-red-soft;
+    border-color: rgba($sp-red, 0.3);
+    color: $sp-red;
+}
+
+.take-chip--none {
+    background: $canvas;
+    color: $ink-500;
+}
+
+.take-save {
+    min-height: 44px;
+    padding-inline: 1.25rem;
+    font-weight: 600;
+}
+
+@media (max-width: 575.98px) {
+    .take-toolbar-actions {
+        flex-wrap: wrap;
+        justify-content: stretch;
+    }
+
+    .take-search {
+        max-width: none;
+        flex: 1 1 100%;
+    }
+
+    .take-row {
+        padding: 0.75rem;
+    }
+
+    .take-status {
+        width: 100%;
+    }
+
+    .take-status-btn {
+        flex: 1 1 0;
+        min-width: 0;
+        padding-inline: 0.4rem;
+        font-size: 0.8rem;
+    }
+
+    .take-chip-label {
+        display: none;
+    }
+
+    .take-bar {
+        padding: 0.6rem 0.75rem;
+    }
+
+    .take-save {
+        flex: 1 1 100%;
+    }
+}
+
+// ---------------------------------------------------------------------------
 // Attendance grid and trend
 // ---------------------------------------------------------------------------
 .attendance-grid-scroll {
@@ -938,6 +1269,267 @@ code {
 .attendance-grid .attendance-cell {
     min-width: 34px;
     height: 34px;
+}
+
+// ---------------------------------------------------------------------------
+// Attendance history cards, report KPIs and CSS bar charts
+// ---------------------------------------------------------------------------
+.att-rate-progress {
+    overflow: hidden;
+    background: $line-soft;
+    border-radius: 999px;
+    border: 0;
+
+    .progress-bar {
+        background: $sp-green;
+        border-radius: 999px;
+    }
+}
+
+.att-rate-progress--watch .progress-bar {
+    background: $sp-amber;
+}
+
+.att-rate-progress--risk .progress-bar {
+    background: $sp-red;
+}
+
+.att-rate-progress--none .progress-bar {
+    background: $ink-400;
+}
+
+.att-card {
+    display: flex;
+    flex-direction: column;
+    gap: 0.7rem;
+}
+
+.att-card-top {
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+}
+
+.att-card-id {
+    display: flex;
+    flex-direction: column;
+    flex: 1 1 auto;
+    min-width: 0;
+
+    a {
+        font-weight: 600;
+        color: $ink-900;
+        text-decoration: none;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+
+        &:hover,
+        &:focus {
+            color: $sp-blue-dark;
+        }
+    }
+
+    span {
+        color: $ink-500;
+        font-size: 0.78rem;
+        font-variant-numeric: tabular-nums;
+    }
+}
+
+.att-status {
+    font-weight: 600;
+    padding: 0.4em 0.7em;
+    white-space: nowrap;
+}
+
+.att-status--good {
+    background: $sp-green-soft;
+    color: $sp-green;
+}
+
+.att-status--watch {
+    background: $sp-amber-soft;
+    color: $sp-amber;
+}
+
+.att-status--risk {
+    background: $sp-red-soft;
+    color: $sp-red;
+}
+
+.att-status--none {
+    background: $canvas;
+    color: $ink-500;
+    border: 1px solid $line;
+}
+
+.att-card-rate {
+    display: flex;
+    align-items: baseline;
+    gap: 0.4rem;
+}
+
+.att-card-rate-value {
+    color: $ink-900;
+    font-size: 1.75rem;
+    font-weight: 600;
+    line-height: 1;
+    font-variant-numeric: tabular-nums;
+}
+
+.att-card-rate-label {
+    color: $ink-500;
+    font-size: 0.78rem;
+    font-weight: 600;
+}
+
+.att-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem;
+    margin-top: auto;
+}
+
+.att-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.25rem;
+    padding: 0.28rem 0.55rem;
+    border: 1px solid $line;
+    border-radius: 999px;
+    background: $surface;
+    color: $ink-600;
+    font-size: 0.78rem;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+}
+
+.att-pill--present {
+    background: $sp-green-soft;
+    border-color: rgba($sp-green, 0.3);
+    color: $sp-green;
+}
+
+.att-pill--late {
+    background: $sp-amber-soft;
+    border-color: rgba($sp-amber, 0.3);
+    color: $sp-amber;
+}
+
+.att-pill--absent {
+    background: $sp-red-soft;
+    border-color: rgba($sp-red, 0.3);
+    color: $sp-red;
+}
+
+.att-pill--days {
+    background: $canvas;
+    color: $ink-500;
+}
+
+.report-kpi {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.15rem;
+
+    .analytics-value {
+        font-size: 1.5rem;
+    }
+
+    .progress {
+        width: 100%;
+        margin-top: 0.5rem;
+    }
+
+    .analytics-meta {
+        margin-top: auto;
+        padding-top: 0.5rem;
+    }
+}
+
+.bar-chart {
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+}
+
+.bar-chart-track {
+    display: flex;
+    width: 100%;
+    height: 14px;
+    overflow: hidden;
+    background: $line-soft;
+    border: 1px solid $line;
+    border-radius: 999px;
+}
+
+.bar-chart-seg {
+    display: block;
+    height: 100%;
+}
+
+.bar-chart-seg--present {
+    background: $sp-green;
+}
+
+.bar-chart-seg--late {
+    background: $sp-amber;
+}
+
+.bar-chart-seg--absent {
+    background: $sp-red;
+}
+
+.bar-chart.is-empty .bar-chart-track {
+    background: repeating-linear-gradient(45deg, $line-soft 0 6px, $surface 6px 12px);
+}
+
+.bar-chart-legend {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.35rem 1rem;
+}
+
+.bar-chart-key {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    color: $ink-600;
+    font-size: 0.8rem;
+
+    i {
+        width: 10px;
+        height: 10px;
+        border-radius: 3px;
+        background: $ink-400;
+    }
+
+    b {
+        color: $ink-900;
+        font-variant-numeric: tabular-nums;
+    }
+}
+
+.bar-chart-key--present i {
+    background: $sp-green;
+}
+
+.bar-chart-key--late i {
+    background: $sp-amber;
+}
+
+.bar-chart-key--absent i {
+    background: $sp-red;
+}
+
+.bar-chart-total {
+    margin-left: auto;
+    color: $ink-500;
+    font-size: 0.78rem;
+    font-variant-numeric: tabular-nums;
 }
 
 .attendance-choice {
@@ -1539,5 +2131,70 @@ code {
     .dashboard-card {
         box-shadow: none;
         border-color: $line;
+    }
+
+    // B&W-safe: colour must not be the only thing carrying the meaning.
+    .badge {
+        color: #111 !important;
+        background: #fff !important;
+        border: 1px solid #9ca3af;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+    }
+
+    .progress {
+        overflow: hidden;
+        background: #fff !important;
+        border: 1px solid #6b7280;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+    }
+
+    .progress-bar {
+        background-color: #1f2937 !important;
+        background-image: repeating-linear-gradient(45deg, rgba(255, 255, 255, 0.5) 0 3px, transparent 3px 7px) !important;
+        border-right: 1px solid #1f2937;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+    }
+
+    .bar-chart-track {
+        border-color: #1f2937;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+    }
+
+    .bar-chart-seg--present {
+        background: #1f2937 !important;
+    }
+
+    .bar-chart-seg--late {
+        background: repeating-linear-gradient(45deg, #1f2937 0 3px, #ffffff 3px 7px) !important;
+    }
+
+    .bar-chart-seg--absent {
+        background: #fff !important;
+        box-shadow: inset 0 0 0 1px #1f2937;
+    }
+
+    .bar-chart-key i,
+    .bar-chart-key b,
+    .bar-chart-total {
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+    }
+
+    .bar-chart-key--present i {
+        background: #1f2937 !important;
+    }
+
+    .bar-chart-key--late i {
+        background: repeating-linear-gradient(45deg, #1f2937 0 2px, #ffffff 2px 4px) !important;
+        border: 1px solid #1f2937;
+    }
+
+    .bar-chart-key--absent i {
+        background: #fff !important;
+        border: 1px solid #1f2937;
     }
 }

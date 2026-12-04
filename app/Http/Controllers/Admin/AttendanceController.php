@@ -9,6 +9,7 @@ use App\Models\SchoolClass;
 use App\Models\Setting;
 use App\Models\Student;
 use App\Queries\Attendance\ClassAttendanceSummary;
+use App\Queries\Attendance\StudentAttendanceSummary;
 use App\Support\Csv;
 use Carbon\Carbon;
 use Carbon\CarbonPeriod;
@@ -134,6 +135,9 @@ class AttendanceController extends Controller
                 ->map(fn ($rows) => $rows->keyBy(fn ($row) => $row->date->toDateString()))
             : collect();
         $summary = $class ? (new ClassAttendanceSummary)->forClass($class->id, $monthStart, $monthEnd, $schoolDays) : null;
+        $studentSummaries = $students->mapWithKeys(fn (Student $student) => [
+            $student->id => (new StudentAttendanceSummary)->forStudent($student, $monthStart, $monthEnd, $schoolDays),
+        ]);
 
         $dailyCounts = [];
         $maxDaily = 1;
@@ -155,7 +159,7 @@ class AttendanceController extends Controller
             $maxDaily = max($maxDaily, $counts['total']);
         }
 
-        return compact('classes', 'class', 'month', 'monthStart', 'days', 'students', 'attendance', 'schoolDays', 'summary', 'dailyCounts', 'maxDaily');
+        return compact('classes', 'class', 'month', 'monthStart', 'monthEnd', 'days', 'students', 'attendance', 'schoolDays', 'summary', 'studentSummaries', 'dailyCounts', 'maxDaily');
     }
 
     private function takeData(SchoolClass $class, string $date, $classes): array
