@@ -32,40 +32,32 @@
                 </span>
             </a>
 
-            <button class="navbar-toggler ms-auto" type="button" data-bs-toggle="collapse"
-                    data-bs-target="#topbarUser" aria-controls="topbarUser"
-                    aria-expanded="false" aria-label="Toggle user menu">
-                <span class="navbar-toggler-icon"></span>
-            </button>
-
-            <div class="collapse navbar-collapse justify-content-end" id="topbarUser">
-                <ul class="navbar-nav align-items-md-center">
-                    <li class="nav-item dropdown">
-                        <a class="nav-link dropdown-toggle d-flex align-items-center gap-2" href="#"
-                           role="button" data-bs-toggle="dropdown" aria-expanded="false">
-                            <span class="user-avatar"><i class="bi bi-person" aria-hidden="true"></i></span>
-                            <span>{{ auth()->user()->name }}</span>
-                        </a>
-                        <ul class="dropdown-menu dropdown-menu-end">
-                            <li class="dropdown-header">
-                                {{ auth()->user()->isAdmin() ? __('messages.administrator') : __('messages.teacher') }}
-                                &middot; {{ auth()->user()->username }}
-                            </li>
-                            @if(auth()->user()->isAdmin())
-                                <li><a class="dropdown-item" href="{{ route('security.index') }}"><i class="bi bi-shield-lock me-2" aria-hidden="true"></i>{{ __('messages.security') }}</a></li>
-                            @endif
-                            <li><a class="dropdown-item" href="{{ route('password.change') }}"><i class="bi bi-key me-2" aria-hidden="true"></i>{{ __('messages.change_password') }}</a></li>
-                            <li><hr class="dropdown-divider"></li>
-                            <li>
-                                <form method="POST" action="{{ route('logout') }}">
-                                    @csrf
-                                    <button class="dropdown-item" type="submit"><i class="bi bi-door-open me-2" aria-hidden="true"></i>{{ __('messages.sign_out') }}</button>
-                                </form>
-                            </li>
-                        </ul>
-                    </li>
-                </ul>
-            </div>
+            <ul class="navbar-nav topbar-user ms-auto align-items-md-center">
+                <li class="nav-item dropdown">
+                    <a class="nav-link dropdown-toggle d-flex align-items-center gap-2" href="#"
+                       role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                        <span class="user-avatar"><i class="bi bi-person" aria-hidden="true"></i></span>
+                        <span class="topbar-user-name">{{ auth()->user()->name }}</span>
+                    </a>
+                    <ul class="dropdown-menu dropdown-menu-end">
+                        <li class="dropdown-header">
+                            {{ auth()->user()->isAdmin() ? __('messages.administrator') : __('messages.teacher') }}
+                            &middot; {{ auth()->user()->username }}
+                        </li>
+                        @if(auth()->user()->isAdmin())
+                            <li><a class="dropdown-item" href="{{ route('security.index') }}"><i class="bi bi-shield-lock me-2" aria-hidden="true"></i>{{ __('messages.security') }}</a></li>
+                        @endif
+                        <li><a class="dropdown-item" href="{{ route('password.change') }}"><i class="bi bi-key me-2" aria-hidden="true"></i>{{ __('messages.change_password') }}</a></li>
+                        <li><hr class="dropdown-divider"></li>
+                        <li>
+                            <form method="POST" action="{{ route('logout') }}">
+                                @csrf
+                                <button class="dropdown-item" type="submit"><i class="bi bi-door-open me-2" aria-hidden="true"></i>{{ __('messages.sign_out') }}</button>
+                            </form>
+                        </li>
+                    </ul>
+                </li>
+            </ul>
         </div>
     </nav>
 

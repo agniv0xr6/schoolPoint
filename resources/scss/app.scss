@@ -115,6 +115,12 @@ code {
     font-size: 0.9rem;
 }
 
+.topbar-user-name {
+    @media (max-width: 575.98px) {
+        display: none;
+    }
+}
+
 .app-topbar .nav-link {
     color: $ink-700;
     font-size: 0.875rem;
@@ -850,6 +856,21 @@ code {
     height: 100%;
     border-radius: 999px;
     background: $sp-green;
+}
+
+.kpi-trio {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.75rem;
+}
+
+.kpi-number {
+    color: $ink-900;
+    font-size: 1.4rem;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    line-height: 1.2;
+    margin-top: 0.2rem;
 }
 
 .analytics-label {

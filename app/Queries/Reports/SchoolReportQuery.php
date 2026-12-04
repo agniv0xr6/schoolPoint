@@ -37,21 +37,25 @@ class SchoolReportQuery
         $classRows = $classes->map(function (SchoolClass $class) use ($attendanceByClass, $schoolDayCount) {
             $counts = $attendanceByClass->get($class->id, collect());
             $present = (int) ($counts['present'] ?? 0);
-            $possible = $class->students_count * $schoolDayCount;
+            $absent = (int) ($counts['absent'] ?? 0);
+            $late = (int) ($counts['late'] ?? 0);
+            $recorded = $present + $absent + $late;
 
             return [
                 'class' => $class,
                 'students' => $class->students_count,
                 'present' => $present,
-                'absent' => (int) ($counts['absent'] ?? 0),
-                'late' => (int) ($counts['late'] ?? 0),
-                'percentage' => $possible > 0 ? round(($present / $possible) * 100, 1) : 0.0,
+                'absent' => $absent,
+                'late' => $late,
+                'recorded' => $recorded,
+                'percentage' => $recorded > 0 ? round((($present + $late) / $recorded) * 100, 1) : 0.0,
             ];
         });
 
         $present = $classRows->sum('present');
         $absent = $classRows->sum('absent');
         $late = $classRows->sum('late');
+        $recorded = $classRows->sum('recorded');
         $activeStudents = (int) ($studentStatusCounts['active'] ?? 0);
         $possible = $activeStudents * $schoolDayCount;
 
@@ -70,8 +74,9 @@ class SchoolReportQuery
                 'present' => $present,
                 'absent' => $absent,
                 'late' => $late,
+                'recorded' => $recorded,
                 'possible' => $possible,
-                'percentage' => $possible > 0 ? round(($present / $possible) * 100, 1) : 0.0,
+                'percentage' => $recorded > 0 ? round((($present + $late) / $recorded) * 100, 1) : 0.0,
             ],
             'class_rows' => $classRows,
             'fees_billed' => $this->feesBilled($period),
