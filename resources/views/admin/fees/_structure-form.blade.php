@@ -23,6 +23,7 @@
             <label class="form-label" for="name">{{ __('messages.fee_name') }}</label>
             <input class="form-control @error('name') is-invalid @enderror" id="name" name="name"
                    value="{{ old('name', $editing ? $structure->name : '') }}" required>
+            <div class="form-text">{{ __('messages.fee_name_help') }}</div>
             @error('name')<span class="invalid-feedback">{{ $message }}</span>@enderror
         </div>
 

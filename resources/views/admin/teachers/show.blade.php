@@ -39,12 +39,12 @@
                     </dd>
                 </dl>
                 <div class="d-flex flex-wrap gap-2 mt-4">
-                    <form method="POST" action="{{ route('teachers.reset-password', $teacher) }}" onsubmit="return confirm('{{ __('messages.reset_password') }}?')">
+                    <form method="POST" action="{{ route('teachers.reset-password', $teacher) }}" onsubmit="return confirm('{{ __('messages.reset_password_confirm') }}')">
                         @csrf
                         <button class="btn btn-outline-primary" type="submit"><i class="bi bi-key me-1"></i>{{ __('messages.reset_password') }}</button>
                     </form>
                     @if($teacher->status === 'active')
-                        <form method="POST" action="{{ route('teachers.deactivate', $teacher) }}" onsubmit="return confirm('{{ __('messages.deactivate') }}?')">
+                        <form method="POST" action="{{ route('teachers.deactivate', $teacher) }}" onsubmit="return confirm('{{ __('messages.deactivate_confirm') }}')">
                             @csrf
                             <button class="btn btn-outline-danger" type="submit"><i class="bi bi-person-x me-1"></i>{{ __('messages.deactivate') }}</button>
                         </form>

@@ -50,11 +50,13 @@
                 <div class="col-md-6">
                     <label class="form-label" for="guardian_phone">{{ __('messages.guardian_phone') }}</label>
                     <input class="form-control @error('guardian_phone') is-invalid @enderror" id="guardian_phone" name="guardian_phone" value="{{ old('guardian_phone') }}" required>
+                    <div class="form-text">{{ __('messages.guardian_phone_help') }}</div>
                     @error('guardian_phone')<span class="invalid-feedback">{{ $message }}</span>@enderror
                 </div>
                 <div class="col-md-6">
                     <label class="form-label" for="admission_number">{{ __('messages.admission_number') }}</label>
                     <input class="form-control @error('admission_number') is-invalid @enderror" id="admission_number" name="admission_number" value="{{ old('admission_number') }}">
+                    <div class="form-text">{{ __('messages.admission_number_help') }}</div>
                     @error('admission_number')<span class="invalid-feedback">{{ $message }}</span>@enderror
                 </div>
                 <div class="col-md-6">

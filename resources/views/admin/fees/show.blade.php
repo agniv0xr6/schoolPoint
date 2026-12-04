@@ -62,7 +62,7 @@
                     <p class="text-muted small">{{ __('messages.void_fee_help') }}</p>
 
                     @if(bccomp($netPaid, '0.00', 2) === 0)
-                        <form method="POST" action="{{ route('fees.void', $fee) }}" onsubmit="return confirm('{{ __('messages.void_fee') }}?')">
+                        <form method="POST" action="{{ route('fees.void', $fee) }}" onsubmit="return confirm('{{ __('messages.void_fee_confirm') }}')">
                             @csrf
                             <label class="form-label" for="void_reason">{{ __('messages.void_reason') }}</label>
                             <textarea class="form-control @error('reason') is-invalid @enderror" id="void_reason" name="reason" rows="2" required></textarea>
@@ -99,6 +99,7 @@
                                     <input class="form-control @error('amount') is-invalid @enderror" id="amount" name="amount"
                                            type="number" min="0.01" step="0.01" max="{{ $balance }}"
                                            value="{{ old('amount', $balance) }}" required>
+                                           <div class="form-text">{{ __('messages.payment_amount_help') }}</div>
                                     @error('amount')<span class="invalid-feedback">{{ $message }}</span>@enderror
                                 </div>
                                 <div class="col-md-6">
@@ -184,7 +185,7 @@
                                         <i class="bi bi-arrow-counterclockwise"></i> {{ __('messages.reverse_payment') }}
                                     </button>
                                     <div class="collapse mt-2" id="reverse-{{ $payment->id }}">
-                                        <form method="POST" action="{{ route('fees.payments.reverse', [$fee, $payment]) }}" onsubmit="return confirm('{{ __('messages.reverse_payment') }}?')">
+                                        <form method="POST" action="{{ route('fees.payments.reverse', [$fee, $payment]) }}" onsubmit="return confirm('{{ __('messages.reverse_payment_confirm') }}')">
                                             @csrf
                                             <label class="form-label small" for="reason-{{ $payment->id }}">{{ __('messages.reversal_reason') }}</label>
                                             <input class="form-control form-control-sm mb-2" id="reason-{{ $payment->id }}" name="reason" required>

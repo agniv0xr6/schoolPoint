@@ -312,7 +312,7 @@ try {
 
     await step('admin fees list + filters', async () => {
         await go('/fees');
-        await expectText('Bill a class');
+        await expectText('Charge fees to a class');
         await shot('admin-14-fees');
         await go('/fees?status=unpaid');
         await expectText('Unpaid');

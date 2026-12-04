@@ -46,6 +46,7 @@
                 @endif
             </div>
         @else
+            <p class="d-md-none text-muted small mb-2">{{ __('messages.table_scroll_hint') }}</p>
             <div class="table-responsive">
                 <table class="table table-hover align-middle mb-0 data-table">
                     <thead>
@@ -80,12 +81,12 @@
                             <td data-label="{{ __('messages.actions') }}" class="text-end">
                                 <a class="btn btn-sm btn-outline-primary" href="{{ route('teachers.show', $teacher) }}"><i class="bi bi-eye"></i> {{ __('messages.view') }}</a>
                                 <a class="btn btn-sm btn-outline-primary" href="{{ route('teachers.edit', $teacher) }}"><i class="bi bi-pencil"></i> {{ __('messages.edit') }}</a>
-                                <form class="d-inline" method="POST" action="{{ route('teachers.reset-password', $teacher) }}" onsubmit="return confirm('{{ __('messages.reset_password') }}?')">
+                                <form class="d-inline" method="POST" action="{{ route('teachers.reset-password', $teacher) }}" onsubmit="return confirm('{{ __('messages.reset_password_confirm') }}')">
                                     @csrf
                                     <button class="btn btn-sm btn-outline-secondary" type="submit"><i class="bi bi-key"></i> {{ __('messages.reset_password') }}</button>
                                 </form>
                                 @if($teacher->status === 'active')
-                                    <form class="d-inline" method="POST" action="{{ route('teachers.deactivate', $teacher) }}" onsubmit="return confirm('{{ __('messages.deactivate') }}?')">
+                                    <form class="d-inline" method="POST" action="{{ route('teachers.deactivate', $teacher) }}" onsubmit="return confirm('{{ __('messages.deactivate_confirm') }}')">
                                         @csrf
                                         <button class="btn btn-sm btn-outline-danger" type="submit"><i class="bi bi-person-x"></i> {{ __('messages.deactivate') }}</button>
                                     </form>

@@ -1,79 +1,107 @@
 @import 'variables';
 @import 'bootstrap/scss/bootstrap';
 
+// ---------------------------------------------------------------------------
+// Base
+// ---------------------------------------------------------------------------
 body {
-    background: $sp-cream;
+    background: $canvas;
+    color: $ink-700;
     font-family: $font-family-sans-serif;
+    -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, h4, h5, h6 {
+    letter-spacing: -0.01em;
 }
 
 a {
     text-decoration: none;
 }
 
-.app-body {
-    min-height: 100vh;
-    background: $sp-cream;
+code {
+    background: $canvas;
+    border-radius: $border-radius-sm;
+    color: $ink-600;
+    font-size: 0.82rem;
+    padding: 2px 6px;
 }
 
+:focus-visible {
+    outline: 2px solid rgba($sp-blue, 0.65);
+    outline-offset: 2px;
+}
+
+.app-body {
+    min-height: 100vh;
+    background: $canvas;
+}
+
+// ---------------------------------------------------------------------------
+// Shell: white topbar, navy sidebar, calm canvas
+// ---------------------------------------------------------------------------
 .app-topbar {
-    background: linear-gradient(90deg, $sp-blue-dark, $sp-blue);
-    min-height: 64px;
-    box-shadow: 0 4px 14px rgba(10, 61, 98, 0.16);
+    background: $surface;
+    border-bottom: 1px solid $line;
+    box-shadow: none;
+    min-height: $topbar-height;
+    padding: 0 1rem;
+    z-index: 1030;
+}
+
+.app-topbar .container-fluid {
+    padding-left: 0;
+    padding-right: 0;
 }
 
 .app-brand {
     display: inline-flex;
     align-items: center;
-    gap: 0.75rem;
-    color: #fff;
-    text-decoration: none;
+    gap: 0.65rem;
+    color: $ink-900;
+    font-size: 0.95rem;
+    font-weight: 600;
 }
 
-.app-brand:hover {
-    color: #fff;
+.app-brand:hover,
+.app-brand:focus {
+    color: $ink-900;
 }
 
 .brand-mark {
     display: inline-grid;
     place-items: center;
-    width: 40px;
-    height: 40px;
-    border-radius: 12px;
-    background: $sp-cream;
-    color: $sp-blue;
-    font-size: 1.2rem;
+    width: 36px;
+    height: 36px;
+    border-radius: 10px;
+    background: $sp-blue;
+    color: #fff;
+    font-size: 1.1rem;
     flex: 0 0 auto;
 }
 
 .brand-copy {
     display: flex;
     flex-direction: column;
-    line-height: 1.05;
-}
-
-.brand-copy strong {
-    font-size: 1rem;
-    letter-spacing: 0.2px;
+    line-height: 1.15;
 }
 
 .brand-copy small {
-    color: rgba(255, 255, 255, 0.7);
-    font-size: 0.68rem;
-    letter-spacing: 0.3px;
+    color: $ink-500;
+    font-size: 0.7rem;
+    font-weight: 400;
 }
 
-.topbar-icon {
-    display: inline-grid;
-    place-items: center;
-    width: 38px;
-    height: 38px;
-    border-radius: 50%;
-    color: #fff;
+.topbar-toggle {
+    border: 1px solid $line;
+    border-radius: $border-radius;
+    color: $ink-600;
+    padding: 0.35rem 0.6rem;
 }
 
-.topbar-icon:hover {
-    background: rgba(255, 255, 255, 0.12);
-    color: #fff;
+.topbar-toggle:hover {
+    background: $canvas;
+    color: $ink-900;
 }
 
 .user-avatar {
@@ -82,69 +110,122 @@ a {
     width: 32px;
     height: 32px;
     border-radius: 50%;
-    background: $sp-cream;
-    color: $sp-blue;
+    background: $sp-blue-soft;
+    color: $sp-blue-dark;
+    font-size: 0.9rem;
+}
+
+.app-topbar .nav-link {
+    color: $ink-700;
+    font-size: 0.875rem;
+    font-weight: 500;
+    padding: 0.35rem 0.5rem;
+}
+
+.app-topbar .nav-link:hover {
+    color: $sp-blue-dark;
+}
+
+.app-topbar .dropdown-menu {
+    border: 1px solid $line;
+    box-shadow: $box-shadow-lg;
+    font-size: 0.875rem;
+    padding: 0.35rem;
+    width: 240px;
+}
+
+.app-topbar .dropdown-header {
+    background: transparent;
+    color: $ink-500;
+    font-size: 0.75rem;
+    font-weight: 600;
+    padding: 0.5rem 0.65rem;
+}
+
+.app-topbar .dropdown-item {
+    border-radius: $border-radius-sm;
+    color: $ink-700;
+    padding: 0.45rem 0.65rem;
+}
+
+.app-topbar .dropdown-item:hover {
+    background: $canvas;
+    color: $ink-900;
 }
 
 .app-shell {
-    min-height: calc(100vh - 64px);
+    display: flex;
+    align-items: flex-start;
+    min-height: calc(100vh - #{$topbar-height});
 }
 
 .app-sidebar {
-    background: $sp-blue-dark;
-    color: #dbe7f5;
-    min-height: calc(100vh - 64px);
+    flex: 0 0 $sidebar-width;
+    width: $sidebar-width;
+    background: $navy;
+    color: #c9d5e8;
+    position: sticky;
+    top: $topbar-height;
+    height: calc(100vh - #{$topbar-height});
+    overflow-y: auto;
     padding: 0;
+    z-index: 1040;
 }
 
 .sidebar-inner {
-    padding: 0.75rem 0.5rem 1.5rem;
+    padding: 0.75rem 0.75rem 1.5rem;
 }
 
-.sidebar-group {
-    margin-top: 1.1rem;
+.sidebar-group + .sidebar-group {
+    margin-top: 1.25rem;
 }
 
 .sidebar-group-label {
-    display: flex;
-    align-items: center;
-    gap: 0.45rem;
-    padding: 0 0.75rem 0.35rem;
-    color: rgba(219, 231, 245, 0.55);
-    font-size: 0.64rem;
-    font-weight: 700;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
+    padding: 0 0.6rem 0.4rem;
+    color: #8195b1;
+    font-size: 0.75rem;
+    font-weight: 600;
+}
+
+.sidebar-group:first-child .sidebar-group-label {
+    padding-top: 0.35rem;
 }
 
 .app-sidebar .nav-link {
     display: flex;
     align-items: center;
     gap: 0.65rem;
-    min-height: 44px;
-    color: #dbe7f5;
-    border-radius: 8px;
+    min-height: 36px;
+    color: #c9d5e8;
+    border-radius: $border-radius;
     margin: 2px 0;
-    padding: 0.6rem 0.75rem;
-    font-size: 0.86rem;
-    transition: background 0.15s ease, color 0.15s ease;
+    padding: 0.4rem 0.6rem;
+    font-size: 0.875rem;
+    font-weight: 400;
+    transition: background-color 0.15s ease, color 0.15s ease;
 }
 
 .app-sidebar .nav-link i {
-    width: 20px;
-    text-align: center;
+    width: 18px;
     font-size: 1rem;
+    text-align: center;
+    flex: 0 0 18px;
 }
 
 .app-sidebar .nav-link:hover {
     color: #fff;
-    background: rgba(255, 255, 255, 0.1);
+    background: rgba(255, 255, 255, 0.07);
 }
 
 .app-sidebar .nav-link.active {
     color: #fff;
-    background: $sp-blue;
-    box-shadow: inset 3px 0 0 $sp-green;
+    font-weight: 500;
+    background: rgba(255, 255, 255, 0.1);
+    box-shadow: inset 3px 0 0 $sp-blue-bright;
+}
+
+.app-sidebar .nav-link:focus-visible {
+    outline-color: $sp-blue-bright;
 }
 
 .app-sidebar .sidebar-label {
@@ -153,40 +234,68 @@ a {
     white-space: nowrap;
 }
 
-.app-main {
-    background: $sp-cream;
-    min-height: calc(100vh - 64px);
-    min-width: 0;
-    padding: 1.5rem 1.75rem;
+.sidebar-close {
+    display: none;
 }
 
+.app-main {
+    flex: 1 1 auto;
+    min-width: 0;
+    background: $canvas;
+    min-height: calc(100vh - #{$topbar-height});
+    padding: 2rem;
+}
+
+.app-footer {
+    color: $ink-400;
+    font-size: 0.8rem;
+    border-top: 1px solid $line;
+    padding-top: 1rem;
+    margin-top: 2rem;
+}
+
+// ---------------------------------------------------------------------------
+// Page header: title, one line of help, one primary action
+// ---------------------------------------------------------------------------
 .dashboard-heading {
     display: flex;
     align-items: flex-start;
     justify-content: space-between;
     gap: 1rem;
-    margin-bottom: 1.25rem;
+    flex-wrap: wrap;
+    margin-bottom: 1.5rem;
 }
 
 .dashboard-heading h1 {
-    font-size: 1.65rem;
-    font-weight: 700;
-    color: #102a43;
+    font-size: 1.4rem;
+    font-weight: 600;
+    color: $ink-900;
     margin: 0;
 }
 
 .dashboard-heading p {
-    color: #6b7280;
-    margin: 0.3rem 0 0;
-    font-size: 0.86rem;
+    color: $ink-500;
+    margin: 0.35rem 0 0;
+    font-size: 0.875rem;
+    max-width: 70ch;
 }
 
+.dashboard-heading > div + div {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    align-items: center;
+}
+
+// ---------------------------------------------------------------------------
+// Cards, section heads, empty states
+// ---------------------------------------------------------------------------
 .dashboard-card {
-    background: #fff;
-    border: 1px solid #e9e2cf;
-    border-radius: 16px;
-    padding: 1.1rem;
-    box-shadow: 0 8px 24px rgba(10, 61, 98, 0.06);
+    background: $surface;
+    border: 1px solid $line-soft;
+    border-radius: $border-radius-lg;
+    padding: 1.5rem;
+    box-shadow: $box-shadow-sm;
 }
 
 .dashboard-card-head {
@@ -198,9 +307,9 @@ a {
 }
 
 .dashboard-card-head h2 {
-    font-size: 1rem;
-    font-weight: 700;
-    color: #102a43;
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: $ink-900;
     margin: 0;
 }
 
@@ -214,516 +323,379 @@ a {
 .empty-state-icon {
     display: inline-grid;
     place-items: center;
-    width: 64px;
-    height: 64px;
-    border-radius: 18px;
-    background: rgba(11, 94, 215, 0.1);
+    width: 56px;
+    height: 56px;
+    border-radius: 14px;
+    background: $sp-blue-soft;
     color: $sp-blue;
-    font-size: 1.6rem;
+    font-size: 1.4rem;
     margin-bottom: 1rem;
 }
 
-.app-footer {
-    color: #6b7280;
-    font-size: 0.8rem;
-    border-top: 1px solid #e9e2cf;
-    padding-top: 1rem;
-    margin-top: 2rem;
-}
-
-.attendance-grid-scroll {
-    max-height: 72vh;
-    overflow: auto;
-}
-
-.attendance-grid {
-    border-collapse: separate;
-    border-spacing: 0;
-}
-
-.attendance-grid thead th {
-    position: sticky;
-    top: 0;
-    background: #fff;
-    z-index: 3;
-}
-
-.attendance-grid .sticky-name {
-    position: sticky;
-    left: 0;
-    background: #fff;
-    z-index: 2;
-    min-width: 180px;
-}
-
-.attendance-grid thead .sticky-name {
-    z-index: 4;
-}
-
-.attendance-grid .non-school {
-    background: #f3f4f6;
-    color: #9ca3af;
-}
-
-.attendance-grid .attendance-cell {
-    min-width: 34px;
-    height: 34px;
-}
-
-.attendance-choice {
-    min-height: 44px;
-    min-width: 82px;
-}
-
-.attendance-trend-scroll {
-    overflow-x: auto;
-    padding-bottom: 0.25rem;
-}
-
-.attendance-trend {
-    display: flex;
-    align-items: flex-end;
-    gap: 0.35rem;
-    min-width: max-content;
-    padding: 1rem 0 0.5rem;
-}
-
-.attendance-trend-day {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 0.35rem;
-    width: 38px;
-}
-
-.attendance-trend-bars {
-    display: flex;
-    align-items: flex-end;
-    justify-content: center;
-    gap: 3px;
-    width: 100%;
-    height: 130px;
-    border-bottom: 1px solid #e9e2cf;
-}
-
-.attendance-trend-bar {
-    display: block;
-    width: 7px;
-    border-radius: 5px 5px 0 0;
-}
-
-.attendance-trend-bar.present,
-.attendance-trend-dot.present {
-    background: #198754;
-}
-
-.attendance-trend-bar.absent,
-.attendance-trend-dot.absent {
-    background: #dc3545;
-}
-
-.attendance-trend-bar.late,
-.attendance-trend-dot.late {
-    background: #f0ad4e;
-}
-
-.attendance-trend-date {
-    color: #6b7280;
-    font-size: 0.7rem;
-}
-
-.attendance-trend-legend {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 1rem;
-    color: #6b7280;
-    font-size: 0.78rem;
-}
-
-.attendance-trend-dot {
-    display: inline-block;
-    width: 8px;
-    height: 8px;
-    margin-right: 4px;
-    border-radius: 50%;
-}
-
-.analytics-stat {
-    position: relative;
-    overflow: hidden;
-}
-
-.analytics-label {
-    color: #6b7280;
-    font-size: 0.72rem;
-    font-weight: 700;
-    letter-spacing: 0.04em;
-    text-transform: uppercase;
-}
-
-.analytics-value {
-    color: #0a3d62;
-    font-size: 2rem;
-    font-weight: 700;
-    line-height: 1.1;
-}
-
-.analytics-meta {
-    color: #6b7280;
-    font-size: 0.78rem;
-}
-
-/* Split-screen authentication */
-.auth-body {
-    background: $sp-cream;
-    min-height: 100vh;
-}
-
-.auth-shell {
-    display: grid;
-    grid-template-columns: minmax(360px, 0.95fr) 1.05fr;
-    min-height: 100vh;
-}
-
-.auth-brand-panel {
-    position: relative;
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    gap: 2rem;
-    padding: 3rem;
-    color: #eaf2ff;
-    background:
-        radial-gradient(circle at 15% 15%, rgba(25, 135, 84, 0.35), transparent 34%),
-        linear-gradient(145deg, $sp-blue-dark 0%, $sp-blue 62%, $sp-blue-dark 100%);
-    overflow: hidden;
-}
-
-.auth-brand-panel::after {
-    content: "";
-    position: absolute;
-    right: -120px;
-    bottom: -140px;
-    width: 360px;
-    height: 360px;
-    border: 1px solid rgba(255, 255, 255, 0.16);
-    border-radius: 50%;
-    box-shadow: 0 0 0 48px rgba(255, 255, 255, 0.04), 0 0 0 96px rgba(255, 255, 255, 0.025);
-}
-
-.auth-brand {
-    position: relative;
-    z-index: 1;
-    display: inline-flex;
-    align-items: center;
-    gap: 0.8rem;
-    color: #fff;
-    text-decoration: none;
-}
-
-.auth-brand:hover {
-    color: #fff;
-}
-
-.auth-brand .brand-mark {
-    width: 46px;
-    height: 46px;
-    font-size: 1.35rem;
-}
-
-.auth-brand-copy {
-    position: relative;
-    z-index: 1;
-    max-width: 30rem;
-}
-
-.auth-brand-copy h1 {
-    color: #fff;
-    font-size: clamp(2rem, 3vw, 2.85rem);
-    font-weight: 700;
-    line-height: 1.08;
-    letter-spacing: -0.03em;
-    margin-bottom: 1rem;
-}
-
-.auth-brand-copy p {
-    color: rgba(234, 242, 255, 0.82);
-    font-size: 0.98rem;
-    max-width: 28rem;
-}
-
-.auth-feature-list {
-    position: relative;
-    z-index: 1;
-    display: grid;
-    gap: 0.8rem;
-    margin: 1.8rem 0 0;
-    padding: 0;
-    list-style: none;
-    max-width: 26rem;
-}
-
-.auth-feature-list li {
-    display: flex;
-    align-items: center;
-    gap: 0.7rem;
-    color: rgba(255, 255, 255, 0.9);
-    font-size: 0.86rem;
-}
-
-.auth-feature-list i {
-    display: inline-grid;
-    place-items: center;
-    width: 28px;
-    height: 28px;
-    border-radius: 8px;
-    background: rgba(255, 255, 255, 0.14);
-    color: #fff;
-    flex: 0 0 auto;
-}
-
-.auth-brand-footer {
-    position: relative;
-    z-index: 1;
-    color: rgba(234, 242, 255, 0.62);
-    font-size: 0.76rem;
-}
-
-.auth-form-panel {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    padding: 2.5rem 1.5rem;
-}
-
-.auth-form-card {
-    width: 100%;
-    max-width: 430px;
-    background: #fff;
-    border: 1px solid #e9e2cf;
-    border-radius: 20px;
-    padding: 2rem;
-    box-shadow: 0 24px 60px rgba(10, 61, 98, 0.1);
-}
-
-.auth-eyebrow {
-    color: $sp-blue;
-    font-size: 0.72rem;
-    font-weight: 700;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-    margin-bottom: 0.6rem;
-}
-
-.auth-heading {
-    color: #102a43;
-    font-size: 1.55rem;
-    font-weight: 700;
-    letter-spacing: -0.02em;
-    margin-bottom: 0.4rem;
-}
-
-.auth-subheading {
-    color: #6b7280;
-    font-size: 0.88rem;
-    margin-bottom: 1.5rem;
-}
-
-.auth-form-card .form-label {
-    color: #334155;
-    font-size: 0.8rem;
+.empty-state h2 {
+    font-size: 1rem;
     font-weight: 600;
+    margin-bottom: 0.25rem;
 }
 
-.auth-form-card .form-control {
-    border-color: #dfe5ec;
-    border-radius: 10px;
-    padding: 0.68rem 0.8rem;
+.dashboard-muted {
+    color: $ink-500;
+    font-size: 0.875rem;
+    font-weight: 500;
 }
 
-.auth-form-card .form-control:focus {
+// ---------------------------------------------------------------------------
+// Tables: quiet header, row hover, right-aligned figures
+// ---------------------------------------------------------------------------
+.data-table {
+    --bs-table-hover-bg: rgba(11, 94, 215, 0.04);
+    margin-bottom: 0;
+}
+
+.data-table > :not(caption) > * > * {
+    padding: 0.7rem 0.75rem;
+    font-size: 0.875rem;
+    vertical-align: middle;
+}
+
+.data-table thead th {
+    background: $surface;
+    border-bottom: 1px solid $line;
+    color: $ink-500;
+    font-size: 0.78rem;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.data-table tbody td {
+    border-bottom: 1px solid $line-soft;
+}
+
+.data-table tbody tr:last-child td {
+    border-bottom: 0;
+}
+
+.data-table tbody tr:hover {
+    background: rgba($sp-blue, 0.04);
+}
+
+.data-table td.text-end {
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+}
+
+.data-table tbody td code {
+    font-size: 0.78rem;
+}
+
+.table-responsive {
+    -webkit-overflow-scrolling: touch;
+}
+
+// Soft status pills: colour carries meaning, never decoration.
+.badge {
+    border-radius: 999px;
+    font-size: 0.74rem;
+    font-weight: 600;
+    letter-spacing: 0;
+    padding: 0.35em 0.7em;
+}
+
+.badge.bg-primary,
+.badge.bg-info {
+    background: $sp-blue-soft !important;
+    color: $sp-blue-dark !important;
+}
+
+.badge.bg-success {
+    background: $sp-green-soft !important;
+    color: $sp-green !important;
+}
+
+.badge.bg-danger {
+    background: $sp-red-soft !important;
+    color: $sp-red !important;
+}
+
+.badge.bg-warning,
+.badge.bg-warning.text-dark {
+    background: $sp-amber-soft !important;
+    color: $sp-amber !important;
+}
+
+.badge.bg-secondary {
+    background: #eef2f7 !important;
+    color: $ink-600 !important;
+}
+
+.badge.bg-dark {
+    background: #e2e8f0 !important;
+    color: $ink-600 !important;
+}
+
+.badge.bg-light.text-dark.border {
+    background: $surface !important;
+    border: 1px solid $line !important;
+    color: $ink-600 !important;
+}
+
+// ---------------------------------------------------------------------------
+// Buttons, fields, alerts
+// ---------------------------------------------------------------------------
+.btn {
+    font-size: 0.875rem;
+    font-weight: 600;
+    padding: 0.5rem 1rem;
+    border-radius: $border-radius;
+    transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+.btn-sm {
+    border-radius: $border-radius-sm;
+    font-size: 0.8rem;
+    padding: 0.35rem 0.7rem;
+}
+
+.btn-primary {
+    background: $sp-blue;
     border-color: $sp-blue;
-    box-shadow: 0 0 0 0.2rem rgba(11, 94, 215, 0.14);
 }
 
-.auth-form-card .btn {
-    border-radius: 10px;
-    padding: 0.68rem 0.9rem;
+.btn-primary:hover,
+.btn-primary:focus {
+    background: $sp-blue-dark;
+    border-color: $sp-blue-dark;
+}
+
+.btn-outline-primary {
+    border-color: rgba($sp-blue, 0.35);
+    color: $sp-blue-dark;
+}
+
+.btn-outline-primary:hover,
+.btn-outline-primary:focus {
+    background: $sp-blue-soft;
+    border-color: rgba($sp-blue, 0.5);
+    color: $sp-blue-dark;
+}
+
+.btn-outline-secondary {
+    border-color: $line;
+    color: $ink-600;
+}
+
+.btn-outline-secondary:hover,
+.btn-outline-secondary:focus {
+    background: #eef2f7;
+    border-color: $ink-400;
+    color: $ink-900;
+}
+
+.btn-outline-danger {
+    border-color: rgba($sp-red, 0.4);
+    color: $sp-red;
+}
+
+.btn-outline-danger:hover,
+.btn-outline-danger:focus {
+    background: $sp-red-soft;
+    border-color: rgba($sp-red, 0.5);
+    color: $sp-red;
+}
+
+.btn-outline-success {
+    border-color: rgba($sp-green, 0.4);
+    color: $sp-green;
+}
+
+.btn-outline-success:hover,
+.btn-outline-success:focus {
+    background: $sp-green-soft;
+    border-color: rgba($sp-green, 0.5);
+    color: $sp-green;
+}
+
+.form-label {
+    color: $ink-600;
+    font-size: 0.8rem;
     font-weight: 600;
+    margin-bottom: 0.35rem;
 }
 
-.auth-meta {
-    color: #6b7280;
+.form-control,
+.form-select {
+    font-size: 0.9rem;
+}
+
+.form-control:focus,
+.form-select:focus {
+    border-color: rgba($sp-blue, 0.55);
+    box-shadow: 0 0 0 0.2rem rgba($sp-blue, 0.14);
+}
+
+.form-text {
+    color: $ink-500;
+    font-size: 0.78rem;
+    margin-top: 0.35rem;
+}
+
+.invalid-feedback {
     font-size: 0.8rem;
 }
 
-.auth-divider {
-    display: flex;
-    align-items: center;
-    gap: 0.8rem;
-    color: #9aa3af;
-    font-size: 0.72rem;
-    text-transform: uppercase;
-    letter-spacing: 0.1em;
-    margin: 1.25rem 0;
+.form-check-input:checked {
+    background-color: $sp-blue;
+    border-color: $sp-blue;
 }
 
-.auth-divider::before,
-.auth-divider::after {
-    content: "";
-    height: 1px;
-    background: #ece7da;
-    flex: 1;
+.input-group-text {
+    background: $canvas;
+    border-color: $line;
+    color: $ink-500;
+    border-radius: $border-radius;
 }
 
-.recovery-code {
-    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-    letter-spacing: 0.08em;
+.alert {
+    border-radius: $border-radius-lg;
+    font-size: 0.9rem;
+    margin-bottom: 1rem;
 }
 
-@media (max-width: 991.98px) {
-    .auth-shell {
-        grid-template-columns: 1fr;
-    }
-
-    .auth-brand-panel {
-        flex-direction: row;
-        align-items: center;
-        padding: 1.25rem 1.5rem;
-        min-height: 0;
-        gap: 1rem;
-    }
-
-    .auth-brand-copy,
-    .auth-brand-footer {
-        display: none;
-    }
-
-    .auth-form-panel {
-        padding: 2rem 1.25rem 3rem;
-    }
+.alert-success {
+    background: $sp-green-soft;
+    border-color: transparent;
+    color: #145c3a;
 }
 
-@media print {
-    body {
-        background: #fff;
-    }
-
-    .btn,
-    .app-footer,
-    .app-topbar,
-    .app-sidebar {
-        display: none !important;
-    }
-
-    .dashboard-card {
-        box-shadow: none;
-        border: 0;
-    }
+.alert-danger {
+    background: $sp-red-soft;
+    border-color: transparent;
+    color: #a32430;
 }
 
-@media (max-width: 767.98px) {
-    .app-sidebar {
-        min-height: 0;
-    }
-
-    .app-main {
-        padding: 1rem;
-    }
-
-    .dashboard-heading {
-        flex-direction: column;
-    }
-
-    .data-table thead {
-        display: none;
-    }
-
-    .data-table tbody tr {
-        display: block;
-        border: 1px solid #e9e2cf;
-        border-radius: 12px;
-        padding: 0.75rem;
-        margin-bottom: 0.75rem;
-        background: #fff;
-    }
-
-    .data-table tbody td {
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        gap: 1rem;
-        border: 0;
-        padding: 0.3rem 0;
-        white-space: normal;
-        text-align: right;
-    }
-
-    .data-table tbody td::before {
-        content: attr(data-label);
-        color: #6b7280;
-        font-size: 0.75rem;
-        font-weight: 600;
-        text-align: left;
-        flex: 0 0 auto;
-    }
-
-    .data-table tbody td.text-end {
-        justify-content: flex-end;
-        flex-wrap: wrap;
-    }
-
-    .data-table tbody td.attendance-choice-cell {
-        flex-wrap: wrap;
-        justify-content: flex-start;
-    }
-
-    .data-table tbody td.attendance-choice-cell::before {
-        flex-basis: 100%;
-    }
-
-    .attendance-choice-cell .attendance-choice {
-        flex: 1 1 0;
-    }
+.alert-warning {
+    background: $sp-amber-soft;
+    border-color: transparent;
+    color: #8a4408;
 }
 
-// Dashboard figures, attendance strip and setup checklist.
+.alert-info {
+    background: $sp-blue-soft;
+    border-color: transparent;
+    color: $sp-blue-dark;
+}
+
+.alert-secondary,
+.alert-light {
+    background: #eef2f7;
+    border-color: transparent;
+    color: $ink-600;
+}
+
+.progress {
+    background: $line-soft;
+    border-radius: 999px;
+}
+
+.progress-bar {
+    border-radius: 999px;
+}
+
+.list-group-item {
+    border-color: $line-soft;
+}
+
+// ---------------------------------------------------------------------------
+// Dashboard: numbers, quick actions, attendance strip, setup
+// ---------------------------------------------------------------------------
 .stat-card {
     display: block;
     color: inherit;
-    transition: border-color 0.15s ease, box-shadow 0.15s ease, transform 0.15s ease;
+    transition: border-color 0.15s ease, box-shadow 0.15s ease;
 }
 
 .stat-card:hover {
     color: inherit;
-    border-color: rgba(11, 94, 215, 0.35);
-    box-shadow: 0 10px 26px rgba(10, 61, 98, 0.1);
-    transform: translateY(-1px);
+    border-color: rgba($sp-blue, 0.35);
+    box-shadow: $box-shadow;
 }
 
 .stat-label {
-    display: flex;
-    align-items: center;
-    gap: 0.4rem;
-    color: #6b7280;
-    font-size: 0.85rem;
+    color: $ink-500;
+    font-size: 0.8rem;
     font-weight: 600;
 }
 
 .stat-figure {
     display: block;
     margin-top: 0.35rem;
-    font-size: 2.1rem;
-    font-weight: 700;
+    font-size: 1.85rem;
+    font-weight: 600;
     line-height: 1.1;
-    color: #102a43;
+    color: $ink-900;
     font-variant-numeric: tabular-nums;
 }
 
-.dashboard-muted {
-    color: #6b7280;
-    font-size: 0.875rem;
+.quick-actions {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+}
+
+.quick-action {
+    display: flex;
+    align-items: center;
+    gap: 0.85rem;
+    min-height: 84px;
+    padding: 1rem 1.25rem;
+    background: $surface;
+    border: 1px solid $line-soft;
+    border-radius: $border-radius-lg;
+    box-shadow: $box-shadow-sm;
+    color: inherit;
+    transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.quick-action:hover {
+    color: inherit;
+    border-color: rgba($sp-blue, 0.35);
+    box-shadow: $box-shadow;
+}
+
+.quick-action-icon {
+    display: inline-grid;
+    place-items: center;
+    width: 40px;
+    height: 40px;
+    flex: 0 0 40px;
+    border-radius: 10px;
+    background: $sp-blue-soft;
+    color: $sp-blue;
+    font-size: 1.1rem;
+}
+
+.quick-action-copy {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+}
+
+.quick-action-title {
+    color: $ink-900;
+    font-size: 0.95rem;
     font-weight: 600;
+}
+
+.quick-action-help {
+    color: $ink-500;
+    font-size: 0.78rem;
+}
+
+.quick-action-arrow {
+    margin-left: auto;
+    color: $ink-400;
+    font-size: 0.9rem;
 }
 
 .attendance-strip {
@@ -769,7 +741,7 @@ a {
     align-items: center;
     gap: 0.45rem;
     font-size: 0.85rem;
-    color: #475569;
+    color: $ink-600;
 }
 
 .strip-dot {
@@ -780,13 +752,13 @@ a {
 }
 
 .strip-legend-label {
-    color: #6b7280;
+    color: $ink-500;
 }
 
 .strip-legend-figure {
     margin-left: auto;
-    font-weight: 700;
-    color: #102a43;
+    font-weight: 600;
+    color: $ink-900;
     font-variant-numeric: tabular-nums;
 }
 
@@ -794,26 +766,30 @@ a {
     list-style: none;
     margin: 0;
     padding: 0;
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
-    gap: 0.6rem;
+    display: flex;
+    flex-direction: column;
 }
 
 .setup-checklist li {
     display: flex;
     align-items: center;
-    gap: 0.55rem;
-    border: 1px solid #e9e2cf;
-    border-radius: 0.625rem;
-    background: #fff;
-    padding: 0.6rem 0.8rem;
+    gap: 0.75rem;
+    min-height: 44px;
+    border-bottom: 1px solid $line-soft;
     font-size: 0.9rem;
-    color: #475569;
+    color: $ink-600;
+}
+
+.setup-checklist li:last-child {
+    border-bottom: 0;
 }
 
 .setup-checklist li i {
-    color: #94a3b8;
+    color: $ink-400;
     font-size: 1rem;
+    width: 18px;
+    text-align: center;
+    flex: 0 0 18px;
 }
 
 .setup-checklist li.is-done i {
@@ -821,40 +797,50 @@ a {
 }
 
 .setup-checklist li.is-done span {
-    color: #102a43;
-    font-weight: 600;
+    color: $ink-700;
+}
+
+.setup-checklist li.is-next {
+    background: rgba($sp-blue, 0.05);
+    border-radius: $border-radius;
+    padding: 0 0.75rem;
 }
 
 .setup-checklist-action {
     margin-left: auto;
-    font-size: 0.83rem;
+    font-size: 0.8rem;
     font-weight: 600;
+    color: $sp-blue-dark;
 }
 
 .fee-rows > div {
     display: flex;
     justify-content: space-between;
     gap: 1rem;
-    padding: 0.35rem 0;
-    border-bottom: 1px dashed #eee7d6;
+    padding: 0.45rem 0;
+    border-bottom: 1px solid $line-soft;
+}
+
+.fee-rows > div:last-child {
+    border-bottom: 0;
 }
 
 .fee-rows dt {
-    color: #6b7280;
+    color: $ink-500;
     font-weight: 500;
     font-size: 0.875rem;
 }
 
 .fee-rows dd {
     margin: 0;
-    font-weight: 700;
+    font-weight: 600;
     font-variant-numeric: tabular-nums;
-    color: #102a43;
+    color: $ink-900;
 }
 
 .fee-rate-bar {
-    height: 6px;
-    background: #e8edf3;
+    height: 7px;
+    background: $line-soft;
     border-radius: 999px;
     overflow: hidden;
 }
@@ -862,5 +848,474 @@ a {
 .fee-rate-bar > span {
     display: block;
     height: 100%;
+    border-radius: 999px;
     background: $sp-green;
+}
+
+.analytics-label {
+    color: $ink-500;
+    font-size: 0.78rem;
+    font-weight: 600;
+}
+
+.analytics-value {
+    color: $ink-900;
+    font-size: 1.6rem;
+    font-weight: 600;
+    line-height: 1.15;
+    font-variant-numeric: tabular-nums;
+}
+
+.analytics-meta {
+    color: $ink-500;
+    font-size: 0.78rem;
+    font-variant-numeric: tabular-nums;
+}
+
+// ---------------------------------------------------------------------------
+// Attendance grid and trend
+// ---------------------------------------------------------------------------
+.attendance-grid-scroll {
+    max-height: 72vh;
+    overflow: auto;
+}
+
+.attendance-grid {
+    border-collapse: separate;
+    border-spacing: 0;
+    font-size: 0.85rem;
+}
+
+.attendance-grid thead th {
+    position: sticky;
+    top: 0;
+    background: $surface;
+    z-index: 3;
+    color: $ink-500;
+    font-size: 0.75rem;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.attendance-grid .sticky-name {
+    position: sticky;
+    left: 0;
+    background: $surface;
+    z-index: 2;
+    min-width: 180px;
+}
+
+.attendance-grid thead .sticky-name {
+    z-index: 4;
+}
+
+.attendance-grid .non-school {
+    background: #f6f8fb;
+    color: $ink-400;
+}
+
+.attendance-grid .attendance-cell {
+    min-width: 34px;
+    height: 34px;
+}
+
+.attendance-choice {
+    min-height: 40px;
+    min-width: 78px;
+}
+
+.attendance-trend-scroll {
+    overflow-x: auto;
+    padding-bottom: 0.25rem;
+}
+
+.attendance-trend {
+    display: flex;
+    align-items: flex-end;
+    gap: 0.35rem;
+    min-width: max-content;
+    padding: 1rem 0 0.5rem;
+}
+
+.attendance-trend-day {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.35rem;
+    width: 38px;
+}
+
+.attendance-trend-bars {
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    gap: 3px;
+    width: 100%;
+    height: 120px;
+    border-bottom: 1px solid $line;
+}
+
+.attendance-trend-bar {
+    display: block;
+    width: 7px;
+    border-radius: 5px 5px 0 0;
+}
+
+.attendance-trend-bar.present {
+    background: $sp-green;
+}
+
+.attendance-trend-bar.absent {
+    background: $sp-red;
+}
+
+.attendance-trend-bar.late {
+    background: $sp-amber;
+}
+
+.attendance-trend-date {
+    color: $ink-500;
+    font-size: 0.7rem;
+    font-variant-numeric: tabular-nums;
+}
+
+.attendance-trend-legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    color: $ink-500;
+    font-size: 0.78rem;
+}
+
+.attendance-trend-dot {
+    display: inline-block;
+    width: 8px;
+    height: 8px;
+    margin-right: 4px;
+    border-radius: 50%;
+}
+
+.attendance-trend-dot.present {
+    background: $sp-green;
+}
+
+.attendance-trend-dot.absent {
+    background: $sp-red;
+}
+
+.attendance-trend-dot.late {
+    background: $sp-amber;
+}
+
+// ---------------------------------------------------------------------------
+// Split-screen sign in: quiet navy panel, one white card
+// ---------------------------------------------------------------------------
+.auth-body {
+    background: $canvas;
+    min-height: 100vh;
+}
+
+.auth-shell {
+    display: grid;
+    grid-template-columns: minmax(360px, 0.9fr) 1.1fr;
+    min-height: 100vh;
+}
+
+.auth-brand-panel {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 2rem;
+    padding: 3rem;
+    color: #dbe5f4;
+    background-color: $navy;
+    // Ruled-paper hairlines: the one decorative motif in the product.
+    background-image: repeating-linear-gradient(180deg, rgba(255, 255, 255, 0.035) 0 1px, transparent 1px 32px);
+    overflow: hidden;
+}
+
+.auth-brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.75rem;
+    color: #fff;
+    font-weight: 600;
+}
+
+.auth-brand:hover {
+    color: #fff;
+}
+
+.auth-brand .brand-mark {
+    background: $sp-blue;
+    width: 40px;
+    height: 40px;
+    font-size: 1.2rem;
+}
+
+.auth-brand .brand-copy small {
+    color: #8195b1;
+}
+
+.auth-brand-copy {
+    max-width: 30rem;
+}
+
+.auth-brand-copy h1 {
+    color: #fff;
+    font-size: clamp(1.85rem, 2.8vw, 2.5rem);
+    font-weight: 600;
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+    margin-bottom: 1rem;
+}
+
+.auth-brand-copy p {
+    color: #b8c8de;
+    font-size: 0.95rem;
+    max-width: 28rem;
+}
+
+.auth-feature-list {
+    display: grid;
+    gap: 0.75rem;
+    margin: 1.75rem 0 0;
+    padding: 0;
+    list-style: none;
+    max-width: 26rem;
+}
+
+.auth-feature-list li {
+    display: flex;
+    align-items: center;
+    gap: 0.7rem;
+    color: #dbe5f4;
+    font-size: 0.875rem;
+}
+
+.auth-feature-list i {
+    display: inline-grid;
+    place-items: center;
+    width: 28px;
+    height: 28px;
+    border-radius: 8px;
+    background: rgba(255, 255, 255, 0.1);
+    color: #dbe5f4;
+    flex: 0 0 auto;
+    font-size: 0.85rem;
+}
+
+.auth-brand-footer {
+    color: #8195b1;
+    font-size: 0.76rem;
+}
+
+.auth-form-panel {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 2.5rem 1.5rem;
+}
+
+.auth-form-card {
+    width: 100%;
+    max-width: 430px;
+    background: $surface;
+    border: 1px solid $line-soft;
+    border-radius: $border-radius-lg;
+    padding: 2rem;
+    box-shadow: $box-shadow-lg;
+}
+
+.auth-eyebrow {
+    color: $sp-blue-dark;
+    font-size: 0.78rem;
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+}
+
+.auth-heading {
+    color: $ink-900;
+    font-size: 1.4rem;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    margin-bottom: 0.35rem;
+}
+
+.auth-subheading {
+    color: $ink-500;
+    font-size: 0.875rem;
+    margin-bottom: 1.5rem;
+}
+
+.auth-form-card .btn {
+    padding: 0.65rem 1rem;
+}
+
+.auth-meta {
+    color: $ink-500;
+    font-size: 0.8rem;
+}
+
+.auth-divider {
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+    color: $ink-400;
+    font-size: 0.78rem;
+    margin: 1.25rem 0;
+}
+
+.auth-divider::before,
+.auth-divider::after {
+    content: '';
+    height: 1px;
+    background: $line;
+    flex: 1;
+}
+
+.recovery-code {
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    letter-spacing: 0.08em;
+}
+
+// ---------------------------------------------------------------------------
+// Responsive
+// ---------------------------------------------------------------------------
+@media (max-width: 991.98px) {
+    .auth-shell {
+        grid-template-columns: 1fr;
+    }
+
+    .auth-brand-panel {
+        flex-direction: row;
+        align-items: center;
+        padding: 1.25rem 1.5rem;
+        min-height: 0;
+        gap: 1rem;
+    }
+
+    .auth-brand-copy,
+    .auth-brand-footer {
+        display: none;
+    }
+
+    .auth-form-panel {
+        padding: 2rem 1.25rem 3rem;
+    }
+
+    .app-main {
+        padding: 1.5rem;
+    }
+}
+
+@media (max-width: 767.98px) {
+    .app-topbar {
+        padding: 0 1rem;
+    }
+
+    .app-sidebar {
+        position: fixed;
+        inset: 0 auto 0 0;
+        height: 100vh;
+        width: 264px;
+        flex-basis: 264px;
+        z-index: 1060;
+        box-shadow: $box-shadow-lg;
+        animation: sidebar-in 0.16s ease-out;
+    }
+
+    .app-sidebar.show {
+        display: flex;
+        flex-direction: column;
+    }
+
+    .sidebar-close {
+        display: inline-grid;
+        place-items: center;
+        position: absolute;
+        top: 0.75rem;
+        right: 0.75rem;
+        width: 32px;
+        height: 32px;
+        border: 0;
+        border-radius: $border-radius-sm;
+        background: rgba(255, 255, 255, 0.1);
+        color: #fff;
+        font-size: 1.1rem;
+        line-height: 1;
+    }
+
+    .sidebar-close:hover {
+        background: rgba(255, 255, 255, 0.18);
+        color: #fff;
+    }
+
+    .sidebar-backdrop {
+        position: fixed;
+        inset: 0;
+        background: rgba(15, 27, 45, 0.45);
+        z-index: 1050;
+        display: none;
+    }
+
+    .app-sidebar.show + .sidebar-backdrop {
+        display: block;
+    }
+
+    .app-main {
+        padding: 1rem 1rem 2rem;
+    }
+
+    .dashboard-heading {
+        flex-direction: column;
+    }
+
+    .dashboard-heading > div + div {
+        width: 100%;
+    }
+
+    .dashboard-card {
+        padding: 1.25rem;
+    }
+
+    // Tables scroll sideways on small screens instead of squashing their text.
+    .table-responsive > .data-table {
+        min-width: 640px;
+    }
+
+    .auth-form-card {
+        padding: 1.5rem;
+    }
+}
+
+@keyframes sidebar-in {
+    from {
+        opacity: 0;
+        transform: translateX(-8px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+@media print {
+    body {
+        background: #fff;
+    }
+
+    .btn,
+    .app-footer,
+    .app-topbar,
+    .app-sidebar,
+    .sidebar-backdrop {
+        display: none !important;
+    }
+
+    .dashboard-card {
+        box-shadow: none;
+        border-color: $line;
+    }
 }

@@ -30,7 +30,7 @@
 </div>
 
 <div class="row g-3">
-    <div class="col-lg-7">
+    <div class="col-lg-6">
         <div class="dashboard-card h-100">
             <div class="dashboard-card-head">
                 <h2>{{ __('messages.report_attendance') }}</h2>
@@ -51,7 +51,7 @@
         </div>
     </div>
 
-    <div class="col-lg-5">
+    <div class="col-lg-6">
         <div class="dashboard-card h-100">
             <div class="dashboard-card-head"><h2>{{ __('messages.report_fees') }}</h2></div>
 
@@ -66,15 +66,15 @@
                 <p class="text-muted mb-0">{{ __('messages.report_no_fees_in_range') }}</p>
             @else
                 <div class="table-responsive">
-                    <table class="table align-middle data-table mb-0">
-                        <thead><tr><th>{{ __('messages.currency') }}</th><th>{{ __('messages.report_fees_billed') }}</th><th>{{ __('messages.report_collected') }}</th><th>{{ __('messages.report_outstanding') }}</th></tr></thead>
+                    <table class="table table-sm align-middle data-table mb-0">
+                        <thead><tr><th>{{ __('messages.currency') }}</th><th class="text-end">{{ __('messages.report_fees_billed') }}</th><th class="text-end">{{ __('messages.report_collected') }}</th><th class="text-end">{{ __('messages.report_outstanding') }}</th></tr></thead>
                         <tbody>
                         @foreach($currencies as $currency)
                             <tr>
                                 <td data-label="{{ __('messages.currency') }}">{{ $currency }}</td>
-                                <td data-label="{{ __('messages.report_fees_billed') }}">{{ \App\Support\Money::format($report['fees_billed'][$currency] ?? '0.00') }}</td>
-                                <td data-label="{{ __('messages.report_collected') }}">{{ \App\Support\Money::format($report['fees_collected'][$currency] ?? '0.00') }}</td>
-                                <td data-label="{{ __('messages.report_outstanding') }}" class="fw-semibold">{{ \App\Support\Money::format($report['outstanding'][$currency] ?? '0.00') }}</td>
+                                <td data-label="{{ __('messages.report_fees_billed') }}" class="text-end">{{ \App\Support\Money::format($report['fees_billed'][$currency] ?? '0.00') }}</td>
+                                <td data-label="{{ __('messages.report_collected') }}" class="text-end">{{ \App\Support\Money::format($report['fees_collected'][$currency] ?? '0.00') }}</td>
+                                <td data-label="{{ __('messages.report_outstanding') }}" class="text-end fw-semibold">{{ \App\Support\Money::format($report['outstanding'][$currency] ?? '0.00') }}</td>
                             </tr>
                         @endforeach
                         </tbody>

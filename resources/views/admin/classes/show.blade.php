@@ -11,7 +11,7 @@
         <div class="d-flex flex-wrap gap-2">
             <a class="btn btn-primary" href="{{ route('classes.edit', $class) }}"><i class="bi bi-pencil me-1"></i>{{ __('messages.edit') }}</a>
             @if($class->status === 'active')
-                <form method="POST" action="{{ route('classes.archive', $class) }}" onsubmit="return confirm('{{ __('messages.archive_class') }}?')">
+                <form method="POST" action="{{ route('classes.archive', $class) }}" onsubmit="return confirm('{{ __('messages.archive_class_confirm') }}')">
                     @csrf
                     <button class="btn btn-outline-danger" type="submit"><i class="bi bi-archive me-1"></i>{{ __('messages.archive') }}</button>
                 </form>

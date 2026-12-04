@@ -1,7 +1,8 @@
 # DEMO_READY — schoolPoint customer demo
 
-Prepared 2026-12-03. All 34 browser walkthrough steps pass with zero console
-errors; test suite: **119 tests, 118 passed, 1 skipped** (MySQL-only skip).
+Prepared 2026-12-03. Refreshed 2026-12-04 after the UI pass. All 34 browser
+walkthrough steps pass with zero console errors; test suite: **119 tests,
+118 passed, 1 skipped** (MySQL-only skip).
 
 ## Start
 
@@ -24,19 +25,25 @@ Do **not** run the project from `/mnt/sdcard` (FUSE locks break SQLite).
 ## Demo order (~8 minutes)
 
 **1. Admin dashboard** (`/dashboard`) — 30 students / 4 teachers / 3 classes,
-today's attendance strip with a "not marked yet" action, fee snapshot
-(4 800 billed · 2 755 paid · 2 070 outstanding, USD), setup checklist "All set".
+three quick actions (*Take attendance*, *Record payment*, *Add student*),
+today's attendance strip with a "not marked yet" state, fee snapshot
+(4 800 billed · 2 755 paid · 2 070 outstanding, USD), setup checklist with
+*Next step* when setup is incomplete. Sidebar is grouped as **Daily**,
+**People**, **School**, **Reports**.
 
 **2. Students** — list, search "Ali", open a profile (guardian, class, fees).
-Mention: move class, status change, CSV import preview.
+Mention: move class, status change, CSV import preview. On a phone, tables
+scroll sideways and the sidebar opens from the menu button.
 
 **3. Take attendance live** — dashboard → *Take attendance*: mark Class 1
 present, save, print/CSV options. Return to the dashboard: the strip now shows
 today marked. (Attendance history exists through yesterday — reports are full.)
 
-**4. Fees** — list with paid/partial/unpaid badges → open an unpaid fee →
-record a small payment → receipt page. Mention reverse (with reason) and void
-are one click away on the same page.
+**4. Fees** — list with paid/partial/unpaid pills → open an unpaid fee →
+*Record payment* → receipt page. Mention reverse (with reason) and void are
+one click away on the same page; confirm messages explain what will happen.
+Charges to a class start from *Charge fees to a class*; the amounts are kept
+under *Fee types* in the sidebar's Fees page.
 
 **5. Reports** — `/reports`: school report for this month, per-class report
 links, print and CSV buttons on every report.
@@ -49,9 +56,19 @@ pages (403).
 **7. Close** — mention security page (2FA), audit trail, and that
 `bash scripts/reset-demo.sh` restores this exact state any time.
 
+## Label changes to call out
+
+The UI pass replaced jargon with plain words: *Bill a class* → *Charge fees to
+a class*, *Bill this class* → *Charge this class*, *Fee structures* → *Fee
+types* (and *Add fee structure* → *Add fee type*), *Billing preview* →
+*Before you charge the class*, *Already billed* → *Already charged*.
+The demo walkthrough script's expected text was updated to match.
+
 ## Evidence
 
 - `AUDIT.md` — full pre-demo audit (B1–B4, S1–S5; all blockers fixed).
+- `storage/screenshots/unslop-final/` — post-redesign audit screenshots
+  (login, dashboard, students, fees, attendance, reports, teacher views).
 - `storage/screenshots/walkthrough/` — 34 step screenshots + `summary.json`.
 - `node scripts/demo-walkthrough.mjs` — re-runs the whole click-through
   (server must be running; run `reset-demo.sh` afterwards to discard its

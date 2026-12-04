@@ -62,6 +62,7 @@
                 @endif
             </div>
         @else
+            <p class="d-md-none text-muted small mb-2">{{ __('messages.table_scroll_hint') }}</p>
             <div class="table-responsive">
                 <table class="table table-hover align-middle mb-0 data-table">
                     <thead>
@@ -69,9 +70,9 @@
                         <th>{{ __('messages.fee_student') }}</th>
                         <th>{{ __('messages.fee_title') }}</th>
                         <th>{{ __('messages.class') }}</th>
-                        <th>{{ __('messages.fee_amount') }}</th>
-                        <th>{{ __('messages.fee_paid') }}</th>
-                        <th>{{ __('messages.fee_balance') }}</th>
+                        <th class="text-end">{{ __('messages.fee_amount') }}</th>
+                        <th class="text-end">{{ __('messages.fee_paid') }}</th>
+                        <th class="text-end">{{ __('messages.fee_balance') }}</th>
                         <th>{{ __('messages.fee_status') }}</th>
                         <th>{{ __('messages.fee_due_date') }}</th>
                         <th class="text-end">{{ __('messages.actions') }}</th>
@@ -89,9 +90,9 @@
                             </td>
                             <td data-label="{{ __('messages.fee_title') }}">{{ $fee->title }}</td>
                             <td data-label="{{ __('messages.class') }}">{{ $fee->schoolClass?->name ?? '-' }}</td>
-                            <td data-label="{{ __('messages.fee_amount') }}">{{ \App\Support\Money::format($fee->amount, $fee->currency) }}</td>
-                            <td data-label="{{ __('messages.fee_paid') }}">{{ \App\Support\Money::format($fee->amount_paid, $fee->currency) }}</td>
-                            <td data-label="{{ __('messages.fee_balance') }}">{{ \App\Support\Money::format($balance, $fee->currency) }}</td>
+                            <td data-label="{{ __('messages.fee_amount') }}" class="text-end">{{ \App\Support\Money::format($fee->amount, $fee->currency) }}</td>
+                            <td data-label="{{ __('messages.fee_paid') }}" class="text-end">{{ \App\Support\Money::format($fee->amount_paid, $fee->currency) }}</td>
+                            <td data-label="{{ __('messages.fee_balance') }}" class="text-end">{{ \App\Support\Money::format($balance, $fee->currency) }}</td>
                             <td data-label="{{ __('messages.fee_status') }}">
                                 <span class="badge {{ $statusClasses[$fee->status] ?? 'bg-secondary' }}">{{ __('messages.'.($statusLabels[$fee->status] ?? 'fee_unpaid')) }}</span>
                             </td>

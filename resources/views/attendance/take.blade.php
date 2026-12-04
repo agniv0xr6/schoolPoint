@@ -49,7 +49,8 @@
             @if($students->isEmpty())
                 <p class="text-muted mb-0">{{ __('messages.no_attendance_students') }}</p>
             @else
-                <div class="table-responsive">
+                <p class="d-md-none text-muted small mb-2">{{ __('messages.table_scroll_hint') }}</p>
+            <div class="table-responsive">
                     <table class="table align-middle data-table">
                         <thead><tr><th>{{ __('messages.student_id') }}</th><th>{{ __('messages.student_name') }}</th><th>{{ __('messages.attendance') }}</th></tr></thead>
                         <tbody>

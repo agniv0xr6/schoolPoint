@@ -46,6 +46,7 @@
                 @endif
             </div>
         @else
+            <p class="d-md-none text-muted small mb-2">{{ __('messages.table_scroll_hint') }}</p>
             <div class="table-responsive">
                 <table class="table table-hover align-middle mb-0 data-table">
                     <thead>

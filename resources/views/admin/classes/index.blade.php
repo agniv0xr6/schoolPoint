@@ -46,6 +46,7 @@
                 @endif
             </div>
         @else
+            <p class="d-md-none text-muted small mb-2">{{ __('messages.table_scroll_hint') }}</p>
             <div class="table-responsive">
                 <table class="table table-hover align-middle mb-0 data-table">
                     <thead>
@@ -72,7 +73,7 @@
                                 <a class="btn btn-sm btn-outline-primary" href="{{ route('classes.show', $class) }}"><i class="bi bi-eye"></i> {{ __('messages.view') }}</a>
                                 <a class="btn btn-sm btn-outline-primary" href="{{ route('classes.edit', $class) }}"><i class="bi bi-pencil"></i> {{ __('messages.edit') }}</a>
                                 @if($class->status === 'active')
-                                    <form class="d-inline" method="POST" action="{{ route('classes.archive', $class) }}" onsubmit="return confirm('{{ __('messages.archive_class') }}?')">
+                                    <form class="d-inline" method="POST" action="{{ route('classes.archive', $class) }}" onsubmit="return confirm('{{ __('messages.archive_class_confirm') }}')">
                                         @csrf
                                         <button class="btn btn-sm btn-outline-danger" type="submit"><i class="bi bi-archive"></i> {{ __('messages.archive') }}</button>
                                     </form>

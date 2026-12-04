@@ -23,13 +23,42 @@
 
     $statusLabels = ['unpaid' => 'fee_unpaid', 'partial' => 'fee_partial', 'paid' => 'fee_paid_status'];
     $statusClasses = ['unpaid' => 'bg-secondary', 'partial' => 'bg-warning text-dark', 'paid' => 'bg-success'];
+
+    $nextStep = collect($checklist)->first(fn ($item) => ! $item['done']);
 @endphp
+
+<div class="quick-actions">
+    <a class="quick-action" href="{{ route('attendance.take', ['date' => $today]) }}">
+        <span class="quick-action-icon"><i class="bi bi-calendar2-check" aria-hidden="true"></i></span>
+        <span class="quick-action-copy">
+            <span class="quick-action-title">{{ __('messages.quick_attendance') }}</span>
+            <span class="quick-action-help">{{ __('messages.quick_attendance_help') }}</span>
+        </span>
+        <i class="bi bi-chevron-right quick-action-arrow" aria-hidden="true"></i>
+    </a>
+    <a class="quick-action" href="{{ route('fees.index', ['status' => 'unpaid']) }}">
+        <span class="quick-action-icon"><i class="bi bi-cash-stack" aria-hidden="true"></i></span>
+        <span class="quick-action-copy">
+            <span class="quick-action-title">{{ __('messages.quick_payment') }}</span>
+            <span class="quick-action-help">{{ __('messages.quick_payment_help') }}</span>
+        </span>
+        <i class="bi bi-chevron-right quick-action-arrow" aria-hidden="true"></i>
+    </a>
+    <a class="quick-action" href="{{ route('students.create') }}">
+        <span class="quick-action-icon"><i class="bi bi-person-plus" aria-hidden="true"></i></span>
+        <span class="quick-action-copy">
+            <span class="quick-action-title">{{ __('messages.quick_student') }}</span>
+            <span class="quick-action-help">{{ __('messages.quick_student_help') }}</span>
+        </span>
+        <i class="bi bi-chevron-right quick-action-arrow" aria-hidden="true"></i>
+    </a>
+</div>
 
 <div class="row g-3 mb-3">
     @foreach($statCards as $stat)
         <div class="col-6 col-xl-3">
             <a class="dashboard-card stat-card h-100" href="{{ route($stat['route']) }}">
-                <span class="stat-label"><i class="bi {{ $stat['icon'] }}"></i>{{ __($stat['label']) }}</span>
+                <span class="stat-label">{{ __($stat['label']) }}</span>
                 <span class="stat-figure">{{ $stat['value'] }}</span>
             </a>
         </div>
@@ -41,11 +70,6 @@
         <div class="dashboard-card h-100">
             <div class="dashboard-card-head">
                 <h2>{{ __('messages.today_attendance') }}</h2>
-                @if($isSchoolDay && $stats['classes'] > 0)
-                    <a class="btn btn-sm btn-primary" href="{{ route('attendance.take', ['date' => $today]) }}">
-                        <i class="bi bi-check2-square me-1"></i>{{ __('messages.take_attendance') }}
-                    </a>
-                @endif
             </div>
 
             @if(!$isSchoolDay)
@@ -59,10 +83,10 @@
                     </a>
                 </div>
             @elseif($marked === 0)
-                <p class="dashboard-muted mb-3">{{ __('messages.attendance_not_taken') }}</p>
-                <a class="btn btn-primary" href="{{ route('attendance.take', ['date' => $today]) }}">
-                    <i class="bi bi-check2-square me-1"></i>{{ __('messages.take_attendance') }}
-                </a>
+                <div class="empty-state py-3">
+                    <div class="empty-state-icon"><i class="bi bi-calendar2-check" aria-hidden="true"></i></div>
+                    <p class="text-muted mb-0">{{ __('messages.attendance_not_taken') }}</p>
+                </div>
             @else
                 <div class="attendance-strip" role="img"
                      aria-label="{{ __('messages.present') }}: {{ $segments['present']['count'] }}, {{ __('messages.absent') }}: {{ $segments['absent']['count'] }}, {{ __('messages.late') }}: {{ $segments['late']['count'] }}, {{ __('messages.not_marked') }}: {{ $segments['pending']['count'] }}">
@@ -141,19 +165,26 @@
 <div class="dashboard-card">
     <div class="dashboard-card-head">
         <h2>{{ __('messages.setup') }}</h2>
-        <span class="badge {{ $allSet ? 'bg-success' : 'bg-warning text-dark' }}">
-            {{ $allSet ? __('messages.all_set') : __('messages.to_do') }}
-        </span>
+        <div class="d-flex flex-wrap align-items-center gap-2">
+            <span class="badge {{ $allSet ? 'bg-success' : 'bg-secondary' }}">
+                {{ $allSet ? __('messages.all_set') : __('messages.to_do') }}
+            </span>
+            @if($nextStep)
+                <a class="btn btn-primary btn-sm" href="{{ route($nextStep['route']) }}">
+                    {{ __('messages.next_step') }} <i class="bi bi-arrow-right ms-1" aria-hidden="true"></i>
+                </a>
+            @endif
+        </div>
     </div>
     <p class="small text-muted mb-3">{{ __('messages.setup_help') }}</p>
     <ul class="setup-checklist">
         @foreach($checklist as $item)
-            <li class="{{ $item['done'] ? 'is-done' : '' }}">
-                <i class="bi {{ $item['done'] ? 'bi-check-circle-fill' : 'bi-dash-circle' }}"></i>
+            <li class="{{ $item['done'] ? 'is-done' : '' }}{{ $nextStep && $nextStep['route'] === $item['route'] ? ' is-next' : '' }}">
+                <i class="bi {{ $item['done'] ? 'bi-check-circle-fill' : 'bi-circle' }}" aria-hidden="true"></i>
                 <span>{{ __($item['label']) }}</span>
-                @unless($item['done'])
-                    <a class="setup-checklist-action" href="{{ route($item['route']) }}">{{ __('messages.set_up') }}</a>
-                @endunless
+                @if($nextStep && $nextStep['route'] === $item['route'])
+                    <span class="badge bg-primary ms-2">{{ __('messages.setup_help_step') }}</span>
+                @endif
             </li>
         @endforeach
     </ul>

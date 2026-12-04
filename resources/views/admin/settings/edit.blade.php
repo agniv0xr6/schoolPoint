@@ -50,6 +50,7 @@
                         <label class="form-label" for="student_id_prefix">{{ __('messages.student_id_prefix') }}</label>
                         <input class="form-control @error('student_id_prefix') is-invalid @enderror" id="student_id_prefix"
                                name="student_id_prefix" value="{{ old('student_id_prefix', $settings['student_id_prefix'] ?? 'SP') }}" required>
+                        <div class="form-text">{{ __('messages.student_id_prefix_help') }}</div>
                         @error('student_id_prefix')<span class="invalid-feedback">{{ $message }}</span>@enderror
                     </div>
 
@@ -57,6 +58,7 @@
                         <label class="form-label" for="receipt_prefix">{{ __('messages.receipt_prefix') }}</label>
                         <input class="form-control @error('receipt_prefix') is-invalid @enderror" id="receipt_prefix"
                                name="receipt_prefix" value="{{ old('receipt_prefix', $settings['receipt_prefix'] ?? 'RCPT') }}" required>
+                        <div class="form-text">{{ __('messages.receipt_prefix_help') }}</div>
                         @error('receipt_prefix')<span class="invalid-feedback">{{ $message }}</span>@enderror
                     </div>
                 </div>
