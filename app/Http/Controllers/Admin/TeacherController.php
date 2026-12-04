@@ -9,6 +9,7 @@ use App\Http\Controllers\Controller;
 use App\Http\Requests\Admin\TeacherRequest;
 use App\Models\Teacher;
 use App\Support\Audit;
+use App\Support\IdCardEligibility;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
 
@@ -58,11 +59,22 @@ class TeacherController extends Controller
 
         [$teacher, $password] = $action->handle($data);
 
-        return redirect()->route('teachers.slip')->with('teacher_credentials', [
-            'name' => $teacher->user->name,
-            'username' => $teacher->user->username,
-            'password' => $password,
-        ]);
+        $status = ['status' => __('messages.teacher_created')];
+
+        if (IdCardEligibility::teacherMissing($teacher) === []) {
+            $status['status_action'] = [
+                'label' => __('messages.generate_id_card'),
+                'url' => route('teachers.id-card', $teacher),
+            ];
+        }
+
+        return redirect()->route('teachers.show', $teacher)
+            ->with($status)
+            ->with('teacher_credentials', [
+                'name' => $teacher->user->name,
+                'username' => $teacher->user->username,
+                'password' => $password,
+            ]);
     }
 
     public function slip()

@@ -27,6 +27,21 @@
                     </div>
 
                     <div class="mb-3">
+                        <label class="form-label" for="school_phone">{{ __('messages.school_phone') }}</label>
+                        <input class="form-control @error('school_phone') is-invalid @enderror" id="school_phone"
+                               name="school_phone" value="{{ old('school_phone', $settings['school_phone'] ?? '') }}">
+                        <div class="form-text">{{ __('messages.school_contact_help') }}</div>
+                        @error('school_phone')<span class="invalid-feedback">{{ $message }}</span>@enderror
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label" for="school_address">{{ __('messages.school_address') }}</label>
+                        <textarea class="form-control @error('school_address') is-invalid @enderror" id="school_address"
+                                  name="school_address" rows="2">{{ old('school_address', $settings['school_address'] ?? '') }}</textarea>
+                        @error('school_address')<span class="invalid-feedback">{{ $message }}</span>@enderror
+                    </div>
+
+                    <div class="mb-3">
                         <label class="form-label" for="logo">{{ __('messages.school_logo') }}</label>
                         @if(!empty($settings['school_logo_path']))
                             <div class="mb-2">

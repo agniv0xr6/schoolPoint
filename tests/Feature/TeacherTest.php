@@ -37,7 +37,7 @@ class TeacherTest extends TestCase
             'username' => 'amina',
             'phone' => '0612345678',
             'email' => 'amina@example.com',
-        ])->assertRedirect(route('teachers.slip'));
+        ])->assertRedirect(route('teachers.show', \App\Models\Teacher::max('id')));
 
         $response->assertSessionHas('teacher_credentials');
         $temporaryPassword = session('teacher_credentials.password');

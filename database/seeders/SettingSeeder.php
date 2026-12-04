@@ -13,6 +13,8 @@ class SettingSeeder extends Seeder
         $defaults = [
             'school_name' => config('app.name', 'schoolPoint'),
             'school_logo_path' => null,
+            'school_phone' => '061 200 400',
+            'school_address' => '12 Market Road, Mogadishu',
             'currency' => 'USD',
             'student_id_prefix' => 'RA',
             'receipt_prefix' => 'RCPT',

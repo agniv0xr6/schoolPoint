@@ -83,6 +83,9 @@
                                 <span class="badge {{ $student->status === 'active' ? 'bg-success' : ($student->status === 'graduated' ? 'bg-primary' : 'bg-secondary') }}">
                                     {{ __('messages.'.$student->status) }}
                                 </span>
+                                @if(\App\Support\IdCardEligibility::studentMissing($student))
+                                    <span class="badge bg-warning ms-1">{{ __('messages.incomplete') }}</span>
+                                @endif
                             </td>
                             <td data-label="{{ __('messages.actions') }}" class="text-end">
                                 <a class="btn btn-sm btn-outline-primary" href="{{ route('students.show', $student) }}"><i class="bi bi-eye"></i> {{ __('messages.view') }}</a>

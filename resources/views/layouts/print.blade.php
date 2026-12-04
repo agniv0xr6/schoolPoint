@@ -8,6 +8,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>@yield('title', $schoolName)</title>
     @vite(['resources/scss/app.scss', 'resources/js/app.js'])
+    @stack('styles')
 </head>
 <body class="app-body">
     <main class="container py-4">

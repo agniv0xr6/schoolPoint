@@ -31,6 +31,11 @@ class StudentPolicy
         return $user->isAdmin();
     }
 
+    public function viewIdCard(User $user): bool
+    {
+        return $user->isAdmin();
+    }
+
     public function viewPhoto(User $user, \App\Models\Student $student): bool
     {
         if ($user->isAdmin()) {

@@ -1202,6 +1202,207 @@ code {
 }
 
 // ---------------------------------------------------------------------------
+// ID cards: physical size on screen and in print
+// ---------------------------------------------------------------------------
+.id-card {
+    --card-accent: #{$sp-blue};
+    box-sizing: border-box;
+    width: 85.6mm;
+    height: 54mm;
+    padding: 3mm;
+    border: 1px solid $line;
+    border-radius: 3mm;
+    background: #fff;
+    box-shadow: $box-shadow;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    color: $ink-700;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+}
+
+.id-card-teacher {
+    --card-accent: #{$sp-green};
+}
+
+.id-card-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 2mm;
+    height: 11mm;
+    flex: 0 0 11mm;
+    margin: -3mm -3mm 2.5mm;
+    padding: 0 3mm;
+    border-radius: 3mm 3mm 0 0;
+    background: var(--card-accent);
+    color: #fff;
+}
+
+.id-card-school {
+    display: flex;
+    align-items: center;
+    gap: 1.5mm;
+    min-width: 0;
+    font-size: 2.8mm;
+    font-weight: 600;
+
+    img {
+        width: 7mm;
+        height: 7mm;
+        object-fit: contain;
+        border-radius: 1mm;
+        background: #fff;
+        padding: 0.5mm;
+    }
+
+    span {
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+    }
+}
+
+.id-card-role {
+    font-size: 2.4mm;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    white-space: nowrap;
+}
+
+.id-card-body {
+    display: flex;
+    align-items: center;
+    gap: 2.5mm;
+    flex: 1 1 auto;
+    min-height: 0;
+}
+
+.id-card-photo {
+    width: 16mm;
+    height: 16mm;
+    flex: 0 0 16mm;
+    border-radius: 2mm;
+    border: 0.5mm solid #fff;
+    box-shadow: 0 0.3mm 1mm rgba(15, 27, 45, 0.18);
+    overflow: hidden;
+
+    img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+    }
+}
+
+.id-card-details {
+    flex: 1 1 auto;
+    min-width: 0;
+}
+
+.id-card-name {
+    font-size: 3.8mm;
+    font-weight: 600;
+    line-height: 1.15;
+    color: $ink-900;
+    margin-bottom: 1.5mm;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.id-card-line {
+    display: flex;
+    justify-content: space-between;
+    gap: 1mm;
+    font-size: 2.4mm;
+    line-height: 1.5;
+    color: $ink-500;
+
+    span {
+        white-space: nowrap;
+    }
+
+    strong {
+        color: $ink-900;
+        font-size: 2.5mm;
+        font-weight: 600;
+        text-align: right;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+    }
+}
+
+.id-card-qr {
+    width: 16mm;
+    height: 16mm;
+    flex: 0 0 16mm;
+
+    img {
+        display: block;
+        width: 100%;
+        height: 100%;
+    }
+}
+
+.id-card-reverse {
+    justify-content: flex-start;
+}
+
+.id-card-back-title {
+    color: var(--card-accent);
+    font-size: 3mm;
+    font-weight: 600;
+    border-bottom: 0.3mm solid $line;
+    padding-bottom: 1mm;
+}
+
+.id-card-back-row {
+    display: flex;
+    justify-content: space-between;
+    gap: 2mm;
+    font-size: 2.5mm;
+    color: $ink-500;
+
+    strong {
+        color: $ink-900;
+        font-size: 2.6mm;
+        text-align: right;
+    }
+}
+
+.id-card-back-school {
+    display: flex;
+    flex-direction: column;
+    font-size: 2.5mm;
+    color: $ink-600;
+
+    strong {
+        color: $ink-900;
+        font-size: 2.8mm;
+    }
+}
+
+.id-card-back-footer {
+    display: flex;
+    justify-content: space-between;
+    gap: 2mm;
+    margin-top: auto;
+    border-top: 0.3mm solid $line;
+    padding-top: 1mm;
+    font-size: 2.2mm;
+    color: $ink-500;
+}
+
+@media print {
+    .id-card {
+        border-color: $line;
+        box-shadow: none;
+    }
+}
+
+// ---------------------------------------------------------------------------
 // Responsive
 // ---------------------------------------------------------------------------
 @media (max-width: 991.98px) {

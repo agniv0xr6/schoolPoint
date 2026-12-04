@@ -24,6 +24,8 @@ class SettingController extends Controller
     {
         $data = $request->validate([
             'school_name' => ['required', 'string', 'max:255'],
+            'school_phone' => ['nullable', 'string', 'max:40'],
+            'school_address' => ['nullable', 'string', 'max:255'],
             'logo' => ['nullable', 'image', 'max:2048'],
             'currency' => ['required', 'in:USD,KES,UGX,EUR,SOS,ETB,TZS'],
             'student_id_prefix' => ['required', 'alpha_num', 'max:5'],

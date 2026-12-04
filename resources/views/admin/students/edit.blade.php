@@ -60,6 +60,11 @@
                     <div class="form-text">{{ __('messages.admission_number_help') }}</div>
                     @error('admission_number')<span class="invalid-feedback">{{ $message }}</span>@enderror
                 </div>
+                <div class="col-12">
+                    <label class="form-label" for="address">{{ __('messages.address') }}</label>
+                    <input class="form-control" id="address" name="address" value="{{ old('address', $student->address) }}">
+                    <div class="form-text">{{ __('messages.address_help') }}</div>
+                </div>
                 <div class="col-md-6">
                     <label class="form-label" for="admission_date">{{ __('messages.admission_date') }}</label>
                     <input class="form-control @error('admission_date') is-invalid @enderror" id="admission_date" name="admission_date" type="date" value="{{ old('admission_date', $student->admission_date?->format('Y-m-d')) }}">
@@ -77,7 +82,8 @@
                     @if($student->photo_path)
                         <div class="mb-2"><img src="{{ route('photos.students.show', $student) }}" alt="" width="56" height="56" style="object-fit: cover; border-radius: 50%;"></div>
                     @endif
-                    <input class="form-control @error('photo') is-invalid @enderror" id="photo" name="photo" type="file" accept="image/*">
+                    <input class="form-control @error('photo') is-invalid @enderror" id="photo" name="photo" type="file" accept="image/*" capture="environment" data-photo-preview="#photo-preview">
+                    <img id="photo-preview" alt="{{ __('messages.photo_preview') }}" hidden style="width: 72px; height: 72px; object-fit: cover; border-radius: 12px; margin-top: 0.5rem;">
                     @error('photo')<span class="invalid-feedback">{{ $message }}</span>@enderror
                 </div>
                 <div class="col-12">

@@ -19,6 +19,7 @@ class Student extends Model
         'date_of_birth',
         'guardian_name',
         'guardian_phone',
+        'address',
         'photo_path',
         'class_id',
         'status',

@@ -57,7 +57,7 @@ class PhotoTest extends TestCase
             'name' => 'Amina Yusuf',
             'username' => 'amina',
             'photo' => UploadedFile::fake()->image('photo.png', 300, 300),
-        ])->assertRedirect(route('teachers.slip'));
+        ])->assertRedirect(route('teachers.show', \App\Models\Teacher::max('id')));
 
         $teacher = Teacher::firstOrFail();
 

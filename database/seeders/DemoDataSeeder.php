@@ -20,6 +20,8 @@ use App\Support\IdNumber;
 use App\Support\IdType;
 use App\Support\SchoolDays;
 use Illuminate\Database\Seeder;
+use Illuminate\Support\Str;
+use Illuminate\Support\Facades\Storage;
 
 class DemoDataSeeder extends Seeder
 {
@@ -59,13 +61,27 @@ class DemoDataSeeder extends Seeder
                 ['phone' => $data['phone'], 'status' => 'active']
             );
 
+            $update = [];
+
             if (! $teacher->teacher_id) {
                 $number = IdNumber::allocate(IdType::Teacher);
-                $teacher->update([
+                $update = [
                     'teacher_id' => $number['id'],
                     'id_type' => IdType::Teacher->value,
                     'id_sequence' => $number['sequence'],
-                ]);
+                ];
+            }
+
+            if (! $teacher->photo_path && in_array($data['username'], ['teacher1', 'teacher2'], true)) {
+                $update['photo_path'] = $this->initialsPhoto(
+                    Str::of($data['name'])->explode(' ')->map(fn ($part) => $part[0])->join(''),
+                    'photos/teachers',
+                    $data['username']
+                );
+            }
+
+            if ($update !== []) {
+                $teacher->update($update);
             }
 
             return $teacher;
@@ -92,16 +108,29 @@ class DemoDataSeeder extends Seeder
             for ($i = 1; $i <= 30; $i++) {
                 $class = $classes[($i - 1) % $classes->count()];
 
-                $action->handle([
-                    'first_name' => $firstNames[($i - 1) % count($firstNames)],
-                    'last_name' => $lastNames[($i - 1) % count($lastNames)],
+                $firstName = $firstNames[($i - 1) % count($firstNames)];
+                $lastName = $lastNames[($i - 1) % count($lastNames)];
+
+                $data = [
+                    'first_name' => $firstName,
+                    'last_name' => $lastName,
                     'gender' => $i % 2 === 0 ? 'Female' : 'Male',
+                    'date_of_birth' => now()->subYears(6 + ($i % 7))->subMonths($i % 12)->toDateString(),
                     'guardian_name' => 'Guardian '.$i,
                     'guardian_phone' => '06120000'.str_pad((string) $i, 2, '0', STR_PAD_LEFT),
+                    'address' => 'House '.$i.', Market Road, Mogadishu',
                     'admission_date' => now()->subDays(20 + ($i * 11))->toDateString(),
                     'old_number' => $i % 7 === 0 ? 'OLD-'.str_pad((string) $i, 4, '0', STR_PAD_LEFT) : null,
                     'class_id' => $class->id,
-                ]);
+                ];
+
+                // A handful of cards are ready to print; a few records stay
+                // incomplete on purpose to demonstrate the missing-details state.
+                if ($i <= 6 && ! in_array($i, [7, 14, 21, 29], true)) {
+                    $data['photo_path'] = $this->initialsPhoto($firstName[0].$lastName[0], 'photos/students', 'student-'.$i);
+                }
+
+                $action->handle($data);
             }
         }
 
@@ -197,6 +226,47 @@ class DemoDataSeeder extends Seeder
                 'note' => null,
             ], $payer);
         }
+    }
+
+    private function initialsPhoto(string $initials, string $folder, string $name): string
+    {
+        $size = 240;
+        $image = imagecreatetruecolor($size, $size);
+        imagefill($image, 0, 0, imagecolorallocate($image, 255, 255, 255));
+
+        $colors = [[11, 94, 215], [21, 127, 74], [180, 83, 9], [71, 85, 105]];
+        $color = $colors[abs(crc32($name)) % count($colors)];
+        imagefilledellipse($image, 120, 120, 232, 232, imagecolorallocate($image, ...$color));
+
+        // GD's built-in fonts are tiny, so render the initials small and scale
+        // them up — otherwise they are a speck once the photo is card-sized.
+        $font = 5;
+        $textWidth = imagefontwidth($font) * strlen($initials);
+        $textHeight = imagefontheight($font);
+
+        $layer = imagecreatetruecolor($textWidth, $textHeight);
+        imagesavealpha($layer, true);
+        imagefill($layer, 0, 0, imagecolorallocatealpha($layer, 0, 0, 0, 127));
+        imagestring($layer, $font, 0, 0, $initials, imagecolorallocate($layer, 255, 255, 255));
+
+        $targetHeight = 84;
+        $targetWidth = max(1, (int) round($textWidth * $targetHeight / $textHeight));
+        imagecopyresampled(
+            $image, $layer,
+            (int) round(($size - $targetWidth) / 2), (int) round(($size - $targetHeight) / 2),
+            0, 0, $targetWidth, $targetHeight, $textWidth, $textHeight
+        );
+
+        ob_start();
+        imagejpeg($image, null, 85);
+        $contents = ob_get_clean();
+        imagedestroy($image);
+        imagedestroy($layer);
+
+        $path = $folder.'/'.$name.'.jpg';
+        Storage::disk('local')->put($path, $contents);
+
+        return $path;
     }
 
     private function seedFees($classes): void

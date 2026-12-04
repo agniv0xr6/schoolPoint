@@ -8,7 +8,10 @@
             <h1>{{ __('messages.teachers') }}</h1>
             <p>{{ __('messages.teacher_list_help') }}</p>
         </div>
-        <a class="btn btn-primary" href="{{ route('teachers.create') }}"><i class="bi bi-plus-lg me-1"></i>{{ __('messages.add_teacher') }}</a>
+                <div class="d-flex flex-wrap gap-2">
+            <a class="btn btn-outline-secondary" href="{{ route('teachers.id-cards') }}"><i class="bi bi-credit-card me-1"></i>{{ __('messages.print_id_cards') }}</a>
+            <a class="btn btn-primary" href="{{ route('teachers.create') }}"><i class="bi bi-plus-lg me-1"></i>{{ __('messages.add_teacher') }}</a>
+        </div>
     </div>
 
     <div class="dashboard-card mb-3">
@@ -77,6 +80,9 @@
                                 <span class="badge {{ $teacher->status === 'active' ? 'bg-success' : 'bg-secondary' }}">
                                     {{ $teacher->status === 'active' ? __('messages.active') : __('messages.inactive') }}
                                 </span>
+                                @if(\App\Support\IdCardEligibility::teacherMissing($teacher))
+                                    <span class="badge bg-warning ms-1">{{ __('messages.incomplete') }}</span>
+                                @endif
                             </td>
                             <td data-label="{{ __('messages.actions') }}" class="text-end">
                                 <a class="btn btn-sm btn-outline-primary" href="{{ route('teachers.show', $teacher) }}"><i class="bi bi-eye"></i> {{ __('messages.view') }}</a>

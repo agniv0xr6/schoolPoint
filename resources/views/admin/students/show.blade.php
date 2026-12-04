@@ -3,17 +3,32 @@
 @section('title', __('messages.student_profile'))
 
 @section('content')
+    @php($cardMissing = \App\Support\IdCardEligibility::studentMissing($student))
     <div class="dashboard-heading">
         <div>
             <h1>{{ $student->name }}</h1>
             <p>{{ $student->student_id }} &middot; {{ $student->schoolClass?->name ?? '-' }}</p>
         </div>
         <div class="d-flex flex-wrap gap-2">
-            <a class="btn btn-primary" href="{{ route('students.edit', $student) }}"><i class="bi bi-pencil me-1"></i>{{ __('messages.edit') }}</a>
+            @if($cardMissing)
+                <button class="btn btn-outline-secondary" type="button" disabled><i class="bi bi-credit-card me-1"></i>{{ __('messages.generate_id_card') }}</button>
+            @else
+                <a class="btn btn-primary" href="{{ route('students.id-card', $student) }}"><i class="bi bi-credit-card me-1"></i>{{ __('messages.generate_id_card') }}</a>
+            @endif
+            <a class="btn btn-outline-primary" href="{{ route('students.edit', $student) }}"><i class="bi bi-pencil me-1"></i>{{ __('messages.edit') }}</a>
             <a class="btn btn-outline-primary" href="{{ route('students.move-class', $student) }}"><i class="bi bi-arrow-left-right me-1"></i>{{ __('messages.move_class') }}</a>
             <a class="btn btn-outline-secondary" href="{{ route('students.index') }}">{{ __('messages.back') }}</a>
         </div>
     </div>
+
+    @if($cardMissing)
+        <div class="dashboard-card mb-3">
+            <div class="dashboard-card-head"><h2>{{ __('messages.card_missing') }}</h2></div>
+            <ul class="mb-0 text-muted small">
+                @foreach($cardMissing as $item)<li>{{ $item }}</li>@endforeach
+            </ul>
+        </div>
+    @endif
 
     <div class="row g-3">
         <div class="col-lg-4">
@@ -57,6 +72,8 @@
                     <dd class="col-8 text-end">{{ $student->gender ?: '-' }}</dd>
                     <dt class="col-4">{{ __('messages.date_of_birth') }}</dt>
                     <dd class="col-8 text-end">{{ $student->date_of_birth?->format('j M Y') ?? '-' }}</dd>
+                    <dt class="col-4">{{ __('messages.address') }}</dt>
+                    <dd class="col-8 text-end">{{ $student->address ?: '-' }}</dd>
                 </dl>
             </div>
 

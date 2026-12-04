@@ -3,16 +3,38 @@
 @section('title', __('messages.teacher_profile'))
 
 @section('content')
+    @php($cardMissing = \App\Support\IdCardEligibility::teacherMissing($teacher))
     <div class="dashboard-heading">
         <div>
             <h1>{{ $teacher->user->name }}</h1>
             <p>{{ __('messages.teacher_profile') }} &middot; {{ $teacher->user->username }}</p>
         </div>
         <div class="d-flex flex-wrap gap-2">
-            <a class="btn btn-primary" href="{{ route('teachers.edit', $teacher) }}"><i class="bi bi-pencil me-1"></i>{{ __('messages.edit') }}</a>
+            @if($cardMissing)
+                <button class="btn btn-outline-secondary" type="button" disabled><i class="bi bi-credit-card me-1"></i>{{ __('messages.generate_id_card') }}</button>
+            @else
+                <a class="btn btn-primary" href="{{ route('teachers.id-card', $teacher) }}"><i class="bi bi-credit-card me-1"></i>{{ __('messages.generate_id_card') }}</a>
+            @endif
+            <a class="btn btn-outline-primary" href="{{ route('teachers.edit', $teacher) }}"><i class="bi bi-pencil me-1"></i>{{ __('messages.edit') }}</a>
             <a class="btn btn-outline-secondary" href="{{ route('teachers.index') }}">{{ __('messages.back') }}</a>
         </div>
     </div>
+
+    @if(session('teacher_credentials'))
+        <div class="alert alert-success d-flex flex-wrap justify-content-between align-items-center gap-2">
+            <div>{{ __('messages.temporary_password') }}: <strong>{{ session('teacher_credentials.password') }}</strong></div>
+            <a class="btn btn-sm btn-outline-primary" href="{{ route('teachers.slip') }}">{{ __('messages.password_slip') }}</a>
+        </div>
+    @endif
+
+    @if($cardMissing)
+        <div class="dashboard-card mb-3">
+            <div class="dashboard-card-head"><h2>{{ __('messages.card_missing') }}</h2></div>
+            <ul class="mb-0 text-muted small">
+                @foreach($cardMissing as $item)<li>{{ $item }}</li>@endforeach
+            </ul>
+        </div>
+    @endif
 
     <div class="row g-3">
         <div class="col-lg-4">
@@ -25,6 +47,8 @@
                     @endif
                 </div>
                 <dl class="row mb-0">
+                    <dt class="col-5">{{ __('messages.teacher_id') }}</dt>
+                    <dd class="col-7 text-end"><code>{{ $teacher->teacher_id ?: '-' }}</code></dd>
                     <dt class="col-5">{{ __('messages.teacher_username') }}</dt>
                     <dd class="col-7 text-end">{{ $teacher->user->username }}</dd>
                     <dt class="col-5">{{ __('messages.phone') }}</dt>

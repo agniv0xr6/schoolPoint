@@ -66,7 +66,14 @@
         <div class="sidebar-backdrop" data-bs-toggle="collapse" data-bs-target="#appSidebar" aria-hidden="true"></div>
         <main class="app-main">
             @if(session('status'))
-                <div class="alert alert-success">{{ session('status') }}</div>
+                <div class="alert alert-success d-flex flex-wrap justify-content-between align-items-center gap-2">
+                    <span>{{ session('status') }}</span>
+                    @if(session('status_action'))
+                        <a class="btn btn-sm btn-primary" href="{{ session('status_action.url') }}">
+                            <i class="bi bi-credit-card me-1"></i>{{ session('status_action.label') }}
+                        </a>
+                    @endif
+                </div>
             @endif
             @if(session('error'))
                 <div class="alert alert-danger">{{ session('error') }}</div>

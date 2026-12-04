@@ -9,6 +9,7 @@ use App\Http\Requests\Admin\StudentRequest;
 use App\Models\SchoolClass;
 use App\Models\Student;
 use App\Support\Audit;
+use App\Support\IdCardEligibility;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Validation\Rule;
@@ -66,7 +67,16 @@ class StudentController extends Controller
 
         $student = $action->handle($data);
 
-        return redirect()->route('students.show', $student)->with('status', __('messages.student_created'));
+        $status = ['status' => __('messages.student_created')];
+
+        if (IdCardEligibility::studentMissing($student) === []) {
+            $status['status_action'] = [
+                'label' => __('messages.generate_id_card'),
+                'url' => route('students.id-card', $student),
+            ];
+        }
+
+        return redirect()->route('students.show', $student)->with($status);
     }
 
     public function show(Student $student)
