@@ -228,7 +228,7 @@ Students and guardians do not have logins.
 
 A student is a record with:
 
-- generated ID (`PREFIX-T-NNNN`, where T is the type letter)
+- generated ID (`PREFIX-T-NN`, where T is the type letter)
 - optional admission number, admission date and old admission number
 - guardian name
 - guardian phone
@@ -435,7 +435,7 @@ No hard deletes.
 |---|---|---|
 | `id` | bigint unsigned | primary key |
 | `user_id` | bigint unsigned | unique, FK → `users.id` |
-| `teacher_id` | string nullable | unique, generated `PREFIX-T-NNNN` |
+| `teacher_id` | string nullable | unique, generated `PREFIX-T-NN` |
 | `id_type` | char(1) nullable | `T` for teachers |
 | `id_sequence` | integer unsigned nullable | per-type sequence |
 | `employee_number` | string nullable | unique when present |
@@ -468,7 +468,7 @@ No hard deletes. Set `status = inactive`.
 | Column | Type | Rules |
 |---|---|---|
 | `id` | bigint unsigned | primary key |
-| `student_id` | string | unique, generated `PREFIX-S-NNNN` |
+| `student_id` | string | unique, generated `PREFIX-S-NN` |
 | `id_type` | char(1) nullable | `S` for students |
 | `id_sequence` | integer unsigned nullable | per-type sequence |
 | `admission_number` | string nullable | unique when present |
@@ -525,7 +525,8 @@ ID generation (`App\Support\IdNumber`):
 2. `INSERT OR IGNORE` the per-type counter row.
 3. `SELECT ... FOR UPDATE` that row.
 4. Increment `last_sequence`.
-5. Format `{PREFIX}-{TYPE}-{SEQUENCE}` with four digits (longer if needed).
+5. Format `{PREFIX}-{TYPE}-{SEQUENCE}` with at least two digits (longer as the
+   counter grows: `01` … `99`, then `100`).
 6. Insert the record; `student_id` / `teacher_id` and `(id_type, id_sequence)`
    are the final uniqueness guards.
 7. Commit.
@@ -533,9 +534,9 @@ ID generation (`App\Support\IdNumber`):
 Example:
 
 ```text
-RA-S-0031
-RA-T-0004
-RA-E-10000
+RA-S-01
+RA-T-04
+RA-E-100
 ```
 
 ### 6.5 `school_classes`

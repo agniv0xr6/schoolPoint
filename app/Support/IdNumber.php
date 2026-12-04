@@ -37,7 +37,7 @@ final class IdNumber
             $prefix = Setting::get('student_id_prefix', 'SP');
 
             return [
-                'id' => sprintf('%s-%s-%04d', $prefix, $type->value, $sequence),
+                'id' => sprintf('%s-%s-%02d', $prefix, $type->value, $sequence),
                 'sequence' => $sequence,
             ];
         });

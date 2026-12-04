@@ -51,7 +51,7 @@ class IdCardTest extends TestCase
         $response = $this->actingAs($this->admin())->get(route('students.id-card', $student));
 
         $response->assertSuccessful()
-            ->assertSee('RA-S-0001')
+            ->assertSee('RA-S-01')
             ->assertSee('STUDENT')
             ->assertSee('Joined')
             ->assertSee('data:image/svg+xml;base64', false);
@@ -77,7 +77,7 @@ class IdCardTest extends TestCase
         $teacherUser = User::factory()->create(['role' => 'teacher', 'username' => 'teacher1']);
         $teacher = Teacher::create([
             'user_id' => $teacherUser->id,
-            'teacher_id' => 'RA-T-0001',
+            'teacher_id' => 'RA-T-01',
             'id_type' => 'T',
             'id_sequence' => 1,
             'phone' => '0611000001',
@@ -87,7 +87,7 @@ class IdCardTest extends TestCase
 
         $this->actingAs($admin)->get(route('teachers.id-card', $teacher))
             ->assertSuccessful()
-            ->assertSee('RA-T-0001')
+            ->assertSee('RA-T-01')
             ->assertSee('TEACHER');
 
         $this->actingAs($teacherUser)->get(route('teachers.id-card', $teacher))->assertForbidden();

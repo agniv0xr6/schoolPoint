@@ -42,22 +42,22 @@ class IdNumberTest extends TestCase
             ])->assertRedirect();
         }
 
-        $this->assertSame(['RA-S-0001'], Student::pluck('student_id')->all());
-        $this->assertSame(['RA-T-0001', 'RA-T-0002'], Teacher::orderBy('id')->pluck('teacher_id')->all());
+        $this->assertSame(['RA-S-01'], Student::pluck('student_id')->all());
+        $this->assertSame(['RA-T-01', 'RA-T-02'], Teacher::orderBy('id')->pluck('teacher_id')->all());
         $this->assertSame('S', Student::firstOrFail()->id_type);
         $this->assertSame('T', Teacher::firstOrFail()->id_type);
     }
 
     #[Test]
-    public function employee_and_administration_types_are_reserved_and_numbers_grow_past_four_digits(): void
+    public function employee_and_administration_types_are_reserved_and_numbers_grow_past_two_digits(): void
     {
         $this->assertSame(['S', 'T', 'E', 'A'], array_column(IdType::cases(), 'value'));
 
         DB::table('id_counters')->insertOrIgnore([
-            'type' => 'E', 'last_sequence' => 9999, 'created_at' => now(), 'updated_at' => now(),
+            'type' => 'E', 'last_sequence' => 99, 'created_at' => now(), 'updated_at' => now(),
         ]);
 
-        $this->assertSame('RA-E-10000', IdNumber::allocate(IdType::Employee)['id']);
-        $this->assertSame('RA-A-0001', IdNumber::allocate(IdType::Administration)['id']);
+        $this->assertSame('RA-E-100', IdNumber::allocate(IdType::Employee)['id']);
+        $this->assertSame('RA-A-01', IdNumber::allocate(IdType::Administration)['id']);
     }
 }
