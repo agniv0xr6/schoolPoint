@@ -47,7 +47,7 @@
             </div>
 
             <div class="analytics-value mb-0">{{ $report['attendance']['percentage'] }}%</div>
-            <div class="analytics-meta mb-3">{{ __('messages.this_month_so_far') }} &middot; {{ $report['school_days'] }} {{ __('messages.school_days_lc') }}</div>
+            <div class="analytics-meta mb-3">{{ $period->display() }} &middot; {{ $report['school_days'] }} {{ __('messages.school_days_lc') }}</div>
 
             @include('admin.reports.partials.attendance-bar', ['attendance' => $report['attendance']])
         </div>

@@ -26,21 +26,21 @@
         <div class="dashboard-card report-kpi h-100">
             <span class="analytics-label">{{ __('messages.report_fees_billed') }}</span>
             <span class="analytics-value">{{ $primary ? \App\Support\Money::format($report['fees_billed'][$primary] ?? '0.00', $primary) : '—' }}</span>
-            <span class="analytics-meta">{{ $primary ?? __('messages.report_no_fees_in_range') }}</span>
+            <span class="analytics-meta">{{ $period->display() }}</span>
         </div>
     </div>
     <div class="col-6 col-lg-3">
         <div class="dashboard-card report-kpi h-100">
             <span class="analytics-label">{{ __('messages.report_payments_in_range') }}</span>
             <span class="analytics-value">{{ $primary ? \App\Support\Money::format($report['fees_paid'][$primary] ?? '0.00', $primary) : '—' }}</span>
-            <span class="analytics-meta">{{ $primary ?? __('messages.report_no_fees_in_range') }}</span>
+            <span class="analytics-meta">{{ $period->display() }}</span>
         </div>
     </div>
     <div class="col-6 col-lg-3">
         <div class="dashboard-card report-kpi h-100">
             <span class="analytics-label">{{ __('messages.report_balance_now') }}</span>
             <span class="analytics-value">{{ $primary ? \App\Support\Money::format($report['balance'][$primary] ?? '0.00', $primary) : '—' }}</span>
-            <span class="analytics-meta">{{ $primary ?? __('messages.report_no_fees_in_range') }}</span>
+            <span class="analytics-meta">{{ __('messages.balance_across_open') }}</span>
         </div>
     </div>
 </div>
@@ -121,7 +121,8 @@
     </div>
 
     <p class="analytics-meta mt-3 mb-0">
-        {{ __('messages.days_marked_of', ['marked' => $marked, 'total' => $attendance['school_days']]) }}
+        {{ __('messages.recorded_marks', ['count' => $marked]) }}
+        &middot; {{ $attendance['school_days'] }} {{ __('messages.school_days_lc') }}
         &middot; {{ $period->display() }}
     </p>
 </div>

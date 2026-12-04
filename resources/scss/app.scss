@@ -1938,6 +1938,13 @@ code {
     }
 }
 
+// Subject lists run long — let them wrap onto a second line instead of
+// truncating with an ellipsis.
+.id-card-teacher .id-card-line strong {
+    white-space: normal;
+    text-align: right;
+}
+
 .id-card-reverse {
     justify-content: flex-start;
 }
