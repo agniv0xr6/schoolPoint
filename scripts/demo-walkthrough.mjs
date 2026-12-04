@@ -319,7 +319,12 @@ try {
 
     await step('admin dashboard shows attendance strip after marking', async () => {
         await go('/dashboard');
-        await expectText('Not marked');
+        const body = await bodyText();
+        // On a weekend the dashboard correctly says there is no school; keep the
+        // walkthrough usable on any day of the week.
+        if (!body.includes('Not marked') && !body.includes('not a school day')) {
+            throw new Error('dashboard did not show the attendance strip or the non-school-day state');
+        }
         await shot('admin-13-dashboard-after-marking');
     });
 
