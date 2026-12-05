@@ -159,6 +159,21 @@ class TeacherController extends Controller
         return back()->with('status', __('messages.photo_saved'));
     }
 
+    public function destroyPhoto(Teacher $teacher)
+    {
+        $this->authorize('update', $teacher);
+
+        if ($teacher->photo_path) {
+            Storage::disk('local')->delete($teacher->photo_path);
+        }
+
+        $teacher->update(['photo_path' => null]);
+
+        Audit::record('teachers.photo_removed', 'Teacher photo removed.', ['teacher_id' => $teacher->id]);
+
+        return back()->with('status', __('messages.photo_removed'));
+    }
+
     public function resetPassword(Teacher $teacher, ResetTeacherPasswordAction $action)
     {
         $this->authorize('update', $teacher);

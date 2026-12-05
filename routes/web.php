@@ -55,6 +55,7 @@ Route::middleware(['auth', 'password.changed'])->group(function () {
         Route::post('/students/import/store', [StudentImportController::class, 'import'])->name('students.import.store');
         Route::get('/students/{student}/id-card', [IdCardController::class, 'student'])->name('students.id-card');
         Route::post('/students/{student}/photo', [StudentController::class, 'updatePhoto'])->name('students.photo');
+        Route::delete('/students/{student}/photo', [StudentController::class, 'destroyPhoto'])->name('students.photo.destroy');
         Route::get('/students/{student}/move-class', [StudentController::class, 'moveClassForm'])->name('students.move-class');
         Route::post('/students/{student}/move-class', [StudentController::class, 'moveClass'])->name('students.move-class.update');
         Route::post('/students/{student}/status', [StudentController::class, 'changeStatus'])->name('students.status');
@@ -63,6 +64,7 @@ Route::middleware(['auth', 'password.changed'])->group(function () {
         Route::get('/teachers/id-cards', [IdCardController::class, 'teacherSheet'])->name('teachers.id-cards');
         Route::get('/teachers/{teacher}/id-card', [IdCardController::class, 'teacher'])->name('teachers.id-card');
         Route::post('/teachers/{teacher}/photo', [TeacherController::class, 'updatePhoto'])->name('teachers.photo');
+        Route::delete('/teachers/{teacher}/photo', [TeacherController::class, 'destroyPhoto'])->name('teachers.photo.destroy');
         Route::get('/teachers/slip', [TeacherController::class, 'slip'])->name('teachers.slip');
         Route::post('/teachers/{teacher}/reset-password', [TeacherController::class, 'resetPassword'])->name('teachers.reset-password');
         Route::post('/teachers/{teacher}/deactivate', [TeacherController::class, 'deactivate'])->name('teachers.deactivate');

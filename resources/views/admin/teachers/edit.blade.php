@@ -41,7 +41,7 @@
                     @if($teacher->photo_path)
                         <div class="mb-2"><img src="{{ route('photos.teachers.show', $teacher) }}" alt="" width="56" height="56" style="object-fit: cover; border-radius: 50%;"></div>
                     @endif
-                    <input class="form-control @error('photo') is-invalid @enderror" id="photo" name="photo" type="file" accept="image/*" capture="environment" data-photo-preview="#photo-preview">
+                    <input class="form-control @error('photo') is-invalid @enderror" id="photo" name="photo" type="file" accept="image/*" data-photo-preview="#photo-preview">
                     <img id="photo-preview" alt="{{ __('messages.photo_preview') }}" hidden style="width: 72px; height: 72px; object-fit: cover; border-radius: 12px; margin-top: 0.5rem;">
                     @error('photo')<span class="invalid-feedback">{{ $message }}</span>@enderror
                 </div>

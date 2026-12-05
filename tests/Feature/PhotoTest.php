@@ -184,6 +184,44 @@ class PhotoTest extends TestCase
     }
 
     #[Test]
+    public function an_admin_can_remove_a_student_or_teacher_photo(): void
+    {
+        $admin = $this->admin();
+        $class = SchoolClass::create(['name' => 'Class 1', 'status' => 'active']);
+        $student = Student::create([
+            'student_id' => 'SP-2026-000003',
+            'first_name' => 'Amina',
+            'last_name' => 'Yusuf',
+            'guardian_name' => 'Hodan',
+            'guardian_phone' => '0612345678',
+            'class_id' => $class->id,
+            'status' => 'active',
+            'student_year' => 2026,
+            'student_sequence' => 3,
+            'photo_path' => 'photos/students/remove-me.jpg',
+        ]);
+        Storage::disk('local')->put($student->photo_path, 'fake');
+
+        $this->actingAs($admin)->delete(route('students.photo.destroy', $student))->assertRedirect();
+
+        $student->refresh();
+        $this->assertNull($student->photo_path);
+        $this->assertFalse(Storage::disk('local')->exists('photos/students/remove-me.jpg'));
+        $this->assertDatabaseHas('audit_logs', ['action' => 'students.photo_removed']);
+
+        $teacher = $this->teacher();
+        $teacher->update(['photo_path' => 'photos/teachers/remove-me.jpg']);
+        Storage::disk('local')->put($teacher->photo_path, 'fake');
+
+        $this->actingAs($admin)->delete(route('teachers.photo.destroy', $teacher))->assertRedirect();
+
+        $teacher->refresh();
+        $this->assertNull($teacher->photo_path);
+        $this->assertFalse(Storage::disk('local')->exists('photos/teachers/remove-me.jpg'));
+        $this->assertDatabaseHas('audit_logs', ['action' => 'teachers.photo_removed']);
+    }
+
+    #[Test]
     public function teachers_cannot_upload_photos(): void
     {
         $teacher = $this->teacher();
@@ -207,6 +245,9 @@ class PhotoTest extends TestCase
         $this->actingAs($teacher->user)->post(route('teachers.photo', $teacher), [
             'photo' => UploadedFile::fake()->image('teacher.jpg'),
         ])->assertForbidden();
+
+        $this->actingAs($teacher->user)->delete(route('students.photo.destroy', $student))->assertForbidden();
+        $this->actingAs($teacher->user)->delete(route('teachers.photo.destroy', $teacher))->assertForbidden();
     }
 
     #[Test]

@@ -138,6 +138,21 @@ class StudentController extends Controller
         return back()->with('status', __('messages.photo_saved'));
     }
 
+    public function destroyPhoto(Student $student)
+    {
+        $this->authorize('update', $student);
+
+        if ($student->photo_path) {
+            Storage::disk('local')->delete($student->photo_path);
+        }
+
+        $student->update(['photo_path' => null]);
+
+        Audit::record('students.photo_removed', 'Student photo removed.', ['student_id' => $student->student_id]);
+
+        return back()->with('status', __('messages.photo_removed'));
+    }
+
     public function moveClassForm(Student $student)
     {
         $this->authorize('update', $student);

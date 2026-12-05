@@ -38,7 +38,7 @@
                 </div>
                 <div class="col-12">
                     <label class="form-label" for="photo">{{ __('messages.photo') }}</label>
-                    <input class="form-control @error('photo') is-invalid @enderror" id="photo" name="photo" type="file" accept="image/*" capture="environment" data-photo-preview="#photo-preview">
+                    <input class="form-control @error('photo') is-invalid @enderror" id="photo" name="photo" type="file" accept="image/*" data-photo-preview="#photo-preview">
                     <img id="photo-preview" alt="{{ __('messages.photo_preview') }}" hidden style="width: 72px; height: 72px; object-fit: cover; border-radius: 12px; margin-top: 0.5rem;">
                     @error('photo')<span class="invalid-feedback">{{ $message }}</span>@enderror
                 </div>

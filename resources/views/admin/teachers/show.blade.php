@@ -50,14 +50,26 @@
                 <form method="POST" action="{{ route('teachers.photo', $teacher) }}" enctype="multipart/form-data" class="photo-upload">
                     @csrf
                     <label class="form-label" for="teacher-photo">{{ $teacher->photo_path ? __('messages.change_photo') : __('messages.upload_photo') }}</label>
-                    <input class="form-control @error('photo') is-invalid @enderror" id="teacher-photo" name="photo"
-                           type="file" accept="image/*" capture="environment"
-                           data-photo-preview="#teacher-photo-preview" required>
-                    @error('photo')<span class="invalid-feedback">{{ $message }}</span>@enderror
+                    <input class="visually-hidden" id="teacher-photo" name="photo"
+                           type="file" accept="image/*"
+                           data-photo-preview="#teacher-photo-preview">
+                    <div class="photo-picker">
+                        <button class="btn btn-outline-secondary btn-sm" type="button" data-photo-pick="#teacher-photo" data-capture="library"><i class="bi bi-image me-1"></i>{{ __('messages.choose_photo') }}</button>
+                        <button class="btn btn-outline-secondary btn-sm" type="button" data-photo-pick="#teacher-photo" data-capture="camera"><i class="bi bi-camera me-1"></i>{{ __('messages.take_photo') }}</button>
+                    </div>
+                    @error('photo')<div class="invalid-feedback d-block">{{ $message }}</div>@enderror
                     <img id="teacher-photo-preview" class="profile-photo-preview" alt="{{ __('messages.photo_preview') }}" hidden>
                     <div class="form-text">{{ __('messages.photo_card_help') }}</div>
                     <button class="btn btn-outline-primary btn-sm mt-2" type="submit"><i class="bi bi-upload me-1"></i>{{ __('messages.save_photo') }}</button>
                 </form>
+                @if($teacher->photo_path)
+                    <form method="POST" action="{{ route('teachers.photo.destroy', $teacher) }}" class="mt-2"
+                          onsubmit="return confirm('{{ __('messages.remove_photo_confirm') }}')">
+                        @csrf
+                        @method('DELETE')
+                        <button class="btn btn-outline-danger btn-sm" type="submit"><i class="bi bi-trash me-1"></i>{{ __('messages.remove_photo') }}</button>
+                    </form>
+                @endif
                 <dl class="row mb-0 profile-details">
                     <dt class="col-5">{{ __('messages.teacher_id') }}</dt>
                     <dd class="col-7 text-end"><code>{{ $teacher->teacher_id ?: '-' }}</code></dd>

@@ -523,6 +523,12 @@ code {
     border-top: 1px solid $line-soft;
 }
 
+.photo-picker {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+}
+
 .profile-photo-preview {
     display: block;
     width: 112px;

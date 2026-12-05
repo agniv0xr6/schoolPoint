@@ -3,7 +3,7 @@
 Prepared 2026-12-03. Refreshed 2026-12-04 after the revision round (ID
 numbers, portrait ID cards, the design-token pass and the reports landing).
 All 35 browser walkthrough steps pass with zero console errors; test suite:
-**131 tests, 130 passed, 1 skipped** (MySQL-only skip).
+**132 tests, 131 passed, 1 skipped** (MySQL-only skip).
 
 ## Start
 
@@ -33,10 +33,11 @@ today's attendance strip with a "not marked yet" state, fee snapshot
 **People**, **School**, **Reports**.
 
 **2. Students** — list, search "Ali", open a profile (guardian, class, fees).
-Show the photo upload on the profile: choose a file or take a photo, save,
-and it appears on the ID card. Mention move class, status change and CSV
-import preview. On a phone, tables scroll sideways and the sidebar opens from
-the menu button.
+Show the photo upload on the profile: choose a file from the device or take a
+photo with the camera, save, and it appears on the ID card. If the photo is
+wrong, Remove photo clears it and the card asks for a new one. Mention move
+class, status change and CSV import preview. On a phone, tables scroll
+sideways and the sidebar opens from the menu button.
 
 **3. Take attendance live** — dashboard → *Take attendance*: mark Class 1
 present, save, print/CSV options. Return to the dashboard: the strip now shows
@@ -99,4 +100,4 @@ The demo walkthrough script's expected text was updated to match.
 - `node scripts/demo-walkthrough.mjs` — re-runs the whole click-through
   (server must be running; run `reset-demo.sh` afterwards to discard its
   test mutations).
-- `php artisan test` — 131 tests green (130 passed, 1 MySQL-only skip).
+- `php artisan test` — 132 tests green (131 passed, 1 MySQL-only skip).

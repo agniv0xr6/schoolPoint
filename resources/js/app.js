@@ -19,3 +19,22 @@ document.addEventListener('change', (event) => {
         preview.hidden = false;
     }
 });
+
+// Photo picker buttons: one opens the gallery/file picker, one opens the
+// camera on phones. Setting capture just before the click is the only way to
+// offer both from a single file input.
+document.addEventListener('click', (event) => {
+    const button = event.target.closest('[data-photo-pick]');
+    if (!button) return;
+
+    const input = document.querySelector(button.dataset.photoPick);
+    if (!(input instanceof HTMLInputElement) || input.type !== 'file') return;
+
+    if (button.dataset.capture === 'camera') {
+        input.setAttribute('capture', 'environment');
+    } else {
+        input.removeAttribute('capture');
+    }
+
+    input.click();
+});
