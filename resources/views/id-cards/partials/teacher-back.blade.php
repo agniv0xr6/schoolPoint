@@ -21,7 +21,6 @@
     </div>
 
     <div class="id-card-back-footer">
-        <span>{{ __('messages.issued') }} <strong>{{ $issued }}</strong></span>
         <span class="id-card-expiry" data-expires="{{ $expires }}">{{ __('messages.card_expires', ['date' => $expires]) }}</span>
     </div>
 </div>
