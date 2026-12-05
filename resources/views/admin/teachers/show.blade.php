@@ -39,14 +39,26 @@
     <div class="row g-3">
         <div class="col-lg-4">
             <div class="dashboard-card h-100">
-                <div class="text-center mb-3">
+                <div class="text-center mb-3" id="photo">
                     @if($teacher->photo_path)
-                        <img src="{{ route('photos.teachers.show', $teacher) }}" alt="{{ $teacher->user->name }}" width="96" height="96" style="object-fit: cover; border-radius: 50%;">
+                        <img class="profile-photo profile-photo--sm" src="{{ route('photos.teachers.show', $teacher) }}" alt="{{ $teacher->user->name }}">
                     @else
-                        <span class="user-avatar" style="width: 96px; height: 96px; font-size: 2rem;"><i class="bi bi-person"></i></span>
+                        <span class="profile-photo profile-photo--sm profile-photo--empty"><i class="bi bi-person"></i></span>
                     @endif
                 </div>
-                <dl class="row mb-0">
+
+                <form method="POST" action="{{ route('teachers.photo', $teacher) }}" enctype="multipart/form-data" class="photo-upload">
+                    @csrf
+                    <label class="form-label" for="teacher-photo">{{ $teacher->photo_path ? __('messages.change_photo') : __('messages.upload_photo') }}</label>
+                    <input class="form-control @error('photo') is-invalid @enderror" id="teacher-photo" name="photo"
+                           type="file" accept="image/*" capture="environment"
+                           data-photo-preview="#teacher-photo-preview" required>
+                    @error('photo')<span class="invalid-feedback">{{ $message }}</span>@enderror
+                    <img id="teacher-photo-preview" class="profile-photo-preview" alt="{{ __('messages.photo_preview') }}" hidden>
+                    <div class="form-text">{{ __('messages.photo_card_help') }}</div>
+                    <button class="btn btn-outline-primary btn-sm mt-2" type="submit"><i class="bi bi-upload me-1"></i>{{ __('messages.save_photo') }}</button>
+                </form>
+                <dl class="row mb-0 profile-details">
                     <dt class="col-5">{{ __('messages.teacher_id') }}</dt>
                     <dd class="col-7 text-end"><code>{{ $teacher->teacher_id ?: '-' }}</code></dd>
                     <dt class="col-5">{{ __('messages.teacher_username') }}</dt>
@@ -106,7 +118,7 @@
                     @if($teacher->classSubjects->isNotEmpty())
                         <h3 class="h6">{{ __('messages.subject_teacher_of') }}</h3>
                         <div class="table-responsive">
-                            <table class="table table-sm data-table">
+                            <table class="table table-sm data-table report-table mb-0">
                                 <thead><tr><th>{{ __('messages.class_name') }}</th><th>{{ __('messages.subject') }}</th></tr></thead>
                                 <tbody>
                                 @foreach($teacher->classSubjects as $assignment)

@@ -497,6 +497,72 @@ code {
     white-space: nowrap;
 }
 
+.profile-photo {
+    display: inline-grid;
+    place-items: center;
+    width: 112px;
+    height: 112px;
+    overflow: hidden;
+    border: 3px solid #fff;
+    border-radius: 50%;
+    background: $sp-blue-soft;
+    box-shadow: 0 0 0 1px $line, $box-shadow-sm;
+    color: $sp-blue-dark;
+    font-size: 2.3rem;
+    object-fit: cover;
+}
+
+.profile-photo--sm {
+    width: 96px;
+    height: 96px;
+    font-size: 2rem;
+}
+
+.photo-upload {
+    padding-top: 0.9rem;
+    border-top: 1px solid $line-soft;
+}
+
+.profile-photo-preview {
+    display: block;
+    width: 112px;
+    height: 112px;
+    margin-top: 0.6rem;
+    border: 1px solid $line;
+    border-radius: 14px;
+    object-fit: cover;
+}
+
+.profile-photo-preview[hidden] {
+    display: none;
+}
+
+.profile-details {
+    dt {
+        color: $ink-500;
+        font-weight: 500;
+        white-space: nowrap;
+    }
+
+    dd {
+        color: $ink-900;
+        font-weight: 600;
+    }
+
+    dt,
+    dd {
+        margin: 0;
+        padding: 0.45rem 0;
+        border-bottom: 1px solid $line-soft;
+        font-size: 0.84rem;
+    }
+
+    dt:nth-last-of-type(1),
+    dd:nth-last-of-type(1) {
+        border-bottom: 0;
+    }
+}
+
 .icon-btn {
     display: inline-grid;
     place-items: center;

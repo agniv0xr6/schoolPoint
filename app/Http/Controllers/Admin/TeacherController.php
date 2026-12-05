@@ -138,6 +138,27 @@ class TeacherController extends Controller
         return redirect()->route('teachers.show', $teacher)->with('status', __('messages.teacher_updated'));
     }
 
+    public function updatePhoto(Request $request, Teacher $teacher, StorePhotoAction $photoAction)
+    {
+        $this->authorize('update', $teacher);
+
+        $request->validate([
+            'photo' => ['required', 'image', 'mimes:jpg,jpeg,png,webp', 'max:2048'],
+        ]);
+
+        if ($teacher->photo_path) {
+            Storage::disk('local')->delete($teacher->photo_path);
+        }
+
+        $teacher->update([
+            'photo_path' => $photoAction->handle($request->file('photo'), 'photos/teachers'),
+        ]);
+
+        Audit::record('teachers.photo_updated', 'Teacher photo updated.', ['teacher_id' => $teacher->id]);
+
+        return back()->with('status', __('messages.photo_saved'));
+    }
+
     public function resetPassword(Teacher $teacher, ResetTeacherPasswordAction $action)
     {
         $this->authorize('update', $teacher);

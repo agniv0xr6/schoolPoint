@@ -117,6 +117,27 @@ class StudentController extends Controller
         return redirect()->route('students.show', $student)->with('status', __('messages.student_updated'));
     }
 
+    public function updatePhoto(Request $request, Student $student, StorePhotoAction $photoAction)
+    {
+        $this->authorize('update', $student);
+
+        $request->validate([
+            'photo' => ['required', 'image', 'mimes:jpg,jpeg,png,webp', 'max:2048'],
+        ]);
+
+        if ($student->photo_path) {
+            Storage::disk('local')->delete($student->photo_path);
+        }
+
+        $student->update([
+            'photo_path' => $photoAction->handle($request->file('photo'), 'photos/students'),
+        ]);
+
+        Audit::record('students.photo_updated', 'Student photo updated.', ['student_id' => $student->student_id]);
+
+        return back()->with('status', __('messages.photo_saved'));
+    }
+
     public function moveClassForm(Student $student)
     {
         $this->authorize('update', $student);

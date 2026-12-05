@@ -29,6 +29,7 @@
                 <label class="form-label small mb-1" for="card-expiry">{{ __('messages.card_valid_until') }}</label>
                 <input class="form-control form-control-sm" id="card-expiry" type="date" value="{{ $expiryIso }}">
             </div>
+            <a class="btn btn-outline-secondary text-nowrap" href="{{ route('teachers.show', $teacher) }}#photo"><i class="bi bi-camera me-1"></i>{{ __('messages.change_photo') }}</a>
             <button class="btn btn-primary text-nowrap" type="button" onclick="window.print()"><i class="bi bi-printer me-1"></i>{{ __('messages.print') }}</button>
         </div>
     </div>

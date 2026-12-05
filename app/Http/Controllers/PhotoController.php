@@ -14,7 +14,7 @@ class PhotoController extends Controller
         abort_unless($student->photo_path, 404);
 
         $response = Storage::disk('local')->response($student->photo_path);
-        $response->headers->set('Cache-Control', 'private, max-age=3600');
+        $response->headers->set('Cache-Control', 'private, no-cache, max-age=0, must-revalidate');
 
         return $response;
     }
@@ -25,7 +25,7 @@ class PhotoController extends Controller
         abort_unless($teacher->photo_path, 404);
 
         $response = Storage::disk('local')->response($teacher->photo_path);
-        $response->headers->set('Cache-Control', 'private, max-age=3600');
+        $response->headers->set('Cache-Control', 'private, no-cache, max-age=0, must-revalidate');
 
         return $response;
     }

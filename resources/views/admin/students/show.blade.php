@@ -33,19 +33,32 @@
     <div class="row g-3">
         <div class="col-lg-4">
             <div class="dashboard-card h-100">
-                <div class="text-center mb-3">
+                <div class="text-center mb-3" id="photo">
                     @if($student->photo_path)
-                        <img src="{{ route('photos.students.show', $student) }}" alt="{{ $student->name }}" width="112" height="112" style="object-fit: cover; border-radius: 50%;">
+                        <img class="profile-photo" src="{{ route('photos.students.show', $student) }}" alt="{{ $student->name }}">
                     @else
-                        <span class="user-avatar" style="width: 112px; height: 112px; font-size: 2.3rem;"><i class="bi bi-person"></i></span>
+                        <span class="profile-photo profile-photo--empty"><i class="bi bi-person"></i></span>
                     @endif
                 </div>
+
                 <div class="text-center mb-3">
                     <span class="badge {{ $student->status === 'active' ? 'bg-success' : ($student->status === 'graduated' ? 'bg-primary' : 'bg-secondary') }}">
                         {{ __('messages.'.$student->status) }}
                     </span>
                 </div>
-                <dl class="row mb-0">
+
+                <form method="POST" action="{{ route('students.photo', $student) }}" enctype="multipart/form-data" class="photo-upload">
+                    @csrf
+                    <label class="form-label" for="student-photo">{{ $student->photo_path ? __('messages.change_photo') : __('messages.upload_photo') }}</label>
+                    <input class="form-control @error('photo') is-invalid @enderror" id="student-photo" name="photo"
+                           type="file" accept="image/*" capture="environment"
+                           data-photo-preview="#student-photo-preview" required>
+                    @error('photo')<span class="invalid-feedback">{{ $message }}</span>@enderror
+                    <img id="student-photo-preview" class="profile-photo-preview" alt="{{ __('messages.photo_preview') }}" hidden>
+                    <div class="form-text">{{ __('messages.photo_card_help') }}</div>
+                    <button class="btn btn-outline-primary btn-sm mt-2" type="submit"><i class="bi bi-upload me-1"></i>{{ __('messages.save_photo') }}</button>
+                </form>
+                <dl class="row mb-0 profile-details">
                     <dt class="col-5">{{ __('messages.student_id') }}</dt>
                     <dd class="col-7 text-end"><code>{{ $student->student_id }}</code></dd>
                     <dt class="col-5">{{ __('messages.class') }}</dt>
@@ -63,17 +76,17 @@
         <div class="col-lg-8">
             <div class="dashboard-card mb-3">
                 <div class="dashboard-card-head"><h2>{{ __('messages.guardian_details') }}</h2></div>
-                <dl class="row mb-0">
-                    <dt class="col-4">{{ __('messages.guardian_name') }}</dt>
-                    <dd class="col-8 text-end">{{ $student->guardian_name }}</dd>
-                    <dt class="col-4">{{ __('messages.guardian_phone') }}</dt>
-                    <dd class="col-8 text-end">{{ $student->guardian_phone }}</dd>
-                    <dt class="col-4">{{ __('messages.student_gender') }}</dt>
-                    <dd class="col-8 text-end">{{ $student->gender ?: '-' }}</dd>
-                    <dt class="col-4">{{ __('messages.date_of_birth') }}</dt>
-                    <dd class="col-8 text-end">{{ $student->date_of_birth?->format('j M Y') ?? '-' }}</dd>
-                    <dt class="col-4">{{ __('messages.address') }}</dt>
-                    <dd class="col-8 text-end">{{ $student->address ?: '-' }}</dd>
+                <dl class="row mb-0 profile-details">
+                    <dt class="col-5">{{ __('messages.guardian_name') }}</dt>
+                    <dd class="col-7 text-end">{{ $student->guardian_name }}</dd>
+                    <dt class="col-5">{{ __('messages.guardian_phone') }}</dt>
+                    <dd class="col-7 text-end">{{ $student->guardian_phone }}</dd>
+                    <dt class="col-5">{{ __('messages.student_gender') }}</dt>
+                    <dd class="col-7 text-end">{{ $student->gender ?: '-' }}</dd>
+                    <dt class="col-5">{{ __('messages.date_of_birth') }}</dt>
+                    <dd class="col-7 text-end">{{ $student->date_of_birth?->format('j M Y') ?? '-' }}</dd>
+                    <dt class="col-5">{{ __('messages.address') }}</dt>
+                    <dd class="col-7 text-end">{{ $student->address ?: '-' }}</dd>
                 </dl>
             </div>
 

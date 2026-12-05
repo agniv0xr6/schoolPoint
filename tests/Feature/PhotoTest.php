@@ -123,6 +123,93 @@ class PhotoTest extends TestCase
     }
 
     #[Test]
+    public function an_admin_can_upload_or_replace_a_student_photo_from_the_profile(): void
+    {
+        $admin = $this->admin();
+        $class = SchoolClass::create(['name' => 'Class 1', 'status' => 'active']);
+        $student = Student::create([
+            'student_id' => 'SP-2026-000001',
+            'first_name' => 'Amina',
+            'last_name' => 'Yusuf',
+            'guardian_name' => 'Hodan',
+            'guardian_phone' => '0612345678',
+            'class_id' => $class->id,
+            'status' => 'active',
+            'student_year' => 2026,
+            'student_sequence' => 1,
+        ]);
+
+        $this->actingAs($admin)->post(route('students.photo', $student), [
+            'photo' => UploadedFile::fake()->image('student.jpg', 400, 400),
+        ])->assertRedirect();
+
+        $student->refresh();
+        $firstPath = $student->photo_path;
+
+        $this->assertNotNull($firstPath);
+        $this->assertTrue(Storage::disk('local')->exists($firstPath));
+        $this->assertDatabaseHas('audit_logs', ['action' => 'students.photo_updated']);
+
+        // The photo alone is enough to unblock the ID card now.
+        $this->actingAs($admin)->get(route('students.id-card', $student))->assertSuccessful();
+
+        $this->actingAs($admin)->post(route('students.photo', $student), [
+            'photo' => UploadedFile::fake()->image('student-new.jpg', 500, 500),
+        ])->assertRedirect();
+
+        $student->refresh();
+
+        $this->assertNotSame($firstPath, $student->photo_path);
+        $this->assertFalse(Storage::disk('local')->exists($firstPath));
+        $this->assertTrue(Storage::disk('local')->exists($student->photo_path));
+    }
+
+    #[Test]
+    public function an_admin_can_upload_a_teacher_photo_from_the_profile(): void
+    {
+        $admin = $this->admin();
+        $teacher = $this->teacher();
+        $teacher->update(['teacher_id' => 'RA-T-01', 'phone' => '0611000001']);
+
+        $this->actingAs($admin)->post(route('teachers.photo', $teacher), [
+            'photo' => UploadedFile::fake()->image('teacher.jpg', 400, 400),
+        ])->assertRedirect();
+
+        $teacher->refresh();
+
+        $this->assertNotNull($teacher->photo_path);
+        $this->assertTrue(Storage::disk('local')->exists($teacher->photo_path));
+        $this->assertDatabaseHas('audit_logs', ['action' => 'teachers.photo_updated']);
+        $this->actingAs($admin)->get(route('teachers.id-card', $teacher))->assertSuccessful();
+    }
+
+    #[Test]
+    public function teachers_cannot_upload_photos(): void
+    {
+        $teacher = $this->teacher();
+        $class = SchoolClass::create(['name' => 'Class 1', 'status' => 'active']);
+        $student = Student::create([
+            'student_id' => 'SP-2026-000002',
+            'first_name' => 'Hodan',
+            'last_name' => 'Ali',
+            'guardian_name' => 'Guardian',
+            'guardian_phone' => '0612345679',
+            'class_id' => $class->id,
+            'status' => 'active',
+            'student_year' => 2026,
+            'student_sequence' => 2,
+        ]);
+
+        $this->actingAs($teacher->user)->post(route('students.photo', $student), [
+            'photo' => UploadedFile::fake()->image('student.jpg'),
+        ])->assertForbidden();
+
+        $this->actingAs($teacher->user)->post(route('teachers.photo', $teacher), [
+            'photo' => UploadedFile::fake()->image('teacher.jpg'),
+        ])->assertForbidden();
+    }
+
+    #[Test]
     public function an_invalid_photo_is_rejected(): void
     {
         $this->actingAs($this->admin())->post('/teachers', [
