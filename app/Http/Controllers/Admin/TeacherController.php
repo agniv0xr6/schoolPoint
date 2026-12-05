@@ -143,7 +143,7 @@ class TeacherController extends Controller
         $this->authorize('update', $teacher);
 
         $request->validate([
-            'photo' => ['required', 'image', 'mimes:jpg,jpeg,png,webp', 'max:2048'],
+            'photo' => ['required', 'image', 'mimes:jpg,jpeg,png,webp', 'max:10240'],
         ]);
 
         if ($teacher->photo_path) {

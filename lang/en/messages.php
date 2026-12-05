@@ -139,7 +139,7 @@ return [
     'save_photo' => 'Save photo',
     'photo_saved' => 'Photo updated.',
     'photo_removed' => 'Photo removed.',
-    'photo_card_help' => 'JPG or PNG, up to 2 MB. Choose a photo from your device or take one. It is printed on the ID card.',
+    'photo_card_help' => 'JPG, PNG or WebP. Large photos are resized automatically. This photo is printed on the ID card.',
     'status' => 'Status',
     'active' => 'Active',
     'inactive' => 'Inactive',
