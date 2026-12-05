@@ -58,7 +58,8 @@ class IdCardTest extends TestCase
             ->assertSee(__('messages.card_identity_title'))
             ->assertSee(__('messages.card_if_found'))
             ->assertSee(__('messages.card_found_call'))
-            ->assertSee(__('messages.card_call'))
+            ->assertSee(__('messages.card_or_return'))
+            ->assertSee(__('messages.card_school').': 061 200 400')
             ->assertSee('31 Dec 2027')
             ->assertSee('data:image/svg+xml;base64', false);
 

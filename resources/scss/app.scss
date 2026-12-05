@@ -3204,83 +3204,49 @@ code {
 }
 
 .id-card-back-copy {
-    margin-top: 3mm;
-    text-align: center;
-    color: $ink-600;
-
-    .id-card-back-eyebrow {
-        display: block;
-        margin-bottom: 0.8mm;
-        color: $ink-500;
-        font-size: 1.8mm;
-        font-weight: 600;
-        letter-spacing: 0.12em;
-        text-transform: uppercase;
-    }
-
-    p {
-        margin: 0;
-        font-size: 2.35mm;
-        line-height: 1.4;
-    }
-
-    strong {
-        color: $ink-900;
-        font-weight: 600;
-    }
-}
-
-.id-card-back-contacts {
-    margin-top: 2.8mm;
-    padding: 1.8mm 2.4mm;
+    width: 100%;
+    margin-top: auto;
+    padding: 2.4mm 2.8mm;
     border: 0.25mm solid rgba(15, 27, 45, 0.08);
     border-radius: 1.5mm;
     background: #fff;
-    display: flex;
-    flex-direction: column;
-    gap: 1.1mm;
+    text-align: left;
 
-    > div {
-        display: flex;
-        align-items: baseline;
-        justify-content: space-between;
-        gap: 2mm;
-        text-align: left;
-    }
-
-    span {
-        color: $ink-500;
-        font-size: 1.8mm;
+    .id-card-back-eyebrow {
+        display: block;
+        margin-bottom: 1.8mm;
+        color: var(--card-accent);
+        font-size: 1.9mm;
         font-weight: 600;
-        letter-spacing: 0.08em;
+        letter-spacing: 0.14em;
+        text-align: center;
         text-transform: uppercase;
-    }
-
-    strong {
-        color: $ink-900;
-        font-size: 2.4mm;
-        font-weight: 600;
-        white-space: nowrap;
     }
 }
 
-.id-card-back-footer {
-    margin-top: auto;
-    padding-top: 2mm;
-    border-top: 0.25mm solid rgba(15, 27, 45, 0.12);
+.id-card-back-group {
     display: flex;
     flex-direction: column;
-    align-items: center;
-    gap: 0.9mm;
-    text-align: center;
-    font-size: 2.1mm;
-    color: $ink-500;
+    gap: 0.4mm;
+    font-size: 2.3mm;
+    line-height: 1.4;
+
+    & + .id-card-back-group {
+        margin-top: 1.8mm;
+        padding-top: 1.6mm;
+        border-top: 0.2mm solid rgba(15, 27, 45, 0.08);
+    }
 
     strong {
-        margin-left: 1mm;
         color: $ink-900;
         font-weight: 600;
     }
+}
+
+.id-card-back-label {
+    color: $ink-500;
+    font-size: 1.9mm;
+    font-weight: 600;
 }
 
 .id-card-expiry {
