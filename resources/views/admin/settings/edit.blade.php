@@ -99,6 +99,7 @@
                             <option value="{{ $currency }}" @selected(old('currency', $settings['currency'] ?? 'USD') === $currency)>{{ $currency }}</option>
                         @endforeach
                     </select>
+                    <div class="form-text">{{ __('messages.currency_help') }}</div>
                 </div>
             </div>
 

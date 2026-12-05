@@ -3,7 +3,7 @@
 Prepared 2026-12-03. Refreshed 2026-12-04 after the revision round (ID
 numbers, portrait ID cards, the design-token pass and the reports landing).
 All 35 browser walkthrough steps pass with zero console errors; test suite:
-**133 tests, 132 passed, 1 skipped** (MySQL-only skip).
+**134 tests, 133 passed, 1 skipped** (MySQL-only skip).
 
 ## Start
 
@@ -102,4 +102,4 @@ The demo walkthrough script's expected text was updated to match.
 - `node scripts/demo-walkthrough.mjs` — re-runs the whole click-through
   (server must be running; run `reset-demo.sh` afterwards to discard its
   test mutations).
-- `php artisan test` — 133 tests green (132 passed, 1 MySQL-only skip).
+- `php artisan test` — 134 tests green (133 passed, 1 MySQL-only skip).

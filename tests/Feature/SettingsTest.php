@@ -4,6 +4,8 @@ namespace Tests\Feature;
 
 use App\Models\Setting;
 use App\Models\User;
+use App\Support\IdNumber;
+use App\Support\IdType;
 use Database\Seeders\SettingSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Cache;
@@ -74,6 +76,22 @@ class SettingsTest extends TestCase
         ])->assertRedirect(route('settings.edit'));
 
         $this->assertSame('GHS', Setting::get('student_id_prefix'));
+    }
+
+    #[Test]
+    public function the_id_prefix_from_settings_is_used_for_new_ids(): void
+    {
+        $this->actingAs($this->admin())->put('/settings', [
+            'school_name' => 'schoolPoint',
+            'currency' => 'USD',
+            'student_id_prefix' => 'KHA',
+            'receipt_prefix' => 'RCP',
+            'timezone' => 'Africa/Mogadishu',
+            'school_days' => [1, 2, 3, 4, 5],
+        ])->assertRedirect(route('settings.edit'));
+
+        $this->assertSame('KHA', Setting::get('student_id_prefix'));
+        $this->assertSame('KHA-S-01', IdNumber::allocate(IdType::Student)['id']);
     }
 
     #[Test]
