@@ -250,6 +250,8 @@ return [
     'import_students' => 'Import students',
     'import_help' => 'Upload a CSV, Excel (.xlsx) or Word (.docx) table. Choose a class first to import a class list that has no Class column. You will see a preview and row-by-row errors before anything is saved.',
     'download_template' => 'Download CSV template',
+    'download_word_template' => 'Download Word template',
+    'download_excel_template' => 'Download Excel template',
     'choose_csv' => 'Choose file',
     'choose_import_file' => 'Choose a CSV, Excel or Word file',
     'preview_import' => 'Preview import',

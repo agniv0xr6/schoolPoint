@@ -51,6 +51,8 @@ Route::middleware(['auth', 'password.changed'])->group(function () {
     Route::middleware('role:admin')->group(function () {
         Route::get('/students/import', [StudentImportController::class, 'index'])->name('students.import');
         Route::get('/students/import/template', [StudentImportController::class, 'template'])->name('students.import.template');
+        Route::get('/students/import/template/word', [StudentImportController::class, 'wordTemplate'])->name('students.import.template.word');
+        Route::get('/students/import/template/excel', [StudentImportController::class, 'excelTemplate'])->name('students.import.template.excel');
         Route::post('/students/import/preview', [StudentImportController::class, 'preview'])->name('students.import.preview');
         Route::post('/students/import/store', [StudentImportController::class, 'import'])->name('students.import.store');
         Route::get('/students/{student}/id-card', [IdCardController::class, 'student'])->name('students.id-card');

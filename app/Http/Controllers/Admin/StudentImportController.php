@@ -9,6 +9,7 @@ use App\Models\Student;
 use App\Support\Audit;
 use App\Support\StudentImportMapper;
 use App\Support\StudentImportParser;
+use App\Support\StudentImportTemplate;
 use Carbon\Carbon;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
@@ -57,6 +58,28 @@ class StudentImportController extends Controller
             ]);
             fclose($handle);
         }, 'student-import-template.csv', ['Content-Type' => 'text/csv']);
+    }
+
+    public function wordTemplate()
+    {
+        $this->authorize('create', Student::class);
+
+        return response()->streamDownload(
+            fn () => print StudentImportTemplate::word(),
+            'student-import-template.docx',
+            ['Content-Type' => 'application/vnd.openxmlformats-officedocument.wordprocessingml.document']
+        );
+    }
+
+    public function excelTemplate()
+    {
+        $this->authorize('create', Student::class);
+
+        return response()->streamDownload(
+            fn () => print StudentImportTemplate::excel(),
+            'student-import-template.xlsx',
+            ['Content-Type' => 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet']
+        );
     }
 
     public function preview(Request $request)

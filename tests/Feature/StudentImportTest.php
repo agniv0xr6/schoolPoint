@@ -5,6 +5,7 @@ namespace Tests\Feature;
 use App\Models\SchoolClass;
 use App\Models\Student;
 use App\Models\User;
+use App\Support\StudentImportParser;
 use Database\Seeders\SettingSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Http\UploadedFile;
@@ -178,6 +179,30 @@ class StudentImportTest extends TestCase
         $this->assertSame('OLD-101', $first->old_number);
         $this->assertSame('2025-01-10', $second->admission_date->toDateString());
         $this->assertNull($second->old_number);
+    }
+
+    #[Test]
+    public function word_and_excel_templates_download_and_parse(): void
+    {
+        $admin = $this->admin();
+
+        foreach ([
+            ['word', 'docx', 'application/vnd.openxmlformats-officedocument.wordprocessingml.document'],
+            ['excel', 'xlsx', 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'],
+        ] as [$type, $extension, $mime]) {
+            $response = $this->actingAs($admin)->get(route('students.import.template.'.$type));
+
+            $response->assertSuccessful();
+            $response->assertHeader('content-type', $mime);
+            $response->assertDownload('student-import-template.'.$extension);
+
+            $file = UploadedFile::fake()->createWithContent('template.'.$extension, $response->streamedContent());
+            $parsed = (new StudentImportParser)->parse($file);
+
+            $this->assertSame(['Name', 'Class', 'Number', 'Parent', 'Phone'], $parsed['headers']);
+            $this->assertSame('Amina Yusuf', $parsed['rows'][0][0]);
+            $this->assertSame('Class 1', $parsed['rows'][0][1]);
+        }
     }
 
     #[Test]

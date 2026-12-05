@@ -13,7 +13,9 @@
 
     <div class="dashboard-card" style="max-width: 760px;">
         <div class="d-flex flex-wrap gap-2 mb-4">
-            <a class="btn btn-outline-primary" href="{{ route('students.import.template') }}"><i class="bi bi-download me-1"></i>{{ __('messages.download_template') }}</a>
+            <a class="btn btn-outline-primary" href="{{ route('students.import.template') }}"><i class="bi bi-filetype-csv me-1"></i>{{ __('messages.download_template') }}</a>
+            <a class="btn btn-outline-primary" href="{{ route('students.import.template.word') }}"><i class="bi bi-filetype-doc me-1"></i>{{ __('messages.download_word_template') }}</a>
+            <a class="btn btn-outline-primary" href="{{ route('students.import.template.excel') }}"><i class="bi bi-filetype-xlsx me-1"></i>{{ __('messages.download_excel_template') }}</a>
         </div>
 
         <form method="POST" action="{{ route('students.import.preview') }}" enctype="multipart/form-data">
