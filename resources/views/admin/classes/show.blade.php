@@ -10,6 +10,7 @@
         </div>
         <div class="d-flex flex-wrap gap-2">
             @can('viewAny', \App\Models\Student::class)
+                <a class="btn btn-outline-secondary" href="{{ route('students.import', ['class_id' => $class->id]) }}"><i class="bi bi-upload me-1"></i>{{ __('messages.import_students') }}</a>
                 <a class="btn btn-outline-secondary" href="{{ route('classes.id-cards', ['class' => $class, 'print' => 1]) }}"><i class="bi bi-download me-1"></i>{{ __('messages.download_id_cards') }}</a>
             @endcan
             <a class="btn btn-primary" href="{{ route('classes.edit', $class) }}"><i class="bi bi-pencil me-1"></i>{{ __('messages.edit') }}</a>

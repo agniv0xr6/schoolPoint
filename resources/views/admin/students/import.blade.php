@@ -18,11 +18,27 @@
 
         <form method="POST" action="{{ route('students.import.preview') }}" enctype="multipart/form-data">
             @csrf
+
             <div class="mb-3">
-                <label class="form-label" for="file">{{ __('messages.choose_csv') }}</label>
-                <input class="form-control @error('file') is-invalid @enderror" id="file" name="file" type="file" accept=".csv,text/csv" required>
+                <label class="form-label" for="class_id">{{ __('messages.import_into_class') }}</label>
+                <select class="form-select @error('class_id') is-invalid @enderror" id="class_id" name="class_id">
+                    <option value="">{{ __('messages.import_use_file_class') }}</option>
+                    @foreach($classes as $class)
+                        <option value="{{ $class->id }}" @selected($selectedClass?->id === $class->id)>{{ $class->name }}</option>
+                    @endforeach
+                </select>
+                <div class="form-text">{{ __('messages.import_class_help') }}</div>
+                @error('class_id')<span class="invalid-feedback">{{ $message }}</span>@enderror
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label" for="file">{{ __('messages.choose_import_file') }}</label>
+                <input class="form-control @error('file') is-invalid @enderror" id="file" name="file" type="file"
+                       accept=".csv,.txt,.xlsx,.docx,text/csv,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,application/vnd.openxmlformats-officedocument.wordprocessingml.document" required>
+                <div class="form-text">CSV, Excel (.xlsx) or Word (.docx) with a table. The first row must contain the column names.</div>
                 @error('file')<span class="invalid-feedback">{{ $message }}</span>@enderror
             </div>
+
             <button class="btn btn-primary" type="submit">{{ __('messages.preview_import') }}</button>
         </form>
     </div>

@@ -179,4 +179,168 @@ class StudentImportTest extends TestCase
         $this->assertSame('2025-01-10', $second->admission_date->toDateString());
         $this->assertNull($second->old_number);
     }
+
+    #[Test]
+    public function students_can_be_imported_into_a_selected_class_without_a_class_column(): void
+    {
+        $admin = $this->admin();
+        $class = SchoolClass::firstOrFail();
+        $file = UploadedFile::fake()->createWithContent(
+            'students.csv',
+            "Name,Number,Parent,Phone\nAmina Yusuf,ADM-201,Hodan,0612345678\n"
+        );
+
+        $this->actingAs($admin)->post('/students/import/preview', [
+            'file' => $file,
+            'class_id' => $class->id,
+        ])->assertSuccessful()->assertSee($class->name);
+
+        $this->actingAs($admin)->post('/students/import/store')->assertRedirect(route('students.index'));
+
+        $student = Student::firstOrFail();
+        $this->assertSame($class->id, $student->class_id);
+        $this->assertSame('Amina', $student->first_name);
+        $this->assertSame('Yusuf', $student->last_name);
+        $this->assertSame('ADM-201', $student->admission_number);
+    }
+
+    #[Test]
+    public function friendly_excel_headers_and_a_single_name_column_are_mapped(): void
+    {
+        $admin = $this->admin();
+        $file = UploadedFile::fake()->createWithContent(
+            'students.csv',
+            "Name,Class,Number,Parent,Phone\nAmina Yusuf,Class 1,ADM-202,Hodan,0612345679\n"
+        );
+
+        $this->actingAs($admin)->post('/students/import/preview', ['file' => $file])
+            ->assertSuccessful()
+            ->assertSee('Amina');
+
+        $this->actingAs($admin)->post('/students/import/store')->assertRedirect(route('students.index'));
+
+        $student = Student::firstOrFail();
+        $this->assertSame('Amina', $student->first_name);
+        $this->assertSame('Yusuf', $student->last_name);
+        $this->assertSame('ADM-202', $student->admission_number);
+        $this->assertSame('0612345679', $student->guardian_phone);
+    }
+
+    #[Test]
+    public function an_xlsx_table_is_parsed_and_imported(): void
+    {
+        $admin = $this->admin();
+        $file = $this->xlsx([
+            ['Name', 'Class', 'Number', 'Parent', 'Phone'],
+            ['Amina Yusuf', 'Class 1', 'ADM-301', 'Hodan', '0612345678'],
+        ]);
+
+        $this->actingAs($admin)->post('/students/import/preview', ['file' => $file])
+            ->assertSuccessful()
+            ->assertSee('Amina');
+
+        $this->actingAs($admin)->post('/students/import/store')->assertRedirect(route('students.index'));
+
+        $student = Student::firstOrFail();
+        $this->assertSame('Amina', $student->first_name);
+        $this->assertSame('Class 1', $student->schoolClass?->name);
+        $this->assertSame('ADM-301', $student->admission_number);
+    }
+
+    #[Test]
+    public function a_docx_table_is_parsed_and_imported(): void
+    {
+        $admin = $this->admin();
+        $file = $this->docx([
+            ['Name', 'Class', 'Number', 'Parent', 'Phone'],
+            ['Amina Yusuf', 'Class 1', 'ADM-401', 'Hodan', '0612345678'],
+        ]);
+
+        $this->actingAs($admin)->post('/students/import/preview', ['file' => $file])
+            ->assertSuccessful()
+            ->assertSee('Amina');
+
+        $this->actingAs($admin)->post('/students/import/store')->assertRedirect(route('students.index'));
+
+        $student = Student::firstOrFail();
+        $this->assertSame('Amina', $student->first_name);
+        $this->assertSame('Class 1', $student->schoolClass?->name);
+        $this->assertSame('ADM-401', $student->admission_number);
+    }
+
+    /** @param array<int, array<int, string>> $rows */
+    private function xlsx(array $rows): UploadedFile
+    {
+        $sheetRows = '';
+
+        foreach ($rows as $rowIndex => $values) {
+            $sheetRows .= '<row r="'.($rowIndex + 1).'">';
+
+            foreach ($values as $columnIndex => $value) {
+                $reference = chr(65 + $columnIndex).($rowIndex + 1);
+                $escaped = htmlspecialchars($value, ENT_XML1 | ENT_QUOTES, 'UTF-8');
+                $sheetRows .= '<c r="'.$reference.'" t="inlineStr"><is><t>'.$escaped.'</t></is></c>';
+            }
+
+            $sheetRows .= '</row>';
+        }
+
+        $sheet = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>'
+            .'<worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><sheetData>'
+            .$sheetRows
+            .'</sheetData></worksheet>';
+
+        return UploadedFile::fake()->createWithContent('students.xlsx', $this->zip([
+            '[Content_Types].xml' => '<?xml version="1.0" encoding="UTF-8"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/><Override PartName="/xl/worksheets/sheet1.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/></Types>',
+            '_rels/.rels' => '<?xml version="1.0" encoding="UTF-8"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/></Relationships>',
+            'xl/workbook.xml' => '<?xml version="1.0" encoding="UTF-8"?><workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><sheets><sheet name="Students" sheetId="1" r:id="rId1"/></sheets></workbook>',
+            'xl/worksheets/sheet1.xml' => $sheet,
+        ]));
+    }
+
+    /** @param array<int, array<int, string>> $rows */
+    private function docx(array $rows): UploadedFile
+    {
+        $xmlRows = '';
+
+        foreach ($rows as $values) {
+            $xmlRows .= '<w:tr>';
+
+            foreach ($values as $value) {
+                $escaped = htmlspecialchars($value, ENT_XML1 | ENT_QUOTES, 'UTF-8');
+                $xmlRows .= '<w:tc><w:p><w:r><w:t xml:space="preserve">'.$escaped.'</w:t></w:r></w:p></w:tc>';
+            }
+
+            $xmlRows .= '</w:tr>';
+        }
+
+        $document = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>'
+            .'<w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:body><w:tbl>'
+            .$xmlRows
+            .'</w:tbl></w:body></w:document>';
+
+        return UploadedFile::fake()->createWithContent('students.docx', $this->zip([
+            '[Content_Types].xml' => '<?xml version="1.0" encoding="UTF-8"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/></Types>',
+            '_rels/.rels' => '<?xml version="1.0" encoding="UTF-8"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="word/document.xml"/></Relationships>',
+            'word/document.xml' => $document,
+        ]));
+    }
+
+    /** @param array<string, string> $entries */
+    private function zip(array $entries): string
+    {
+        $path = tempnam(sys_get_temp_dir(), 'student-import-');
+        $zip = new \ZipArchive();
+        $zip->open($path, \ZipArchive::CREATE | \ZipArchive::OVERWRITE);
+
+        foreach ($entries as $name => $contents) {
+            $zip->addFromString($name, $contents);
+        }
+
+        $zip->close();
+        $bytes = (string) file_get_contents($path);
+        @unlink($path);
+
+        return $bytes;
+    }
 }

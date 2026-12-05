@@ -17,6 +17,12 @@
             <span class="badge bg-danger">{{ __('messages.invalid_rows') }}: {{ $invalidCount }}</span>
         </div>
 
+        @if($selectedClass)
+            <div class="alert alert-info py-2">
+                {{ __('messages.import_selected_class', ['class' => $selectedClass->name]) }}
+            </div>
+        @endif
+
         <div class="table-responsive">
             <table class="table align-middle data-table">
                 <thead><tr><th>{{ __('messages.row') }}</th><th>{{ __('messages.student_name') }}</th><th>{{ __('messages.class') }}</th><th>{{ __('messages.guardian_phone') }}</th><th>{{ __('messages.admission_date') }}</th><th>{{ __('messages.old_admission_number') }}</th><th>{{ __('messages.status') }}</th><th>{{ __('messages.errors') }}</th></tr></thead>
