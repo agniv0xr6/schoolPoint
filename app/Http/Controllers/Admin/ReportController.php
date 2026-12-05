@@ -328,7 +328,7 @@ class ReportController extends Controller
             ? Teacher::with('user')->findOrFail($request->integer('teacher_id'))
             : Teacher::with('user')->orderBy('id')->first();
         $report = $teacher
-            ? (new TeacherReportQuery)->forTeacher($teacher, $period)
+            ? (new TeacherReportQuery)->forTeacher($teacher, $period, Setting::schoolDays())
             : null;
 
         return compact('period', 'teacher', 'report');

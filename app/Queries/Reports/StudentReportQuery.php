@@ -2,9 +2,11 @@
 
 namespace App\Queries\Reports;
 
+use App\Models\Attendance;
 use App\Models\Fee;
 use App\Models\FeePayment;
 use App\Models\Student;
+use App\Queries\Attendance\MonthlyAttendance;
 use App\Queries\Attendance\StudentAttendanceSummary;
 use App\Support\FeeBalance;
 use App\Support\ReportPeriod;
@@ -63,7 +65,26 @@ class StudentReportQuery
             'fees_billed' => $feesBilled,
             'fees_paid' => $feesPaid,
             'balance' => $balance,
+            'fees' => Fee::where('student_id', $student->id)
+                ->where('status', '!=', 'void')
+                ->whereBetween('billed_at', [$period->start, $period->end])
+                ->orderBy('billed_at')
+                ->get()
+                ->map(fn (Fee $fee) => [
+                    'title' => $fee->title,
+                    'billed' => (string) $fee->amount,
+                    'paid' => (string) $fee->amount_paid,
+                    'balance' => FeeBalance::balance($fee),
+                    'currency' => $fee->currency,
+                    'status' => $fee->status,
+                ]),
             'attendance' => (new StudentAttendanceSummary)->forStudent($student, $period->start, $period->end, $schoolDays),
+            'monthly' => (new MonthlyAttendance)->forQuery(
+                Attendance::where('student_id', $student->id),
+                $period->start,
+                $period->end,
+                $schoolDays
+            ),
         ];
     }
 }

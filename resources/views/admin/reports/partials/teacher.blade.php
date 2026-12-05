@@ -14,100 +14,59 @@
     $attendance = $report['attendance'];
     $total = (int) $attendance['total'];
     $share = static fn (int $count): float => $total > 0 ? round(($count / $total) * 100, 1) : 0.0;
+    $initials = collect(preg_split('/\s+/', trim($teacher->user?->name ?? '')))->filter()->map(fn ($part) => mb_strtoupper(mb_substr($part, 0, 1)))->take(2)->implode('');
 @endphp
 
-<div class="row g-3 mb-3">
-    <div class="col-6 col-lg-3">
-        <x-report-kpi :label="__('messages.report_records_marked')" :value="$total" :meta="trans_choice('messages.days_marked_choice', (int) $attendance['days'], ['count' => (int) $attendance['days']])" icon="bi-list-check" tone="blue" />
-    </div>
-    <div class="col-6 col-lg-3">
-        <x-report-kpi :label="__('messages.report_classes_marked')" :value="$attendance['classes']" :meta="trans_choice('messages.assignments_choice', $assignmentRows->count(), ['count' => $assignmentRows->count()])" icon="bi-easel" tone="blue" />
-    </div>
-    <div class="col-6 col-lg-3">
-        <x-report-kpi :label="__('messages.present')" :value="$attendance['present']" :meta="$share((int) $attendance['present']).'% '.__('messages.of_marks')" icon="bi-check2-circle" tone="green" />
-    </div>
-    <div class="col-6 col-lg-3">
-        <x-report-kpi :label="__('messages.absent')" :value="$attendance['absent']" :meta="$share((int) $attendance['absent']).'% '.__('messages.of_marks')" icon="bi-x-circle" tone="red" />
-    </div>
+<x-report-identity
+    :title="$teacher->user?->name"
+    :subtitle="'@'.($teacher->user?->username ?? '-')"
+    :avatar="$teacher->photo_path ? route('photos.teachers.show', $teacher) : null"
+    :initials="$initials"
+    :status="$teacher->status === 'active' ? __('messages.active') : __('messages.inactive')"
+    status-tone="{{ $teacher->status === 'active' ? 'bg-success' : 'bg-secondary' }}"
+    :meta="[
+        ['label' => __('messages.report_assignments'), 'value' => $assignmentRows->count()],
+    ]"
+/>
+
+<div class="report-kpi-grid">
+    <x-report-kpi :label="__('messages.report_attendance')" :value="$attendance['percentage'].'%'" :meta="__('messages.rate_of_marks')" icon="bi-graph-up" tone="green" :progress="$attendance['percentage']" />
+    <x-report-kpi :label="__('messages.report_records_marked')" :value="$total" :meta="__('messages.days_recorded_of', ['recorded' => $attendance['recorded_days'] ?? 0, 'total' => $attendance['school_days'] ?? 0])" icon="bi-list-check" tone="blue" />
+    <x-report-kpi :label="__('messages.present')" :value="$attendance['present']" :meta="$share((int) $attendance['present']).'% '.__('messages.of_marks')" icon="bi-check2-circle" tone="green" />
+    <x-report-kpi :label="__('messages.absent')" :value="$attendance['absent']" :meta="$share((int) $attendance['absent']).'% '.__('messages.of_marks')" icon="bi-x-circle" tone="red" />
 </div>
 
-<div class="row g-3 mb-3">
-    <div class="col-lg-4">
-        <div class="dashboard-card report-profile d-flex flex-column">
-            <div class="dashboard-card-head"><h2>{{ __('messages.report_profile') }}</h2></div>
-            @php($initials = collect(preg_split('/\s+/', trim($teacher->user?->name ?? '')))->filter()->map(fn ($part) => mb_strtoupper(mb_substr($part, 0, 1)))->take(2)->implode(''))
-            <div class="report-person">
-                <span class="person-avatar person-avatar--lg">
-                    @if($teacher->photo_path)
-                        <img src="{{ route('photos.teachers.show', $teacher) }}" alt="">
-                    @else
-                        {{ $initials }}
-                    @endif
-                </span>
-                <span class="report-person-copy">
-                    <strong>{{ $teacher->user?->name }}</strong>
-                    <span>{{ '@'.$teacher->user?->username }}</span>
-                </span>
-            </div>
-            <div class="flex-grow-1">
-                <dl class="row mb-0 w-100">
-                    <dt class="col-5">{{ __('messages.status') }}</dt>
-                    <dd class="col-7 text-end">
-                        <span class="badge {{ $teacher->status === 'active' ? 'bg-success' : 'bg-secondary' }}">
-                            {{ $teacher->status === 'active' ? __('messages.active') : __('messages.inactive') }}
-                        </span>
-                    </dd>
-                    <dt class="col-5">{{ __('messages.report_assignments') }}</dt>
-                    <dd class="col-7 text-end">{{ $assignmentRows->count() }}</dd>
-                </dl>
-            </div>
+<x-report-attendance :attendance="$attendance" :monthly="$report['monthly']" />
+
+<section class="report-section">
+    <div class="report-section-head">
+        <div>
+            <h2>{{ __('messages.report_assignments') }}</h2>
         </div>
     </div>
 
-    <div class="col-lg-8">
-        <div class="dashboard-card h-100">
-            <div class="dashboard-card-head"><h2>{{ __('messages.report_assignments') }}</h2></div>
-
-            @if($assignmentRows->isEmpty())
-                <p class="text-muted mb-0">{{ __('messages.report_no_assignments') }}</p>
-            @else
-                <div class="table-responsive">
-                    <table class="table align-middle data-table report-table mb-0">
-                        <thead><tr><th>{{ __('messages.class') }}</th><th>{{ __('messages.report_role') }}</th><th>{{ __('messages.subject') }}</th></tr></thead>
-                        <tbody>
-                        @foreach($assignmentRows as $row)
-                            <tr>
-                                <td data-label="{{ __('messages.class') }}">{{ $row['class'] }}</td>
-                                <td data-label="{{ __('messages.report_role') }}">{{ $row['role'] }}</td>
-                                <td data-label="{{ __('messages.subject') }}">{{ $row['subject'] }}</td>
-                            </tr>
-                        @endforeach
-                        </tbody>
-                    </table>
-                </div>
-            @endif
+    @if($assignmentRows->isEmpty())
+        <p class="report-empty-note">{{ __('messages.report_no_assignments') }}</p>
+    @else
+        <div class="table-responsive">
+            <table class="table report-table mb-0">
+                <thead>
+                <tr>
+                    <th>{{ __('messages.class') }}</th>
+                    <th>{{ __('messages.report_role') }}</th>
+                    <th>{{ __('messages.subject') }}</th>
+                </tr>
+                </thead>
+                <tbody>
+                @foreach($assignmentRows as $row)
+                    <tr>
+                        <td>{{ $row['class'] }}</td>
+                        <td>{{ $row['role'] }}</td>
+                        <td>{{ $row['subject'] }}</td>
+                    </tr>
+                @endforeach
+                </tbody>
+            </table>
         </div>
-    </div>
-</div>
-
-<div class="dashboard-card">
-    <div class="dashboard-card-head">
-        <h2>{{ __('messages.report_attendance_records') }}</h2>
-        <span class="small text-muted">{{ $period->display() }}</span>
-    </div>
-
-    <div class="row g-3 align-items-center">
-        <div class="col-md-4">
-            <div class="analytics-value mb-0">{{ $total }}</div>
-            <div class="analytics-meta">{{ __('messages.report_records_marked') }}</div>
-        </div>
-        <div class="col-md-8">
-            @include('admin.reports.partials.attendance-bar', ['attendance' => $attendance])
-        </div>
-    </div>
-
-    <p class="analytics-meta mt-3 mb-0">
-        {{ __('messages.recorded_marks', ['count' => $total]) }}
-        &middot; {{ $period->display() }}
-    </p>
-</div>
+    @endif
+</section>

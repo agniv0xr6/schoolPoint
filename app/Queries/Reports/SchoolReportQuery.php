@@ -9,6 +9,7 @@ use App\Models\SchoolClass;
 use App\Models\Student;
 use App\Models\Subject;
 use App\Models\Teacher;
+use App\Queries\Attendance\MonthlyAttendance;
 use App\Support\ReportPeriod;
 use App\Support\SchoolDays;
 
@@ -58,9 +59,16 @@ class SchoolReportQuery
         $recorded = $classRows->sum('recorded');
         $activeStudents = (int) ($studentStatusCounts['active'] ?? 0);
         $possible = $activeStudents * $schoolDayCount;
-        $recordedDays = $schoolDates === []
-            ? 0
-            : Attendance::whereIn('date', $schoolDates)->distinct()->count('date');
+        $recordedDays = 0;
+
+        if ($schoolDates !== []) {
+            $recordedDays = Attendance::whereBetween('date', [$period->startDate(), min($period->endDate(), now()->toDateString())])
+                ->get(['date'])
+                ->filter(fn ($row) => in_array($row->date->toDateString(), $schoolDates, true))
+                ->map(fn ($row) => $row->date->toDateString())
+                ->unique()
+                ->count();
+        }
 
         return [
             'students_total' => $studentStatusCounts->sum(),
@@ -73,12 +81,14 @@ class SchoolReportQuery
             'teachers_active' => Teacher::where('status', 'active')->count(),
             'subjects_total' => Subject::count(),
             'school_days' => $schoolDayCount,
+            'monthly' => (new MonthlyAttendance)->forQuery(Attendance::query(), $period->start, $period->end, $schoolDays),
             'attendance' => [
                 'present' => $present,
                 'absent' => $absent,
                 'late' => $late,
                 'recorded' => $recorded,
                 'recorded_days' => $recordedDays,
+                'school_days' => $schoolDayCount,
                 'possible' => $possible,
                 'percentage' => $recorded > 0 ? round((($present + $late) / $recorded) * 100, 1) : 0.0,
             ],

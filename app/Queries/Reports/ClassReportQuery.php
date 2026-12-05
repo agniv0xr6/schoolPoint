@@ -2,10 +2,12 @@
 
 namespace App\Queries\Reports;
 
+use App\Models\Attendance;
 use App\Models\Fee;
 use App\Models\FeePayment;
 use App\Models\SchoolClass;
 use App\Queries\Attendance\ClassAttendanceSummary;
+use App\Queries\Attendance\MonthlyAttendance;
 use App\Support\FeeBalance;
 use App\Support\ReportPeriod;
 
@@ -71,6 +73,12 @@ class ClassReportQuery
 
         return [
             'attendance' => (new ClassAttendanceSummary)->forClass($class->id, $period->start, $period->end, $schoolDays),
+            'monthly' => (new MonthlyAttendance)->forQuery(
+                Attendance::where('class_id', $class->id),
+                $period->start,
+                $period->end,
+                $schoolDays
+            ),
             'collected' => $collected,
             'outstanding' => $outstanding,
             'owing' => $owing,

@@ -31,9 +31,17 @@ class ClassAttendanceSummary
         $recorded = $present + $absent + $late;
         $schoolDayCount = SchoolDays::countBetween($start, $end, $schoolDays);
         $validDates = SchoolDays::datesBetween($start, $end, $schoolDays);
-        $recordedDays = $validDates === []
-            ? 0
-            : Attendance::where('class_id', $classId)->whereIn('date', $validDates)->distinct()->count('date');
+        $recordedDays = 0;
+
+        if ($validDates !== []) {
+            $recordedDays = Attendance::where('class_id', $classId)
+                ->whereBetween('date', [$start->toDateString(), min($end->toDateString(), now()->toDateString())])
+                ->get(['date'])
+                ->filter(fn ($row) => in_array($row->date->toDateString(), $validDates, true))
+                ->map(fn ($row) => $row->date->toDateString())
+                ->unique()
+                ->count();
+        }
 
         return [
             'students' => $rows,

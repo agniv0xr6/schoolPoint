@@ -210,7 +210,7 @@ class ReportTest extends TestCase
         $response = $this->actingAs($this->admin)->get('/reports/students/csv?'.$query)->assertSuccessful();
         $csv = $response->streamedContent();
 
-        $this->assertStringContainsString('Fees billed', $csv);
+        $this->assertStringContainsString('Billed', $csv);
         $this->assertStringContainsString('100.00', $csv);
         $this->assertStringContainsString('40.00', $csv);
         $this->assertStringContainsString('60.00', $csv);
@@ -259,7 +259,7 @@ class ReportTest extends TestCase
             ->get('/reports/school/csv?range=custom&start_date=2026-11-01&end_date=2026-11-30')
             ->streamedContent();
 
-        $this->assertStringContainsString('Collected in range', $csv);
+        $this->assertStringContainsString('Paid', $csv);
         $this->assertStringContainsString('60.00', $csv);
     }
 
@@ -361,7 +361,10 @@ class ReportTest extends TestCase
                     'absent' => 1,
                     'late' => 0,
                     'days' => 2,
+                    'recorded_days' => 2,
+                    'school_days' => 9,
                     'classes' => 1,
+                    'percentage' => 50.0,
                 ];
         });
 
@@ -423,7 +426,7 @@ class ReportTest extends TestCase
             ->get('/reports/classes/csv?class_id='.$class->id.'&range=custom&start_date=2026-11-01&end_date=2026-11-30')
             ->streamedContent();
 
-        $this->assertStringContainsString('Collected in range', $csv);
+        $this->assertStringContainsString('Paid', $csv);
         $this->assertStringContainsString('40.00', $csv);
         $this->assertStringContainsString('60.00', $csv);
         $this->assertStringContainsString('30.00', $csv);

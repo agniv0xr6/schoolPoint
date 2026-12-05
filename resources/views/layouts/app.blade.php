@@ -75,7 +75,7 @@
                 <div class="alert alert-danger">{{ $errors->first() }}</div>
             @endif
             @yield('content')
-            <footer class="app-footer">&copy; 2026 schoolPoint</footer>
+            <footer class="app-footer">&copy; {{ date('Y') }} {{ $schoolName }}</footer>
         </main>
     </div>
 

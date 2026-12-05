@@ -37,7 +37,7 @@
                 </ul>
             </div>
 
-            <div class="auth-brand-footer">&copy; 2026 schoolPoint</div>
+            <div class="auth-brand-footer">&copy; {{ date('Y') }} {{ $schoolName }}</div>
         </aside>
 
         <main class="auth-form-panel">

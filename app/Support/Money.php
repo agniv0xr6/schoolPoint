@@ -24,4 +24,40 @@ class Money
 
         return $currency ? $formatted.' '.$currency : $formatted;
     }
+
+    /**
+     * Pick the currency that carries the most activity across the supplied
+     * maps (billed, collected, outstanding), so multi-currency reports have a
+     * sensible headline currency.
+     *
+     * @param  array<string, string|int|float>  ...$maps
+     */
+    public static function primary(array ...$maps): ?string
+    {
+        $currencies = [];
+
+        foreach ($maps as $map) {
+            foreach (array_keys($map) as $currency) {
+                $currencies[(string) $currency] = true;
+            }
+        }
+
+        $best = null;
+        $bestTotal = -1.0;
+
+        foreach (array_keys($currencies) as $currency) {
+            $total = 0.0;
+
+            foreach ($maps as $map) {
+                $total += (float) ($map[$currency] ?? 0);
+            }
+
+            if ($total > $bestTotal) {
+                $bestTotal = $total;
+                $best = $currency;
+            }
+        }
+
+        return $best;
+    }
 }

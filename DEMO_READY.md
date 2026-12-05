@@ -3,7 +3,7 @@
 Prepared 2026-12-03. Refreshed 2026-12-04 after the revision round (ID
 numbers, portrait ID cards, the design-token pass and the reports landing).
 All 35 browser walkthrough steps pass with zero console errors; test suite:
-**139 tests, 138 passed, 1 skipped** (MySQL-only skip).
+**141 tests, 140 passed, 1 skipped** (MySQL-only skip).
 
 ## Start
 
@@ -68,15 +68,15 @@ one click away on the same page; confirm messages explain what will happen.
 Charges to a class start from *Charge fees to a class*; the amounts are kept
 under *Fee types* in the sidebar's Fees page.
 
-**6. Reports** — `/reports` is now a landing grid: School, Class, Student,
-Teacher and Subject reports, each with an icon and a one-line description.
-Open *School report* (`/reports/school`): the segmented filter (Today / This
-week / This month / This year / Custom), four profile KPIs, attendance with a
-stacked bar, fees Billed/Collected/Outstanding with one progress bar, then the
-class table with percentage bars. Per-class, student, teacher and subject
-reports follow the same KPI → chart → table order, with Print and CSV on
-every report. Print views are B&W-friendly and repeat the school name and
-logo (when one is uploaded).
+**6. Reports** — `/reports` is a landing grid: School, Class, Student,
+Teacher and Subject reports. Every report now shares one document layout:
+school logo/name/address/phone and report title/period/printed date at the
+top, the segmented date filter, one identity strip, four equal KPI cards,
+one attendance chart (Present/Late/Absent chips plus per-month bars) and one
+table. The student report's table is its fee list with a total row; the
+others use their class, student, assignment or subject table. Print views are
+A4 with 15 mm margins, B&W-friendly solid bars and page numbers, with no
+section split across pages.
 
 **7. Teacher view** — log out, log in as `teacher1`: dashboard shows *my
 classes* with today's per-class status (2 of 3 marked), take attendance for
@@ -105,4 +105,4 @@ The demo walkthrough script's expected text was updated to match.
 - `node scripts/demo-walkthrough.mjs` — re-runs the whole click-through
   (server must be running; run `reset-demo.sh` afterwards to discard its
   test mutations).
-- `php artisan test` — 139 tests green (138 passed, 1 MySQL-only skip).
+- `php artisan test` — 141 tests green (140 passed, 1 MySQL-only skip).

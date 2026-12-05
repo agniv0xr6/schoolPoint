@@ -3,22 +3,18 @@
 @section('title', __('messages.school_report'))
 
 @section('content')
-    <div class="dashboard-heading">
-        <div>
-            <h1>{{ __('messages.school_report') }}</h1>
-            <p>{{ __('messages.reports_help') }} &middot; {{ $period->display() }}</p>
-        </div>
-        <div class="d-flex flex-wrap gap-2">
+    <x-report-document :title="__('messages.school_report')" :period="$period">
+        <x-slot:actions>
             <a class="btn btn-outline-primary" href="{{ route('reports.school.print', $period->query()) }}"><i class="bi bi-printer me-1"></i>{{ __('messages.print') }}</a>
             <a class="btn btn-outline-primary" href="{{ route('reports.school.csv', $period->query()) }}"><i class="bi bi-filetype-csv me-1"></i>{{ __('messages.download_csv') }}</a>
-        </div>
-    </div>
+        </x-slot:actions>
 
-    <div class="dashboard-card mb-3">
-        <form method="GET" action="{{ route('reports.school') }}">
-            <x-date-range :period="$period" />
-        </form>
-    </div>
+        <x-slot:filter>
+            <form method="GET" action="{{ route('reports.school') }}">
+                <x-date-range :period="$period" />
+            </form>
+        </x-slot:filter>
 
-    @include('admin.reports.partials.school', ['report' => $report, 'period' => $period])
+        @include('admin.reports.partials.school', ['report' => $report, 'period' => $period])
+    </x-report-document>
 @endsection

@@ -2,10 +2,12 @@
 
 namespace App\Queries\Reports;
 
+use App\Models\Attendance;
 use App\Models\ClassSubject;
 use App\Models\SchoolClass;
 use App\Models\Subject;
 use App\Queries\Attendance\ClassAttendanceSummary;
+use App\Queries\Attendance\MonthlyAttendance;
 use App\Support\ReportPeriod;
 use App\Support\SchoolDays;
 
@@ -41,13 +43,32 @@ class SubjectReportQuery
             ->unique('id')
             ->values();
 
-        $schoolDaysCount = SchoolDays::countBetween($period->start, $period->end, $schoolDays);
+        $schoolDates = SchoolDays::datesBetween($period->start, $period->end, $schoolDays);
+        $schoolDaysCount = count($schoolDates);
+        $recordedDays = 0;
+
+        if ($schoolDates !== []) {
+            $recordedDays = Attendance::whereIn('class_id', $assignments->pluck('class_id'))
+                ->whereBetween('date', [$period->startDate(), min($period->endDate(), now()->toDateString())])
+                ->get(['date'])
+                ->filter(fn ($row) => in_array($row->date->toDateString(), $schoolDates, true))
+                ->map(fn ($row) => $row->date->toDateString())
+                ->unique()
+                ->count();
+        }
 
         return [
             'classes' => $classRows,
+            'monthly' => (new MonthlyAttendance)->forQuery(
+                Attendance::whereIn('class_id', $assignments->pluck('class_id')),
+                $period->start,
+                $period->end,
+                $schoolDays
+            ),
             'teachers' => $teachers,
             'students' => $classes->sum('students_count'),
             'school_days' => $schoolDaysCount,
+            'recorded_days' => $recordedDays,
             'unassigned_classes' => $classRows->filter(fn ($row) => $row['subject_teacher'] === null)->count(),
         ];
     }
