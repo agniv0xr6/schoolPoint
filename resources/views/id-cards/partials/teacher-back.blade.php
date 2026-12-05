@@ -6,14 +6,15 @@
     <div class="id-card-back-copy">
         <span class="id-card-back-eyebrow">{{ __('messages.card_if_found') }}</span>
         <p>
-            {{ __('messages.card_return_to') }}
+            {{ __('messages.card_found_call') }} <strong>{{ $contact }}</strong>
+            {{ __('messages.card_or_return') }}
             <strong>{{ $schoolName }}</strong>@if($schoolAddress), {{ $schoolAddress }}@endif.
         </p>
     </div>
 
     <div class="id-card-back-contacts">
         @if($contact)
-            <div><span>{{ __('messages.card_emergency_contact') }}</span><strong>{{ $contact }}</strong></div>
+            <div><span>{{ __('messages.card_call') }}</span><strong>{{ $contact }}</strong></div>
         @endif
         @if($schoolPhone)
             <div><span>{{ __('messages.card_school_office') }}</span><strong>{{ $schoolPhone }}</strong></div>
@@ -21,6 +22,6 @@
     </div>
 
     <div class="id-card-back-footer">
-        <span>{{ __('messages.card_property', ['school' => $schoolName]) }}</span>
+        <span>{{ __('messages.card_expires_label') }} <strong class="id-card-expiry" data-expires="{{ $expires }}">{{ $expires }}</strong></span>
     </div>
 </div>

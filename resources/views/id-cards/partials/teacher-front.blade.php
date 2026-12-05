@@ -23,12 +23,8 @@
                 <strong>{{ $subjects ?: '-' }}</strong>
             </div>
             <div class="id-card-fact">
-                <span>{{ __('messages.issued') }}</span>
-                <strong>{{ $issued }}</strong>
-            </div>
-            <div class="id-card-fact">
-                <span>{{ __('messages.card_expires_label') }}</span>
-                <strong class="id-card-expiry" data-expires="{{ $expires }}">{{ $expires }}</strong>
+                <span>{{ __('messages.joined_year') }}</span>
+                <strong>{{ $teacher->created_at->year }}</strong>
             </div>
         </div>
     </div>

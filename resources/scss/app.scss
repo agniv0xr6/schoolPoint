@@ -1580,6 +1580,11 @@ code {
     color: $ink-400;
 }
 
+.attendance-grid .future {
+    background: #fafbfd;
+    color: $ink-400;
+}
+
 .attendance-grid .attendance-cell {
     min-width: 34px;
     height: 34px;
@@ -2538,10 +2543,11 @@ code {
     flex: 1 1 auto;
     min-height: 0;
     width: 100%;
-    padding: 3mm 5mm 0;
+    padding: 2.5mm 5mm 3mm;
     display: flex;
     flex-direction: column;
     align-items: center;
+    justify-content: space-evenly;
     text-align: center;
 }
 
@@ -2551,7 +2557,7 @@ code {
     font-weight: 600;
     line-height: 1.15;
     color: $ink-900;
-    margin-bottom: 2mm;
+    margin-bottom: 0;
     display: -webkit-box;
     -webkit-line-clamp: 2;
     -webkit-box-orient: vertical;
@@ -2568,14 +2574,13 @@ code {
     font-size: 3mm;
     font-weight: 600;
     letter-spacing: 0.05em;
-    margin-bottom: 2.4mm;
+    margin-bottom: 0;
     white-space: nowrap;
 }
 
 .id-card-facts {
     width: 100%;
-    margin-top: auto;
-    padding-top: 1.8mm;
+    padding-top: 1.5mm;
     border-top: 0.2mm solid rgba(15, 27, 45, 0.1);
     display: flex;
     flex-direction: column;

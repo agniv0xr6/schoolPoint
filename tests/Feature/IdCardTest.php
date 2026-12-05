@@ -5,6 +5,7 @@ namespace Tests\Feature;
 use App\Actions\Students\CreateStudentAction;
 use App\Models\AuditLog;
 use App\Models\SchoolClass;
+use App\Models\Setting;
 use App\Models\Teacher;
 use App\Models\User;
 use Database\Seeders\SettingSeeder;
@@ -53,11 +54,12 @@ class IdCardTest extends TestCase
         $response->assertSuccessful()
             ->assertSee('SP-S-01')
             ->assertSee('STUDENT')
-            ->assertSee(__('messages.issued'))
-            ->assertSee(now()->format('j M Y'))
+            ->assertSee(__('messages.joined_year'))
+            ->assertSee('2024')
             ->assertSee(__('messages.card_identity_title'))
             ->assertSee(__('messages.card_if_found'))
-            ->assertSee(__('messages.card_return_to'))
+            ->assertSee(__('messages.card_found_call'))
+            ->assertSee(__('messages.card_call'))
             ->assertSee('31 Dec 2027')
             ->assertSee('data:image/svg+xml;base64', false);
 
@@ -90,6 +92,22 @@ class IdCardTest extends TestCase
             ->assertRedirect(route('students.show', $student));
 
         $this->assertSame(0, AuditLog::where('action', 'id_cards.printed')->count());
+    }
+
+    #[Test]
+    public function the_card_reads_the_school_identity_from_settings(): void
+    {
+        Setting::put('school_name', 'RAISE ACADEMY');
+        Setting::put('school_phone', '0700 000 000');
+        Setting::put('school_address', 'Pangani, Nairobi');
+
+        $student = $this->student(['photo_path' => 'photos/students/test.jpg']);
+
+        $this->actingAs($this->admin())->get(route('students.id-card', $student))
+            ->assertSuccessful()
+            ->assertSee('RAISE ACADEMY')
+            ->assertSee('0700 000 000')
+            ->assertSee('Pangani, Nairobi');
     }
 
     #[Test]
@@ -164,7 +182,7 @@ class IdCardTest extends TestCase
         $response->assertSuccessful()
             ->assertSee($ready->student_id)
             ->assertSee(__('messages.cards_skipped'))
-            ->assertSee(__('messages.issued'))
+            ->assertSee(__('messages.joined_year'))
             ->assertSee('data:image/svg+xml;base64', false);
 
         // The complete record gets a card; the incomplete one is only listed as skipped.
