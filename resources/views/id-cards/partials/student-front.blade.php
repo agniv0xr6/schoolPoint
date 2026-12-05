@@ -23,6 +23,10 @@
                 <strong>{{ $student->schoolClass?->name ?? '-' }}</strong>
             </div>
             <div class="id-card-fact">
+                <span>{{ __('messages.issued') }}</span>
+                <strong>{{ $issued }}</strong>
+            </div>
+            <div class="id-card-fact">
                 <span>{{ __('messages.card_expires_label') }}</span>
                 <strong class="id-card-expiry" data-expires="{{ $expires }}">{{ $expires }}</strong>
             </div>

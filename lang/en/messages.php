@@ -337,7 +337,7 @@ return [
     'status_watch' => 'Watch',
     'status_risk' => 'At risk',
     'marks_recorded_short' => ':count marks',
-    'of_marks' => 'of marks',
+    'of_marks' => 'of days recorded',
     'rate_of_marks' => 'of days recorded',
     'students_who_owe_lc' => 'students who owe',
     'balance_across_open' => 'Across all open fees',

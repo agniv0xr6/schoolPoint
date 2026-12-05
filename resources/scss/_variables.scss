@@ -18,10 +18,10 @@ $line: #e6eaf2; // hairline borders
 $line-soft: #eef2f7;
 
 // One accent.
-$sp-blue: #0b5ed7;
-$sp-blue-dark: #0a4fb3;
-$sp-blue-soft: #e9f1ff;
-$sp-blue-bright: #5b9bff; // accent on the navy sidebar
+$sp-blue: #2563eb;
+$sp-blue-dark: #1d4ed8;
+$sp-blue-soft: #eff6ff;
+$sp-blue-bright: #60a5fa; // accent on the navy sidebar
 
 // Semantic colours — meaning only.
 $sp-green: #157f4a;
@@ -57,7 +57,7 @@ $headings-line-height: 1.25;
 
 $border-radius: 0.625rem; // 10px controls
 $border-radius-sm: 0.375rem; // 6px
-$border-radius-lg: 0.875rem; // 14px cards
+$border-radius-lg: 1rem; // 16px cards
 
 $box-shadow-sm: 0 1px 2px rgba(16, 24, 40, 0.06);
 $box-shadow: 0 1px 2px rgba(16, 24, 40, 0.06), 0 8px 24px rgba(16, 24, 40, 0.05);
@@ -68,7 +68,7 @@ $btn-padding-y: 0.5rem;
 $btn-padding-x: 1rem;
 $btn-font-size: 0.875rem;
 $btn-border-radius: $border-radius;
-$btn-transition: none;
+$btn-transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease, box-shadow 0.15s ease;
 
 $input-bg: $surface;
 $input-color: $ink-700;

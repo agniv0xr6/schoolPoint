@@ -20,8 +20,6 @@
                 <i class="bi bi-list" aria-hidden="true"></i>
             </button>
 
-            <span class="topbar-page-title me-auto">@yield('title')</span>
-
             <ul class="navbar-nav topbar-user ms-auto align-items-md-center">
                 <li class="nav-item dropdown">
                     <a class="nav-link dropdown-toggle d-flex align-items-center gap-2" href="#"
