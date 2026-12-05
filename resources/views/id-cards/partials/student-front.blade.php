@@ -23,8 +23,8 @@
                 <strong>{{ $student->schoolClass?->name ?? '-' }}</strong>
             </div>
             <div class="id-card-fact">
-                <span>{{ __('messages.joined_year') }}</span>
-                <strong>{{ optional($student->admission_date)->year ?? $student->created_at->year }}</strong>
+                <span>{{ __('messages.card_expires_label') }}</span>
+                <strong class="id-card-expiry" data-expires="{{ $expires }}">{{ $expires }}</strong>
             </div>
         </div>
     </div>
