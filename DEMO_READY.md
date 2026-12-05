@@ -3,7 +3,7 @@
 Prepared 2026-12-03. Refreshed 2026-12-04 after the revision round (ID
 numbers, portrait ID cards, the design-token pass and the reports landing).
 All 35 browser walkthrough steps pass with zero console errors; test suite:
-**132 tests, 131 passed, 1 skipped** (MySQL-only skip).
+**133 tests, 132 passed, 1 skipped** (MySQL-only skip).
 
 ## Start
 
@@ -43,8 +43,10 @@ sideways and the sidebar opens from the menu button.
 present, save, print/CSV options. Return to the dashboard: the strip now shows
 today marked. (Attendance history exists through yesterday — reports are full.)
 
-**4. ID cards** — open a complete student (e.g. Amina Yusuf) → *Generate ID
-card*: a 54 × 85.6 mm portrait lanyard card, blue for students and green for
+**4. ID cards** — IDs use the school initials by default (`schoolPoint` →
+`SP-S-01`); Settings lets you override the prefix or clear it to re-derive
+from the school name. Open a complete student (e.g. Amina Yusuf) → *Generate
+ID card*: a 54 × 85.6 mm portrait lanyard card, blue for students and green for
 teachers. The front has the curved colour band, photo, name, ID pill, class
 (or subjects) and the issue date; the back has a QR of the ID only, clear
 return instructions, the emergency and school-office numbers, and the issue
@@ -100,4 +102,4 @@ The demo walkthrough script's expected text was updated to match.
 - `node scripts/demo-walkthrough.mjs` — re-runs the whole click-through
   (server must be running; run `reset-demo.sh` afterwards to discard its
   test mutations).
-- `php artisan test` — 132 tests green (131 passed, 1 MySQL-only skip).
+- `php artisan test` — 133 tests green (132 passed, 1 MySQL-only skip).

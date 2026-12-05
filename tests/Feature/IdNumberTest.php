@@ -7,6 +7,7 @@ use App\Models\Student;
 use App\Models\Teacher;
 use App\Models\User;
 use App\Support\IdNumber;
+use App\Support\IdPrefix;
 use App\Support\IdType;
 use Database\Seeders\SettingSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
@@ -42,8 +43,8 @@ class IdNumberTest extends TestCase
             ])->assertRedirect();
         }
 
-        $this->assertSame(['RA-S-01'], Student::pluck('student_id')->all());
-        $this->assertSame(['RA-T-01', 'RA-T-02'], Teacher::orderBy('id')->pluck('teacher_id')->all());
+        $this->assertSame(['SP-S-01'], Student::pluck('student_id')->all());
+        $this->assertSame(['SP-T-01', 'SP-T-02'], Teacher::orderBy('id')->pluck('teacher_id')->all());
         $this->assertSame('S', Student::firstOrFail()->id_type);
         $this->assertSame('T', Teacher::firstOrFail()->id_type);
     }
@@ -52,12 +53,14 @@ class IdNumberTest extends TestCase
     public function employee_and_administration_types_are_reserved_and_numbers_grow_past_two_digits(): void
     {
         $this->assertSame(['S', 'T', 'E', 'A'], array_column(IdType::cases(), 'value'));
+        $this->assertSame('SP', IdPrefix::fromSchoolName('schoolPoint'));
+        $this->assertSame('GHS', IdPrefix::fromSchoolName('Green Hill School'));
 
         DB::table('id_counters')->insertOrIgnore([
             'type' => 'E', 'last_sequence' => 99, 'created_at' => now(), 'updated_at' => now(),
         ]);
 
-        $this->assertSame('RA-E-100', IdNumber::allocate(IdType::Employee)['id']);
-        $this->assertSame('RA-A-01', IdNumber::allocate(IdType::Administration)['id']);
+        $this->assertSame('SP-E-100', IdNumber::allocate(IdType::Employee)['id']);
+        $this->assertSame('SP-A-01', IdNumber::allocate(IdType::Administration)['id']);
     }
 }

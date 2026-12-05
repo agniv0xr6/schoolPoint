@@ -60,7 +60,7 @@ class StudentTest extends TestCase
 
         $student = Student::firstOrFail();
 
-        $this->assertSame('RA-S-01', $student->student_id);
+        $this->assertSame('SP-S-01', $student->student_id);
         $this->assertSame('S', $student->id_type);
         $this->assertSame(1, $student->id_sequence);
         $this->assertSame(now()->toDateString(), $student->admission_date->toDateString());
@@ -79,7 +79,7 @@ class StudentTest extends TestCase
 
         $ids = Student::orderBy('id')->pluck('student_id');
 
-        $this->assertSame(['RA-S-01', 'RA-S-02'], $ids->all());
+        $this->assertSame(['SP-S-01', 'SP-S-02'], $ids->all());
     }
 
     #[Test]

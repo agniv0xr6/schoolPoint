@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Admin;
 use App\Http\Controllers\Controller;
 use App\Models\Setting;
 use App\Support\Audit;
+use App\Support\IdPrefix;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
 
@@ -28,7 +29,7 @@ class SettingController extends Controller
             'school_address' => ['nullable', 'string', 'max:255'],
             'logo' => ['nullable', 'image', 'max:2048'],
             'currency' => ['required', 'in:USD,KES,UGX,EUR,SOS,ETB,TZS'],
-            'student_id_prefix' => ['required', 'alpha_num', 'max:5'],
+            'student_id_prefix' => ['nullable', 'alpha_num', 'max:5'],
             'receipt_prefix' => ['required', 'alpha_num', 'max:10'],
             'id_card_valid_until' => ['nullable', 'date'],
             'timezone' => ['required', 'timezone'],
@@ -37,6 +38,7 @@ class SettingController extends Controller
         ]);
 
         $data['school_days'] = json_encode(array_values(array_unique($data['school_days'])));
+        $data['student_id_prefix'] = $data['student_id_prefix'] ?: IdPrefix::fromSchoolName($data['school_name']);
 
         $oldLogo = Setting::get('school_logo_path');
 

@@ -168,11 +168,11 @@ class StudentImportTest extends TestCase
         $this->actingAs($admin)->post('/students/import/store')->assertRedirect(route('students.index'));
 
         $this->assertSame(
-            ['RA-S-01', 'RA-S-02'],
+            ['SP-S-01', 'SP-S-02'],
             Student::orderBy('id')->pluck('student_id')->all()
         );
-        $first = Student::where('student_id', 'RA-S-01')->firstOrFail();
-        $second = Student::where('student_id', 'RA-S-02')->firstOrFail();
+        $first = Student::where('student_id', 'SP-S-01')->firstOrFail();
+        $second = Student::where('student_id', 'SP-S-02')->firstOrFail();
 
         $this->assertSame('2024-09-01', $first->admission_date->toDateString());
         $this->assertSame('OLD-101', $first->old_number);

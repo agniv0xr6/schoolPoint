@@ -235,13 +235,13 @@ try {
 
     await step('admin id cards + print sheets', async () => {
         await go('/students/1/id-card');
-        await expectText('RA-S-01');
+        await expectText('SP-S-01');
         await shot('admin-id-card-student');
         await go('/classes/1/id-cards');
         await expectText('Records skipped');
         await shot('admin-id-card-sheet');
         await go('/teachers/1/id-card');
-        await expectText('RA-T-01');
+        await expectText('SP-T-01');
         await go('/teachers/id-cards');
         await expectText('Print ID cards');
     });

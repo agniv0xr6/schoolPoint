@@ -169,7 +169,7 @@ class PhotoTest extends TestCase
     {
         $admin = $this->admin();
         $teacher = $this->teacher();
-        $teacher->update(['teacher_id' => 'RA-T-01', 'phone' => '0611000001']);
+        $teacher->update(['teacher_id' => 'SP-T-01', 'phone' => '0611000001']);
 
         $this->actingAs($admin)->post(route('teachers.photo', $teacher), [
             'photo' => UploadedFile::fake()->image('teacher.jpg', 400, 400),

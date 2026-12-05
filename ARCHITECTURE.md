@@ -534,9 +534,9 @@ ID generation (`App\Support\IdNumber`):
 Example:
 
 ```text
-RA-S-01
-RA-T-04
-RA-E-100
+SP-S-01
+SP-T-04
+SP-E-100
 ```
 
 ### 6.5 `school_classes`

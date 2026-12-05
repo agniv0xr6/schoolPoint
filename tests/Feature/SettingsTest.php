@@ -62,6 +62,21 @@ class SettingsTest extends TestCase
     }
 
     #[Test]
+    public function a_blank_id_prefix_is_derived_from_the_school_name(): void
+    {
+        $this->actingAs($this->admin())->put('/settings', [
+            'school_name' => 'Green Hill School',
+            'currency' => 'USD',
+            'student_id_prefix' => '',
+            'receipt_prefix' => 'RCP',
+            'timezone' => 'Africa/Mogadishu',
+            'school_days' => [1, 2, 3, 4, 5],
+        ])->assertRedirect(route('settings.edit'));
+
+        $this->assertSame('GHS', Setting::get('student_id_prefix'));
+    }
+
+    #[Test]
     public function the_timezone_read_is_cached(): void
     {
         Setting::put('timezone', 'Africa/Nairobi');

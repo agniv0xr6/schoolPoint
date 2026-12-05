@@ -19,7 +19,7 @@ class FreshInstallTest extends TestCase
 
         $this->assertSame(0, User::query()->count());
         $this->assertNotNull(Setting::get('school_name'));
-        $this->assertSame('RA', Setting::get('student_id_prefix'));
+        $this->assertSame('SP', Setting::get('student_id_prefix'));
         $this->assertSame('RCPT', Setting::get('receipt_prefix'));
     }
 }

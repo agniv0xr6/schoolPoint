@@ -534,7 +534,8 @@ return [
     'payment_amount_help' => 'Enter the amount received. It cannot be more than the balance owed.',
     'guardian_phone_help' => 'Use a number the school can reach during the day.',
     'admission_number_help' => 'Any number your school already uses to identify this student.',
-    'student_id_prefix_help' => 'IDs for students and teachers start with this prefix.',
+    'student_id_prefix_help' => 'Used at the start of every generated student and teacher ID. Leave blank to use the school initials, e.g. SP.',
+    'use_school_initials' => 'Use school initials',
     'receipt_prefix_help' => 'Receipt numbers are created from this prefix when you record a payment.',
     'fee_name_help' => 'Use a name staff will recognise, for example “Tuition” or “Exam fee”.',
 

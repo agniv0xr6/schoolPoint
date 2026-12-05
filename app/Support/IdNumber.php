@@ -34,7 +34,8 @@ final class IdNumber
                 ->where('type', $type->value)
                 ->update(['last_sequence' => $sequence, 'updated_at' => now()]);
 
-            $prefix = Setting::get('student_id_prefix', 'SP');
+            $prefix = Setting::get('student_id_prefix')
+                ?: IdPrefix::fromSchoolName(Setting::get('school_name'));
 
             return [
                 'id' => sprintf('%s-%s-%02d', $prefix, $type->value, $sequence),

@@ -62,9 +62,13 @@
                     <div class="dashboard-card-head"><h2>{{ __('messages.numbering') }}</h2></div>
 
                     <div class="mb-3">
-                        <label class="form-label" for="student_id_prefix">{{ __('messages.student_id_prefix') }}</label>
-                        <input class="form-control @error('student_id_prefix') is-invalid @enderror" id="student_id_prefix"
-                               name="student_id_prefix" value="{{ old('student_id_prefix', $settings['student_id_prefix'] ?? 'SP') }}" required>
+                        <div class="d-flex flex-wrap align-items-center justify-content-between gap-2">
+                            <label class="form-label mb-0" for="student_id_prefix">{{ __('messages.student_id_prefix') }}</label>
+                            <button class="btn btn-link btn-sm p-0" type="button" id="use-school-prefix">{{ __('messages.use_school_initials') }}</button>
+                        </div>
+                        <input class="form-control mt-1 @error('student_id_prefix') is-invalid @enderror" id="student_id_prefix"
+                               name="student_id_prefix" value="{{ old('student_id_prefix', $settings['student_id_prefix'] ?? '') }}"
+                               placeholder="{{ \App\Support\IdPrefix::fromSchoolName($settings['school_name'] ?? config('app.name')) }}">
                         <div class="form-text">{{ __('messages.student_id_prefix_help') }}</div>
                         @error('student_id_prefix')<span class="invalid-feedback">{{ $message }}</span>@enderror
                     </div>
@@ -131,3 +135,26 @@
         </div>
     </form>
 @endsection
+
+@push('scripts')
+<script>
+    (function () {
+        const schoolName = document.getElementById('school_name');
+        const prefix = document.getElementById('student_id_prefix');
+        const button = document.getElementById('use-school-prefix');
+
+        if (!schoolName || !prefix || !button) return;
+
+        button.addEventListener('click', function () {
+            const spaced = schoolName.value.replace(/([a-z0-9])([A-Z])/g, '$1 $2');
+            const words = spaced.split(/[^A-Za-z0-9]+/).filter(Boolean);
+            const value = words.length > 1
+                ? words.map((word) => word.charAt(0)).join('')
+                : (words[0] || 'SP').slice(0, 2);
+
+            prefix.value = value.toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 5) || 'SP';
+            prefix.focus();
+        });
+    })();
+</script>
+@endpush
