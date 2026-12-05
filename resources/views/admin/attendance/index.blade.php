@@ -52,7 +52,7 @@
                 <x-report-kpi :label="__('messages.absent')" :value="$summary['absent']" :meta="$share($summary['absent']).'% '.__('messages.of_marks')" icon="bi-x-circle" tone="red" />
             </div>
             <div class="col-6 col-lg-3">
-                <x-report-kpi :label="__('messages.report_attendance')" :value="$classRate.'%'" :meta="__('messages.this_month_so_far').' · '.__('messages.recorded_marks', ['count' => $totalMarks])" icon="bi-graph-up" tone="blue" :progress="$classRate" />
+                <x-report-kpi :label="__('messages.report_attendance')" :value="$classRate.'%'" :meta="__('messages.days_recorded_of', ['recorded' => $summary['recorded_days'], 'total' => $summary['school_days']])" icon="bi-graph-up" tone="blue" :progress="$classRate" />
             </div>
         </div>
     @endif
@@ -177,7 +177,8 @@
                     <tr>
                         <th class="sticky-name">{{ __('messages.student_name') }}</th>
                         @foreach($days as $day)
-                            <th class="text-center {{ \App\Support\SchoolDays::isSchoolDay($day, $schoolDays) ? '' : 'non-school' }}">
+                            @php($isFuture = $day->isAfter(now()->startOfDay()))
+                            <th class="text-center {{ \App\Support\SchoolDays::isSchoolDay($day, $schoolDays) ? '' : 'non-school' }} {{ $isFuture ? 'future' : '' }}">
                                 <div>{{ $day->format('D') }}</div>
                                 <div class="small">{{ $day->format('d') }}</div>
                             </th>
@@ -196,8 +197,9 @@
                             @foreach($days as $day)
                                 @php($record = $attendance[$student->id][$day->toDateString()] ?? null)
                                 @php($isSchoolDay = \App\Support\SchoolDays::isSchoolDay($day, $schoolDays))
-                                <td class="text-center attendance-cell {{ $isSchoolDay ? '' : 'non-school' }}">
-                                    @if($isSchoolDay)
+                                @php($isFuture = $day->isAfter(now()->startOfDay()))
+                                <td class="text-center attendance-cell {{ $isSchoolDay ? '' : 'non-school' }} {{ $isFuture ? 'future' : '' }}">
+                                    @if($isSchoolDay && ! $isFuture)
                                         <a href="{{ route('attendance.take', ['class_id' => $class->id, 'date' => $day->toDateString()]) }}" class="att-day-link" title="{{ $day->format('j M Y') }}">
                                             @if($record?->status === 'present')
                                                 <span class="att-day att-day--present"><i class="bi bi-check-lg"></i></span>

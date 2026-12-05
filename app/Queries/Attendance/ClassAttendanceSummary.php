@@ -2,6 +2,7 @@
 
 namespace App\Queries\Attendance;
 
+use App\Models\Attendance;
 use App\Models\Student;
 use App\Support\SchoolDays;
 use Carbon\Carbon;
@@ -27,16 +28,22 @@ class ClassAttendanceSummary
         $present = $rows->sum(fn ($row) => $row['summary']['present']);
         $absent = $rows->sum(fn ($row) => $row['summary']['absent']);
         $late = $rows->sum(fn ($row) => $row['summary']['late']);
+        $recorded = $present + $absent + $late;
         $schoolDayCount = SchoolDays::countBetween($start, $end, $schoolDays);
-        $possible = $schoolDayCount * $students->count();
+        $validDates = SchoolDays::datesBetween($start, $end, $schoolDays);
+        $recordedDays = $validDates === []
+            ? 0
+            : Attendance::where('class_id', $classId)->whereIn('date', $validDates)->distinct()->count('date');
 
         return [
             'students' => $rows,
             'present' => $present,
             'absent' => $absent,
             'late' => $late,
+            'recorded' => $recorded,
+            'recorded_days' => $recordedDays,
             'school_days' => $schoolDayCount,
-            'percentage' => $possible > 0 ? round(($present / $possible) * 100, 1) : 0.0,
+            'percentage' => $recorded > 0 ? round((($present + $late) / $recorded) * 100, 1) : 0.0,
         ];
     }
 }

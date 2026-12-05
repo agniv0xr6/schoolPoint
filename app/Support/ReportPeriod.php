@@ -2,6 +2,8 @@
 
 namespace App\Support;
 
+use App\Models\Setting;
+use App\Support\SchoolWeek;
 use Carbon\Carbon;
 
 final class ReportPeriod
@@ -14,16 +16,17 @@ final class ReportPeriod
         public readonly Carbon $end,
     ) {}
 
-    public static function make(string $range, ?string $startDate = null, ?string $endDate = null): self
+    public static function make(string $range, ?string $startDate = null, ?string $endDate = null, ?array $schoolDays = null): self
     {
         $now = now();
+        $schoolDays ??= Setting::schoolDays();
 
         return match ($range) {
             'today' => new self($range, $now->copy()->startOfDay(), $now->copy()->endOfDay()),
             'this_week' => new self(
                 $range,
-                $now->copy()->startOfWeek(Carbon::MONDAY)->startOfDay(),
-                $now->copy()->endOfWeek(Carbon::SUNDAY)->endOfDay()
+                SchoolWeek::startOfWeek($now, $schoolDays),
+                SchoolWeek::endOfWeek($now, $schoolDays)
             ),
             'this_year' => new self($range, $now->copy()->startOfYear()->startOfDay(), $now->copy()->endOfYear()->endOfDay()),
             'custom' => new self(

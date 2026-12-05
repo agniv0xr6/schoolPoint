@@ -35,6 +35,10 @@ class ReportPeriodTest extends TestCase
         $this->assertSame('2026-11-09', $week->startDate());
         $this->assertSame('2026-11-15', $week->endDate());
 
+        $somaliaWeek = ReportPeriod::make('this_week', null, null, [6, 7, 1, 2, 3, 4]);
+        $this->assertSame('2026-11-07', $somaliaWeek->startDate());
+        $this->assertSame('2026-11-13', $somaliaWeek->endDate());
+
         $month = ReportPeriod::make('this_month');
         $this->assertSame('2026-11-01', $month->startDate());
         $this->assertSame('2026-11-30', $month->endDate());

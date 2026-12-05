@@ -58,6 +58,9 @@ class SchoolReportQuery
         $recorded = $classRows->sum('recorded');
         $activeStudents = (int) ($studentStatusCounts['active'] ?? 0);
         $possible = $activeStudents * $schoolDayCount;
+        $recordedDays = $schoolDates === []
+            ? 0
+            : Attendance::whereIn('date', $schoolDates)->distinct()->count('date');
 
         return [
             'students_total' => $studentStatusCounts->sum(),
@@ -75,6 +78,7 @@ class SchoolReportQuery
                 'absent' => $absent,
                 'late' => $late,
                 'recorded' => $recorded,
+                'recorded_days' => $recordedDays,
                 'possible' => $possible,
                 'percentage' => $recorded > 0 ? round((($present + $late) / $recorded) * 100, 1) : 0.0,
             ],

@@ -118,7 +118,18 @@
                 <div class="dashboard-card">
                     <div class="dashboard-card-head"><h2>{{ __('messages.school_days') }}</h2></div>
                     <p class="text-muted small">{{ __('messages.school_days_help') }}</p>
-                    <div class="d-flex flex-wrap gap-3">
+
+                    <div class="mb-3">
+                        <label class="form-label" for="week_preset">{{ __('messages.school_week_preset') }}</label>
+                        <select class="form-select" id="week_preset">
+                            <option value="custom">{{ __('messages.preset_custom') }}</option>
+                            <option value="somalia">{{ __('messages.preset_somalia') }}</option>
+                            <option value="kenya">{{ __('messages.preset_kenya') }}</option>
+                        </select>
+                        <div class="form-text">{{ __('messages.school_week_preset_help') }}</div>
+                    </div>
+
+                    <div class="d-flex flex-wrap gap-3" id="school-day-checkboxes">
                         @foreach([1 => 'monday', 2 => 'tuesday', 3 => 'wednesday', 4 => 'thursday', 5 => 'friday', 6 => 'saturday', 7 => 'sunday'] as $day => $key)
                             <div class="form-check">
                                 <input class="form-check-input" type="checkbox" name="school_days[]" id="school_day_{{ $day }}" value="{{ $day }}" {{ in_array($day, old('school_days', $schoolDays), true) ? 'checked' : '' }}>
@@ -138,6 +149,50 @@
 @endsection
 
 @push('scripts')
+<script>
+    (function () {
+        const preset = document.getElementById('week_preset');
+        const checkboxes = Array.from(document.querySelectorAll('input[name="school_days[]"]'));
+
+        if (!preset || checkboxes.length === 0) return;
+
+        const presets = {
+            somalia: [6, 7, 1, 2, 3, 4],
+            kenya: [1, 2, 3, 4, 5],
+        };
+
+        const selected = checkboxes
+            .filter((box) => box.checked)
+            .map((box) => Number(box.value))
+            .sort((a, b) => a - b)
+            .join(',');
+
+        if (selected === '1,2,3,4,5') {
+            preset.value = 'kenya';
+        } else if (selected === '1,2,3,4,6,7') {
+            preset.value = 'somalia';
+        } else {
+            preset.value = 'custom';
+        }
+
+        preset.addEventListener('change', function () {
+            const days = presets[preset.value];
+
+            if (!days) return;
+
+            checkboxes.forEach((box) => {
+                box.checked = days.includes(Number(box.value));
+            });
+        });
+
+        checkboxes.forEach((box) => {
+            box.addEventListener('change', function () {
+                preset.value = 'custom';
+            });
+        });
+    })();
+</script>
+
 <script>
     (function () {
         const schoolName = document.getElementById('school_name');

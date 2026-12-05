@@ -257,11 +257,33 @@ class AttendanceTest extends TestCase
         $this->assertSame(1, $summary['present']);
         $this->assertSame(1, $summary['absent']);
         $this->assertSame(5, $summary['school_days']);
-        $this->assertSame(20.0, $summary['percentage']);
+        $this->assertSame(50.0, $summary['percentage']);
 
         $classSummary = (new ClassAttendanceSummary)->forClass($class->id, Carbon::parse('2026-11-09'), Carbon::parse('2026-11-15'), [1, 2, 3, 4, 5]);
         $this->assertSame(5, $classSummary['school_days']);
-        $this->assertSame(20.0, $classSummary['percentage']);
+        $this->assertSame(50.0, $classSummary['percentage']);
+    }
+
+    #[Test]
+    public function a_saturday_to_thursday_week_uses_the_school_day_setting(): void
+    {
+        config(['app.timezone' => 'Africa/Mogadishu']);
+        date_default_timezone_set('Africa/Mogadishu');
+        Carbon::setTestNow(Carbon::parse('2026-11-12 10:00:00', 'Africa/Mogadishu'));
+
+        Setting::put('school_days', json_encode([6, 7, 1, 2, 3, 4]));
+        $class = $this->class();
+        $student = $this->student($class);
+
+        $summary = (new StudentAttendanceSummary)->forStudent(
+            $student,
+            Carbon::parse('2026-11-07'),
+            Carbon::parse('2026-11-13'),
+            [6, 7, 1, 2, 3, 4]
+        );
+
+        // Sat, Sun, Mon, Tue, Wed, Thu — Friday is not a school day.
+        $this->assertSame(6, $summary['school_days']);
     }
 
     #[Test]

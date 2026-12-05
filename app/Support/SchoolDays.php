@@ -9,13 +9,20 @@ class SchoolDays
 {
     public static function countBetween(Carbon $start, Carbon $end, array $schoolDays): int
     {
+        $end = $end->copy()->startOfDay();
+        $today = now()->startOfDay();
+
+        if ($end->gt($today)) {
+            $end = $today;
+        }
+
         if ($end->lt($start)) {
             return 0;
         }
 
         $count = 0;
 
-        foreach (CarbonPeriod::create($start->copy()->startOfDay(), $end->copy()->startOfDay()) as $day) {
+        foreach (CarbonPeriod::create($start->copy()->startOfDay(), $end) as $day) {
             if (in_array($day->dayOfWeekIso, $schoolDays, true)) {
                 $count++;
             }
@@ -31,13 +38,20 @@ class SchoolDays
 
     public static function datesBetween(Carbon $start, Carbon $end, array $schoolDays): array
     {
+        $end = $end->copy()->startOfDay();
+        $today = now()->startOfDay();
+
+        if ($end->gt($today)) {
+            $end = $today;
+        }
+
         if ($end->lt($start)) {
             return [];
         }
 
         $dates = [];
 
-        foreach (CarbonPeriod::create($start->copy()->startOfDay(), $end->copy()->startOfDay()) as $day) {
+        foreach (CarbonPeriod::create($start->copy()->startOfDay(), $end) as $day) {
             if (in_array($day->dayOfWeekIso, $schoolDays, true)) {
                 $dates[] = $day->toDateString();
             }

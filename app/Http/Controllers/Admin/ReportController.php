@@ -394,7 +394,8 @@ class ReportController extends Controller
         return ReportPeriod::make(
             (string) $request->input('range', 'this_month'),
             $request->input('start_date'),
-            $request->input('end_date')
+            $request->input('end_date'),
+            Setting::schoolDays()
         );
     }
 

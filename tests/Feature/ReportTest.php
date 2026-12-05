@@ -180,7 +180,7 @@ class ReportTest extends TestCase
                 && $report['balance'] === ['USD' => '110.00']
                 && $report['attendance']['present'] === 1
                 && $report['attendance']['absent'] === 1
-                && $report['attendance']['school_days'] === 21;
+                && $report['attendance']['school_days'] === 9;
         });
 
         $october = $this->actingAs($this->admin)->get('/reports/students?student_id='.$student->id.'&range=custom&start_date=2026-10-01&end_date=2026-10-31');
@@ -404,7 +404,7 @@ class ReportTest extends TestCase
         $response->assertViewHas('report', function (array $report) {
             return $report['attendance']['present'] === 2
                 && $report['attendance']['absent'] === 1
-                && $report['attendance']['school_days'] === 21
+                && $report['attendance']['school_days'] === 9
                 && $report['collected']['USD'] === '40.00'
                 && $report['collected']['EUR'] === '20.00'
                 && $report['outstanding']['USD'] === '60.00'

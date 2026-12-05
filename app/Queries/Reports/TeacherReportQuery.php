@@ -20,7 +20,8 @@ class TeacherReportQuery
 
         $attendance = Attendance::where('marked_by', $teacher->user_id)
             ->whereBetween('date', [$period->startDate(), $period->endDate()])
-            ->get(['date', 'status', 'class_id']);
+            ->get(['date', 'status', 'class_id'])
+            ->filter(fn ($row) => $row->date->lte(now()->startOfDay()));
 
         $counts = [
             'present' => $attendance->where('status', 'present')->count(),

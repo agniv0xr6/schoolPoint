@@ -73,6 +73,7 @@ class DashboardController extends Controller
     {
         $teacher = $user->teacher;
         $today = now()->toDateString();
+        $isSchoolDay = SchoolDays::isSchoolDay(Carbon::parse($today), Setting::schoolDays());
 
         $classes = collect();
         $counts = collect();
@@ -101,6 +102,7 @@ class DashboardController extends Controller
             'classes' => $classes,
             'counts' => $counts,
             'today' => $today,
+            'isSchoolDay' => $isSchoolDay,
             'markedClasses' => $counts->count(),
             'studentTotal' => (int) $classes->sum('students_count'),
         ];

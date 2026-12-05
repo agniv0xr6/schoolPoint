@@ -5,6 +5,7 @@ namespace Tests\Feature;
 use App\Models\SchoolClass;
 use App\Models\Teacher;
 use App\Models\User;
+use Carbon\Carbon;
 use Database\Seeders\SettingSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use PHPUnit\Framework\Attributes\Test;
@@ -18,6 +19,12 @@ class DashboardTest extends TestCase
     {
         parent::setUp();
         $this->seed(SettingSeeder::class);
+    }
+
+    protected function tearDown(): void
+    {
+        Carbon::setTestNow();
+        parent::tearDown();
     }
 
     #[Test]
@@ -38,6 +45,8 @@ class DashboardTest extends TestCase
     #[Test]
     public function the_teacher_dashboard_lists_my_classes_with_a_take_attendance_action(): void
     {
+        Carbon::setTestNow(Carbon::parse('2026-11-12 10:00:00', 'Africa/Mogadishu'));
+
         $user = User::factory()->create(['role' => 'teacher', 'username' => 'teacher1']);
         $teacher = Teacher::create(['user_id' => $user->id, 'status' => 'active']);
         SchoolClass::create(['name' => 'Grade 1', 'status' => 'active', 'class_teacher_id' => $teacher->id]);

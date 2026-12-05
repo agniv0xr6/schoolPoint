@@ -20,6 +20,13 @@
     @endforeach
 </div>
 
+    @if(! $isSchoolDay)
+        <div class="alert alert-secondary d-flex align-items-center gap-2">
+            <i class="bi bi-calendar2" aria-hidden="true"></i>
+            <span>{{ __('messages.no_school_today') }}</span>
+        </div>
+    @endif
+
 <div class="dashboard-card">
     <div class="dashboard-card-head">
         <h2>{{ __('messages.classes_i_teach') }}</h2>
@@ -58,7 +65,9 @@
                         </td>
                         <td data-label="{{ __('messages.student_count') }}">{{ $class->students_count }}</td>
                         <td data-label="{{ __('messages.attendance_today') }}">
-                            @if($classCounts->isNotEmpty())
+                            @if(! $isSchoolDay)
+                                <span class="badge bg-secondary">{{ __('messages.no_school_today') }}</span>
+                            @elseif($classCounts->isNotEmpty())
                                 <span class="badge bg-success">{{ __('messages.present') }}: {{ $classCounts->firstWhere('status', 'present')?->total ?? 0 }}</span>
                                 <span class="badge bg-danger">{{ __('messages.absent') }}: {{ $classCounts->firstWhere('status', 'absent')?->total ?? 0 }}</span>
                                 <span class="badge bg-warning text-dark">{{ __('messages.late') }}: {{ $classCounts->firstWhere('status', 'late')?->total ?? 0 }}</span>
@@ -67,9 +76,11 @@
                             @endif
                         </td>
                         <td data-label="{{ __('messages.actions') }}" class="text-end">
-                            <a class="btn btn-primary btn-sm" href="{{ route('teacher.attendance.take', $class) }}">
-                                <i class="bi bi-check2-square me-1"></i>{{ __('messages.take_today_attendance') }}
-                            </a>
+                            @if($isSchoolDay)
+                                <a class="btn btn-primary btn-sm" href="{{ route('teacher.attendance.take', $class) }}">
+                                    <i class="bi bi-check2-square me-1"></i>{{ __('messages.take_today_attendance') }}
+                                </a>
+                            @endif
                             <a class="btn btn-outline-primary btn-sm" href="{{ route('teacher.classes.show', $class) }}">
                                 {{ __('messages.view') }}
                             </a>
