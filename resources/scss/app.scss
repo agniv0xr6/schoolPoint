@@ -2733,8 +2733,9 @@ code {
     border-top: 0.25mm solid rgba(15, 27, 45, 0.12);
     display: flex;
     flex-direction: column;
-    align-items: flex-start;
+    align-items: center;
     gap: 0.9mm;
+    text-align: center;
     font-size: 2.1mm;
     color: $ink-500;
 

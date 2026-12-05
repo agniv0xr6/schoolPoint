@@ -582,6 +582,8 @@ return [
     'card_school_office' => 'School office',
     'card_emergency_contact' => 'Emergency',
     'card_expires' => 'Expires :date',
+    'card_expires_label' => 'Expires',
+    'card_property' => 'This card is the property of :school.',
     'card_valid_until' => 'ID cards valid until',
     'card_valid_until_help' => 'Default expiry date printed on new ID cards. The print page can change it for an individual card.',
     'issued' => 'Issued',

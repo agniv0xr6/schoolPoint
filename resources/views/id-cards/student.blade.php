@@ -43,14 +43,13 @@
         (function () {
             var input = document.getElementById('card-expiry');
             if (!input) return;
-            var label = @json(__('messages.card_expires', ['date' => '__DATE__']));
             input.addEventListener('input', function () {
                 if (!input.value) return;
                 var date = new Date(input.value + 'T00:00:00');
                 var text = date.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
                 document.querySelectorAll('.id-card-expiry').forEach(function (element) {
                     element.dataset.expires = text;
-                    element.textContent = label.replace('__DATE__', text);
+                    element.textContent = text;
                 });
             });
         })();
