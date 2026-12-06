@@ -20,3 +20,9 @@ yarn-error.log
 
 # UI audit screenshots (regenerate with scripts/capture-audit.mjs)
 storage/screenshots/
+
+# Local project docs — kept out of the GitHub repo
+/ARCHITECTURE.md
+/AUDIT.md
+/DEMO_READY.md
+/README.md
