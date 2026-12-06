@@ -3046,8 +3046,9 @@ code {
 
 // ---------------------------------------------------------------------------
 // ID cards: 54 x 85.6 mm portrait lanyard card. The front is a real badge
-// with a curved colour band and an official issue date; the back carries the
-// QR, return instructions and the card's validity.
+// with a curved colour band, an official issue date and a role ribbon along
+// the bottom edge; the back carries the QR, return instructions and the
+// card's validity.
 // ---------------------------------------------------------------------------
 .id-card {
     --card-accent: #{$sp-blue};
@@ -3117,15 +3118,6 @@ code {
         text-overflow: ellipsis;
         white-space: nowrap;
     }
-}
-
-.id-card-role {
-    font-size: 2mm;
-    font-weight: 600;
-    letter-spacing: 0.18em;
-    text-transform: uppercase;
-    opacity: 0.9;
-    white-space: nowrap;
 }
 
 .id-card-photo {
@@ -3231,12 +3223,18 @@ code {
     white-space: normal;
 }
 
-.id-card-stripe {
+.id-card-ribbon {
     width: 100%;
-    height: 2.2mm;
-    flex: 0 0 2.2mm;
+    flex: 0 0 auto;
     margin-top: auto;
+    padding: 1.6mm 4mm;
     background: var(--card-accent);
+    color: #fff;
+    text-align: center;
+    font-size: 2.3mm;
+    font-weight: 600;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
 }
 
 .id-card-reverse {

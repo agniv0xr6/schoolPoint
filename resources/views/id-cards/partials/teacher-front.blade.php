@@ -6,7 +6,6 @@
             @endif
             <span>{{ $schoolName }}</span>
         </div>
-        <span class="id-card-role">{{ __('messages.card_role_teacher') }}</span>
     </div>
 
     <div class="id-card-photo">
@@ -33,5 +32,5 @@
         </div>
     </div>
 
-    <div class="id-card-stripe"></div>
+    <div class="id-card-ribbon">{{ __('messages.card_role_teacher') }}</div>
 </div>
