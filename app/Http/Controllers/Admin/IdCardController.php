@@ -9,6 +9,8 @@ use App\Models\Student;
 use App\Models\Teacher;
 use App\Support\Audit;
 use App\Support\IdCardEligibility;
+use App\Support\IdCardQr;
+use BaconQrCode\Common\ErrorCorrectionLevel;
 use BaconQrCode\Renderer\Image\SvgImageBackEnd;
 use BaconQrCode\Renderer\ImageRenderer;
 use BaconQrCode\Renderer\RendererStyle\RendererStyle;
@@ -29,10 +31,12 @@ class IdCardController extends Controller
             'type' => 'student', 'id' => $student->student_id,
         ]);
 
+        $expiry = $this->expiryIso();
+
         return view('id-cards.student', $this->cardData([
             'student' => $student,
             'contact' => $student->guardian_phone,
-            'qrCode' => $this->qr($student->student_id),
+            'qrCode' => $this->qr('student', $student->student_id, $student->name, $student->schoolClass?->name ?? '-', $expiry),
         ]));
     }
 
@@ -49,11 +53,13 @@ class IdCardController extends Controller
             'type' => 'teacher', 'id' => $teacher->teacher_id,
         ]);
 
+        $expiry = $this->expiryIso();
+
         return view('id-cards.teacher', $this->cardData([
             'teacher' => $teacher,
             'subjects' => IdCardEligibility::subjects($teacher),
             'contact' => $teacher->phone,
-            'qrCode' => $this->qr($teacher->teacher_id),
+            'qrCode' => $this->qr('teacher', $teacher->teacher_id, $teacher->user?->name ?? '-', IdCardEligibility::subjects($teacher) ?: '-', $expiry),
         ]));
     }
 
@@ -71,7 +77,10 @@ class IdCardController extends Controller
             ]);
         }
 
-        $qrs = $ready->mapWithKeys(fn (Student $student) => [$student->id => $this->qr($student->student_id)]);
+        $expiry = $this->expiryIso();
+        $qrs = $ready->mapWithKeys(fn (Student $student) => [$student->id => $this->qr(
+            'student', $student->student_id, $student->name, $student->schoolClass?->name ?? '-', $expiry
+        )]);
 
         return view('id-cards.sheet-students', $this->cardData([
             'class' => $class, 'ready' => $ready, 'skipped' => $skipped, 'qrs' => $qrs,
@@ -92,7 +101,10 @@ class IdCardController extends Controller
             ]);
         }
 
-        $qrs = $ready->mapWithKeys(fn (Teacher $teacher) => [$teacher->id => $this->qr($teacher->teacher_id)]);
+        $expiry = $this->expiryIso();
+        $qrs = $ready->mapWithKeys(fn (Teacher $teacher) => [$teacher->id => $this->qr(
+            'teacher', $teacher->teacher_id, $teacher->user?->name ?? '-', IdCardEligibility::subjects($teacher) ?: '-', $expiry
+        )]);
 
         return view('id-cards.sheet-teachers', $this->cardData([
             'ready' => $ready, 'skipped' => $skipped, 'qrs' => $qrs,
@@ -102,9 +114,7 @@ class IdCardController extends Controller
     /** @return array<string, mixed> */
     private function cardData(array $data): array
     {
-        $expiry = \Illuminate\Support\Carbon::parse(
-            Setting::get('id_card_valid_until') ?: now()->addYear()->toDateString()
-        );
+        $expiry = \Illuminate\Support\Carbon::parse($this->expiryIso());
 
         return array_merge([
             'schoolName' => Setting::get('school_name', config('app.name')),
@@ -116,10 +126,29 @@ class IdCardController extends Controller
         ], $data);
     }
 
-    private function qr(string $value): string
+    private function expiryIso(): string
     {
-        $renderer = new ImageRenderer(new RendererStyle(140, 2), new SvgImageBackEnd());
+        return \Illuminate\Support\Carbon::parse(
+            Setting::get('id_card_valid_until') ?: now()->addYear()->toDateString()
+        )->toDateString();
+    }
 
-        return 'data:image/svg+xml;base64,'.base64_encode((new Writer($renderer))->writeString($value));
+    /**
+     * QR code carrying the signed verification URL: name, class/subjects,
+     * ID number and expiry, HMAC-signed so a reprint cannot alter them.
+     */
+    private function qr(string $type, string $id, string $name, string $group, ?string $expiry = null): string
+    {
+        $url = IdCardQr::url($type, $id, $name, $group, $expiry ?? $this->expiryIso());
+
+        $renderer = new ImageRenderer(new RendererStyle(160, 2), new SvgImageBackEnd());
+
+        $svg = (new Writer($renderer))->writeString(
+            $url,
+            \BaconQrCode\Encoder\Encoder::DEFAULT_BYTE_MODE_ENCODING,
+            ErrorCorrectionLevel::Q()
+        );
+
+        return 'data:image/svg+xml;base64,'.base64_encode($svg);
     }
 }

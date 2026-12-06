@@ -194,4 +194,48 @@ class IdCardTest extends TestCase
             ->assertSuccessful()
             ->assertSee(__('messages.print_id_cards'));
     }
+
+    #[Test]
+    public function the_qr_code_carries_a_signed_verification_url(): void
+    {
+        $student = $this->student(['photo_path' => 'photos/students/test.jpg']);
+
+        $response = $this->actingAs($this->admin())->get(route('students.id-card', $student));
+
+        $response->assertSuccessful()->assertSee('data:image/svg+xml;base64', false);
+
+        $token = \App\Support\IdCardQr::token('student', $student->student_id, $student->name, 'Class 1', '2027-12-31');
+
+        // The signed payload holds name, class, ID number and expiry, and the
+        // public check page accepts it without logging in.
+        $this->get(route('card.verify', ['d' => $token]))
+            ->assertSuccessful()
+            ->assertSee(__('messages.card_verify_valid'))
+            ->assertSee($student->name)
+            ->assertSee($student->student_id)
+            ->assertSee('Class 1');
+    }
+
+    #[Test]
+    public function a_forged_or_expired_qr_is_rejected_by_the_check_page(): void
+    {
+        $token = \App\Support\IdCardQr::token('student', 'SP-S-99', 'Nobody', 'Class 9', '2027-12-31');
+        [$version, $body, $signature] = explode('.', $token);
+
+        // Same signature, altered details: the HMAC no longer matches.
+        $this->get(route('card.verify', ['d' => $version.'.'.$body.'x'.'.'.$signature]))
+            ->assertSuccessful()
+            ->assertSee(__('messages.card_verify_invalid'))
+            ->assertDontSee(__('messages.card_verify_valid'));
+
+        $this->get(route('card.verify', ['d' => 'garbage']))
+            ->assertSuccessful()
+            ->assertSee(__('messages.card_verify_invalid'));
+
+        $expired = \App\Support\IdCardQr::token('student', 'SP-S-01', 'Amina Yusuf', 'Class 1', '2020-01-01');
+
+        $this->get(route('card.verify', ['d' => $expired]))
+            ->assertSuccessful()
+            ->assertSee(__('messages.card_verify_expired'));
+    }
 }

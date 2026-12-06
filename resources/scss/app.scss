@@ -2387,6 +2387,84 @@ code {
     margin-bottom: 1.5rem;
 }
 
+.card-verify-state {
+    display: flex;
+    gap: 0.85rem;
+    align-items: flex-start;
+    padding: 1rem 1.1rem;
+    border-radius: $border-radius;
+    border: 1px solid $line-soft;
+    background: rgba($sp-blue, 0.04);
+    margin-bottom: 1.25rem;
+
+    i {
+        font-size: 1.5rem;
+        line-height: 1.2;
+    }
+
+    strong {
+        display: block;
+        color: $ink-900;
+        font-size: 0.95rem;
+        margin-bottom: 0.2rem;
+    }
+
+    p {
+        margin: 0;
+        color: $ink-500;
+        font-size: 0.82rem;
+        line-height: 1.5;
+    }
+
+    &--valid {
+        border-color: rgba($sp-green, 0.35);
+        background: rgba($sp-green, 0.07);
+
+        i { color: $sp-green; }
+    }
+
+    &--invalid {
+        border-color: rgba($sp-red, 0.35);
+        background: rgba($sp-red, 0.07);
+
+        i { color: $sp-red; }
+    }
+
+    &--expired {
+        border-color: rgba($sp-amber, 0.4);
+        background: rgba($sp-amber, 0.08);
+
+        i { color: $sp-amber; }
+    }
+}
+
+.card-verify-facts {
+    margin: 0;
+    border-top: 1px solid $line-soft;
+
+    > div {
+        display: flex;
+        justify-content: space-between;
+        gap: 1rem;
+        padding: 0.6rem 0;
+        border-bottom: 1px solid $line-soft;
+    }
+
+    dt {
+        color: $ink-500;
+        font-size: 0.8rem;
+        font-weight: 500;
+    }
+
+    dd {
+        margin: 0;
+        color: $ink-900;
+        font-size: 0.85rem;
+        font-weight: 600;
+        text-align: right;
+    }
+}
+
 .auth-form-card .btn {
     padding: 0.65rem 1rem;
 }

@@ -39,6 +39,10 @@ Route::middleware('guest')->group(function () {
 
 Route::post('/logout', [LoginController::class, 'logout'])->middleware('auth')->name('logout');
 
+Route::get('/card/verify', [\App\Http\Controllers\CardVerifyController::class, 'show'])
+    ->middleware('throttle:30,1')
+    ->name('card.verify');
+
 Route::middleware(['auth', 'password.changed'])->group(function () {
     Route::get('/dashboard', DashboardController::class)->name('dashboard');
 
